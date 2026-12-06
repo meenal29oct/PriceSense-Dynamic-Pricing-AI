@@ -46,32 +46,35 @@ CUSTOM_CSS = (
     "    color: #0F172A;\n"
     "}\n"
     ".block-container { max-width: 1380px; padding: 1.5rem 2.25rem 1.75rem 2.25rem; }\n"
-    "/* Custom HTML Executive Header */\n"
+    "/* Custom HTML Navy Executive Header */\n"
     ".ps-custom-header {\n"
+    "    background: linear-gradient(135deg, #0F233C 0%, #163357 100%);\n"
+    "    border: 1px solid #1E3A5F;\n"
+    "    border-radius: 12px;\n"
+    "    padding: 1.35rem 1.75rem;\n"
     "    margin-bottom: 1.35rem;\n"
-    "    padding-bottom: 0.9rem;\n"
-    "    border-bottom: 1px solid #E2E8F0;\n"
+    "    box-shadow: 0 2px 8px rgba(15, 35, 60, 0.12);\n"
     "}\n"
     ".ps-custom-eyebrow {\n"
     "    font-size: 0.85rem;\n"
     "    font-weight: 700;\n"
     "    text-transform: uppercase;\n"
     "    letter-spacing: 0.08em;\n"
-    "    color: #0D9488;\n"
-    "    margin-bottom: 0.2rem;\n"
+    "    color: #79E3D6;\n"
+    "    margin-bottom: 0.25rem;\n"
     "}\n"
     ".ps-custom-title {\n"
     "    font-size: 2.35rem;\n"
     "    font-weight: 800;\n"
     "    line-height: 1.1;\n"
-    "    color: #0F233C;\n"
+    "    color: #FFFFFF;\n"
     "    letter-spacing: -0.025em;\n"
-    "    margin: 0 0 0.35rem 0;\n"
+    "    margin: 0 0 0.4rem 0;\n"
     "}\n"
     ".ps-custom-subtitle {\n"
     "    font-size: 1.02rem;\n"
-    "    font-weight: 500;\n"
-    "    color: #475569;\n"
+    "    font-weight: 400;\n"
+    "    color: #CBD5E1;\n"
     "    line-height: 1.4;\n"
     "    margin: 0;\n"
     "}\n"
@@ -814,7 +817,7 @@ if submitted:
 
 
 # ------------------------------------------------------------
-# Custom HTML Header & Executive Canvas
+# Custom HTML Navy Header & Executive Canvas
 # ------------------------------------------------------------
 st.markdown(
     "<div class='ps-custom-header'>"
@@ -851,9 +854,9 @@ if result is not None:
     price_action_title = "Keep the reference rate"
     if actionable and before_rate is not None and after_rate is not None:
         if round(after_rate, 2) > round(before_rate, 2):
-            price_action_title = "Raise the price"
+            price_action_title = "Raise the room rate"
         elif round(after_rate, 2) < round(before_rate, 2):
-            price_action_title = "Lower the price"
+            price_action_title = "Lower the room rate"
 
     # ------------------------------------------------------------
     # Top Focal Row: Recommended Price + Colored Action Card
