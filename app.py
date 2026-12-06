@@ -48,8 +48,15 @@ CUSTOM_CSS = (
     "    color: #0F172A;\n"
     "}\n"
     ".block-container { max-width: 1380px; padding: 1.5rem 2.25rem 1.75rem 2.25rem; }\n"
-    "/* Hide extra subtitle/pills in Section 2.1 header */\n"
-    ".ps-header-subtitle, .ps-header-badges, .ps-badge-row, .header-subtitle, .header-badges { display: none !important; }\n"
+    "/* Hide extra pills/badges in Section 2.1 header while keeping custom subtitle visible */\n"
+    ".ps-header-badges, .ps-badge-row, .header-badges { display: none !important; }\n"
+    ".ps-header-subtitle, .header-subtitle {\n"
+    "    display: block !important;\n"
+    "    color: #475569 !important;\n"
+    "    font-size: 1.02rem !important;\n"
+    "    font-weight: 500 !important;\n"
+    "    margin-top: 0.25rem !important;\n"
+    "}\n"
     "/* Distinct Deep-Navy Control Rail (Sidebar) */\n"
     "section[data-testid='stSidebar'] { background-color: #0F233C; border-right: 1px solid #1E3A5F; }\n"
     "section[data-testid='stSidebar'] .block-container { padding: 1.35rem 1.15rem; }\n"
@@ -107,6 +114,10 @@ CUSTOM_CSS = (
     "section[data-testid='stSidebar'] h1, section[data-testid='stSidebar'] h2, section[data-testid='stSidebar'] h3,\n"
     "section[data-testid='stSidebar'] p, section[data-testid='stSidebar'] label, section[data-testid='stSidebar'] .stMarkdown,\n"
     "section[data-testid='stSidebar'] [data-testid='stWidgetLabel'] p { color: #F1F5F9 !important; }\n"
+    "section[data-testid='stSidebar'] .ps-sidebar-heading,\n"
+    "section[data-testid='stSidebar'] .ps-sidebar-heading strong {\n"
+    "    color: #79E3D6 !important;\n"
+    "}\n"
     "section[data-testid='stSidebar'] [data-testid='stCaptionContainer'] p { color: #94A3B8 !important; }\n"
     "section[data-testid='stSidebar'] [data-testid='stForm'] {\n"
     "    border: 1px solid #23436B; background-color: #152D4B; border-radius: 10px; padding: 0.85rem;\n"
@@ -173,7 +184,6 @@ CUSTOM_CSS = (
     ".ps-action-hold .ps-hero-label, .ps-action-hold .ps-action-title { color: #92400E; }\n"
     ".ps-action-title { font-size: 1.28rem; font-weight: 700; margin-bottom: 0.35rem; }\n"
     ".ps-action-body { font-size: 0.95rem; color: #1E293B; line-height: 1.45; }\n"
-    ".ps-action-meta { font-size: 0.82rem; color: #475569; margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(15, 23, 42, 0.1); }\n"
     "/* Supporting KPI Metric Cards */\n"
     "[data-testid='stMetric'] {\n"
     "    background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;\n"
@@ -185,11 +195,20 @@ CUSTOM_CSS = (
     ".ps-card-sub { font-size: 0.82rem; color: #64748B; margin-bottom: 0.55rem; }\n"
     "/* Clean Card Styling for Before & After Markdown Table */\n"
     "[data-testid='stMarkdownContainer'] table { width: 100%; background-color: #FFFFFF; border-radius: 8px; }\n"
+    "/* Crimson Red Analyze & Optimize Button */\n"
+    "section[data-testid='stSidebar'] button[kind='primary'],\n"
+    "section[data-testid='stSidebar'] button[kind='primaryFormSubmit'],\n"
     "button[kind='primary'], button[kind='primaryFormSubmit'] {\n"
-    "    background-color: #0D9488 !important; border-color: #0D9488 !important; color: #FFFFFF !important; font-weight: 600 !important;\n"
+    "    background-color: #B42334 !important; border-color: #E27A85 !important; color: #FFFFFF !important; font-weight: 600 !important;\n"
     "}\n"
+    "section[data-testid='stSidebar'] button[kind='primary'] p,\n"
+    "section[data-testid='stSidebar'] button[kind='primaryFormSubmit'] p {\n"
+    "    color: #FFFFFF !important;\n"
+    "}\n"
+    "section[data-testid='stSidebar'] button[kind='primary']:hover,\n"
+    "section[data-testid='stSidebar'] button[kind='primaryFormSubmit']:hover,\n"
     "button[kind='primary']:hover, button[kind='primaryFormSubmit']:hover {\n"
-    "    background-color: #0F766E !important; border-color: #0F766E !important;\n"
+    "    background-color: #941B2B !important; border-color: #E27A85 !important;\n"
     "}\n"
     "</style>"
 )
@@ -535,7 +554,10 @@ def render_before_after(kpis, actionable, analyzed_capacity):
 default_stay_date = date.today() + timedelta(days=30)
 
 with st.sidebar:
-    st.markdown("### Forecast a Price")
+    st.markdown(
+        '<h3 class="ps-sidebar-heading">Forecast a Price</h3>',
+        unsafe_allow_html=True,
+    )
 
     preset_names = get_preset_names()
     preset_name = st.selectbox(
@@ -552,7 +574,10 @@ with st.sidebar:
     a = preset["business_assumptions"]
 
     with st.form("business_pricing_form"):
-        st.markdown("**Current Booking Details**")
+        st.markdown(
+            '<p class="ps-sidebar-heading"><strong>Current Booking Details</strong></p>',
+            unsafe_allow_html=True,
+        )
 
         stay_date = st.date_input(
             "Stay date",
@@ -771,17 +796,25 @@ if submitted:
 
 
 # ------------------------------------------------------------
-# Header & Executive Canvas (Preserved Layout)
+# Header & Executive Canvas
 # ------------------------------------------------------------
+HEADER_TAGLINE = (
+    "A ML-powered pricing support tool to help forecast smarter and price more confidently"
+)
 header_sig = inspect.signature(render_header)
 header_kwargs = {}
 for param_name in header_sig.parameters:
     if param_name == "subtitle":
-        header_kwargs["subtitle"] = ""
+        header_kwargs["subtitle"] = HEADER_TAGLINE
     elif param_name in ("badges", "pills", "tags"):
         header_kwargs[param_name] = []
 
 render_header(**header_kwargs)
+if "subtitle" not in header_sig.parameters:
+    st.markdown(
+        f"<p class='ps-header-subtitle' style='margin-top: -0.65rem; margin-bottom: 1.15rem;'>{HEADER_TAGLINE}</p>",
+        unsafe_allow_html=True,
+    )
 
 if st.session_state.simple_error:
     st.error(st.session_state.simple_error)
@@ -796,15 +829,22 @@ if result is not None:
     k = result["kpis"]
     rec = result["recommendation"]
     actionable = bool(k["actionable_recommendation"])
-    result_stay = st.session_state.get("display_result_stay", stay_date)
     analyzed_elasticity = st.session_state.get(
         "display_result_elasticity", float(elasticity)
     )
-    decision_date = (result_stay - timedelta(days=30)).isoformat()
     action_theme = get_action_theme_class(actionable, k.get("price_change_pct"))
     clean_explanation = escape(
         friendly_warning(rec.get("recommendation_explanation", ""))
     )
+
+    before_rate = display_value(k.get("reference_price"), 0.01)
+    after_rate = display_value(k.get("recommended_price"), 0.01)
+    price_action_title = "Keep the reference rate"
+    if actionable and before_rate is not None and after_rate is not None:
+        if round(after_rate, 2) > round(before_rate, 2):
+            price_action_title = "Raise the price"
+        elif round(after_rate, 2) < round(before_rate, 2):
+            price_action_title = "Lower the price"
 
     # ------------------------------------------------------------
     # Top Focal Row: Recommended Price + Colored Action Card
@@ -835,16 +875,11 @@ if result is not None:
             right_html = (
                 f"<div class='ps-action-card {action_theme}'>"
                 "<div class='ps-hero-label'>Recommended Pricing Action</div>"
-                f"<div class='ps-action-title'>{escape(str(rec['recommended_action']))}</div>"
+                f"<div class='ps-action-title'>{escape(price_action_title)}</div>"
                 "<div class='ps-action-body'>"
                 f"Adjust room rate from <strong>{number(k['reference_price'])}</strong> to "
                 f"<strong>{number(k['recommended_price'])}</strong> ({percent(k['price_change_pct'])}) "
                 f"within policy guardrails ({number(rec.get('minimum_permitted_price'))}&ndash;{number(rec.get('maximum_permitted_price'))})."
-                "</div>"
-                "<div class='ps-action-meta'>"
-                f"Scenario: <strong>{escape(str(st.session_state.simple_scenario))}</strong> &bull; "
-                f"Stay Date: <strong>{result_stay.isoformat()}</strong> &bull; "
-                f"Decision Cutoff: <strong>{decision_date}</strong>"
                 "</div>"
                 "</div>"
             )
@@ -854,11 +889,6 @@ if result is not None:
                 "<div class='ps-hero-label'>Decision Status</div>"
                 f"<div class='ps-action-title'>{escape(str(rec['recommendation_status']))}</div>"
                 f"<div class='ps-action-body'>{clean_explanation}</div>"
-                "<div class='ps-action-meta'>"
-                f"Scenario: <strong>{escape(str(st.session_state.simple_scenario))}</strong> &bull; "
-                f"Stay Date: <strong>{result_stay.isoformat()}</strong> &bull; "
-                f"Decision Cutoff: <strong>{decision_date}</strong>"
-                "</div>"
                 "</div>"
             )
         st.markdown(right_html, unsafe_allow_html=True)
@@ -1013,7 +1043,7 @@ if result is not None:
     # ------------------------------------------------------------
     tab_bench, tab_scen, tab_gov = st.tabs(
         [
-            "Strategy Benchmarks",
+            "Compare Pricing Strategies",
             "Demand Uncertainty Scenarios",
             "Model Governance & Limitations",
         ]
