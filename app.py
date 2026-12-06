@@ -549,7 +549,7 @@ def render_training_ranges(result, inputs):
 
 
 def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
-    """Explain why the price increases, decreases, or holds using demand, inventory & sales."""
+    """Provide practical, manager-focused rationale for raising, lowering, or holding rates."""
     ref_rate = display_value(k.get("reference_price"), 0.01)
     rec_rate = display_value(k.get("recommended_price"), 0.01)
     ref_rev = display_value(k.get("reference_incremental_revenue"))
@@ -565,42 +565,54 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
             )
         )
         return (
-            f"<strong>Why pricing is blocked:</strong> {escape(raw_reason)} "
-            f"Available inventory is <strong>{whole_rooms_floor(inventory)} rooms</strong> "
-            f"against a baseline forecast demand of <strong>{whole_rooms_floor(demand)} rooms</strong>, "
-            "so no new-booking rate optimization can be executed."
+            f"<strong>No rate change available:</strong> {escape(raw_reason)} "
+            f"With <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> remaining against "
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, "
+            "no rate adjustment can be recommended for this stay date."
         )
 
     ref_sales = (ref_rev / ref_rate) if (ref_rev is not None and ref_rate) else None
     rec_sales = (rec_rev / rec_rate) if (rec_rev is not None and rec_rate) else None
+    empty_gap = max(0, math.floor(float(inventory)) - math.floor(float(demand))) if (
+        inventory is not None and demand is not None
+    ) else 0
 
     if round(rec_rate, 2) > round(ref_rate, 2):
         driver = (
-            f"Forecast demand (<strong>{whole_rooms_floor(demand)} rooms</strong>) is strong relative to "
-            f"available inventory (<strong>{whole_rooms_floor(inventory)} rooms</strong>) at elasticity "
-            f"<strong>{analyzed_elasticity:.2f}</strong>. Raising the room rate from "
-            f"<strong>{number(ref_rate)}</strong> to <strong>{number(rec_rate)}</strong> ({percent(k['price_change_pct'])}) "
-            f"captures higher margin per room while shifting expected new room sales from "
-            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong>, "
-            f"lifting simulated revenue by <strong>{percent(k['simulated_revenue_change_pct'])}</strong>."
+            f"<strong>Strong demand supports a rate increase:</strong> Projected demand "
+            f"(<strong>{whole_rooms_floor(demand)} rooms</strong>) is outpacing your "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong>, giving you pricing power to push rates "
+            f"without risking empty inventory. Raising your nightly rate by <strong>{percent(k['price_change_pct'])}</strong> "
+            f"(from <strong>{number(ref_rate)}</strong> to <strong>{number(rec_rate)}</strong>) trades modest volume "
+            f"(from <strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong> sold) "
+            f"for a higher rate per room—lifting projected room revenue by "
+            f"<strong>{percent(k['simulated_revenue_change_pct'])}</strong>"
         )
     elif round(rec_rate, 2) < round(ref_rate, 2):
+        gap_text = (
+            f"—leaving roughly <strong>{empty_gap:,d} rooms</strong> likely to go empty"
+            if empty_gap > 0
+            else ""
+        )
         driver = (
-            f"Available inventory (<strong>{whole_rooms_floor(inventory)} rooms</strong>) exceeds baseline demand "
-            f"(<strong>{whole_rooms_floor(demand)} rooms</strong>) at the reference rate, and assumed elasticity "
-            f"(<strong>{analyzed_elasticity:.2f}</strong>) indicates enough volume response to outweigh the lower unit price. "
-            f"Lowering the room rate from <strong>{number(ref_rate)}</strong> to <strong>{number(rec_rate)}</strong> "
-            f"({percent(k['price_change_pct'])}) stimulates expected new room sales from "
-            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong>, "
-            f"lifting simulated revenue by <strong>{percent(k['simulated_revenue_change_pct'])}</strong>."
+            f"<strong>Opportunity to fill unsold rooms:</strong> You have "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong> (factoring in expected cancellations), "
+            f"while current booking pace projects only <strong>{whole_rooms_floor(demand)} new bookings</strong> at your "
+            f"<strong>{number(ref_rate)}</strong> reference rate{gap_text}. Adjusting the rate by "
+            f"<strong>{percent(k['price_change_pct'])}</strong> to <strong>{number(rec_rate)}</strong> captures "
+            f"price-sensitive demand (elasticity <strong>{analyzed_elasticity:.2f}</strong>), pacing to sell "
+            f"<strong>{whole_rooms_floor(rec_sales)} rooms</strong> instead of "
+            f"<strong>{whole_rooms_floor(ref_sales)}</strong> and generating "
+            f"<strong>{percent(k['simulated_revenue_change_pct'])}</strong> more room revenue"
         )
     else:
         driver = (
-            f"Holding the reference room rate at <strong>{number(ref_rate)}</strong> maximizes simulated revenue "
-            f"given baseline demand (<strong>{whole_rooms_floor(demand)} rooms</strong>), available inventory "
-            f"(<strong>{whole_rooms_floor(inventory)} rooms</strong>), and assumed elasticity "
-            f"(<strong>{analyzed_elasticity:.2f}</strong>), yielding <strong>{whole_rooms_floor(ref_sales)}</strong> "
-            "expected new room sales within your policy guardrails."
+            f"<strong>Hold current rates:</strong> Your current nightly rate of <strong>{number(ref_rate)}</strong> "
+            f"already strikes the best balance between occupancy and rate. Given "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong>, "
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, and guest price sensitivity "
+            f"(<strong>{analyzed_elasticity:.2f}</strong>), discounting would erode your rate unnecessarily while raising rates "
+            f"would lose too much volume—keeping you at an estimated <strong>{whole_rooms_floor(ref_sales)} new bookings</strong>"
         )
     return driver
 
