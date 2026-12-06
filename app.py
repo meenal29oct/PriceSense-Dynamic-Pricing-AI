@@ -216,17 +216,16 @@ def get_action_theme_class(actionable: bool, price_change_pct) -> str:
 default_stay_date = date.today() + timedelta(days=30)
 
 with st.sidebar:
-    st.markdown("### Scenario & Controls")
+    st.markdown("### Forecast a Price")
 
     preset_names = get_preset_names()
     preset_name = st.selectbox(
-        "Business scenario preset",
+        "Starting Point",
         preset_names,
-        help="Load a pre-configured hotel operating scenario or customize values below.",
+        help="Loads sample inputs and assumptions. Replace them with your own hotel records or planned assumptions.",
     )
     st.caption(
-        "Assumed retention rate and price elasticity differ per scenario and can be "
-        "adjusted in Advanced Parameter Settings."
+        "The form below displays default historical values. Adjust using real-time records for bookings and enter your own pricing assumptions."
     )
 
     preset = get_business_preset(preset_name)
@@ -234,35 +233,35 @@ with st.sidebar:
     a = preset["business_assumptions"]
 
     with st.form("business_pricing_form"):
-        st.markdown("**Core Stay Parameters**")
+        st.markdown("**Current Booking Details**")
 
         stay_date = st.date_input(
             "Stay date",
             value=default_stay_date,
             key=f"date_{preset_name}",
-            help="Defaults to 30 days from today so the 30-day advance cutoff aligns with today.",
+            help="Starts 30 days from today and predicts up to 30 days from that date.",
         )
 
         reservations = st.number_input(
-            "Existing reservations (rooms)",
+            "Rooms already booked",
             min_value=0,
             max_value=5000,
             value=int(u["rooms_on_books"]),
             step=1,
             key=f"rooms_{preset_name}",
-            help="Confirmed bookings currently on the books at the 30-day decision cutoff.",
+            help="Count of rooms already booked in your reservation system on the decision date.",
         )
 
         c_adr, c_cap = st.columns(2)
         adr = c_adr.number_input(
-            "Reference ADR",
+            "Reference Room Rate",
             min_value=0.01,
             max_value=10000.0,
             value=float(u["historical_adr_30d"]),
             step=1.0,
             format="%.2f",
             key=f"adr_{preset_name}",
-            help="Historical 30-day Average Daily Rate used as the baseline reference price.",
+            help="Enter the average nightly rate over the last 30 days as a baseline.",
         )
         capacity = c_cap.number_input(
             "Capacity",
@@ -271,69 +270,72 @@ with st.sidebar:
             value=int(a["hotel_capacity"]),
             step=1,
             key=f"capacity_{preset_name}",
-            help="Total physical room count for the property.",
+            help="Total count of physical rooms to book in hotel, inclusive of already booked rooms.",
         )
 
-        with st.expander("Advanced Parameter Settings", expanded=False):
+        with st.expander("Booking Pace and Price Limits", expanded=False):
+            st.caption(
+            "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions"
+            )
             d1, d2 = st.columns(2)
             demand7 = d1.number_input(
-                "7d demand",
+                "Weekly Average Demand (Rooms Per Day)",
                 min_value=0,
                 max_value=5000,
                 value=int(round(float(u["historical_demand_7d"]))),
                 step=1,
                 key=f"d7_{preset_name}",
-                help="Rolling 7-day demand (rooms/day), adjusted in whole-room increments.",
+                help="Enter average new rooms booked per day over the last 7 days, rounded to a whole number.",
             )
             demand30 = d2.number_input(
-                "30d demand",
+                "Monthly Average Demand (Rooms Per Day)",
                 min_value=0,
                 max_value=5000,
                 value=int(round(float(u["historical_demand_30d"]))),
                 step=1,
                 key=f"d30_{preset_name}",
-                help="Rolling 30-day demand (rooms/day), adjusted in whole-room increments.",
+                help="Enter average new rooms booked per day over the last 30 days, rounded to a whole number.",
             )
 
             elasticity = st.number_input(
-                "Price elasticity",
+                "Price Elasticity",
                 min_value=-10.0,
                 max_value=0.0,
                 value=float(a["price_elasticity"]),
                 step=0.1,
                 format="%.2f",
                 key=f"elasticity_{preset_name}",
-                help="Price elasticity of incremental demand (must be <= 0; e.g., -1.5 means a 1% price increase lowers incremental demand by 1.5%).",
+                help="Enter an assumed price sensitivity. For example, −1.5 means a small 1% rate increase implies about 1.5% fewer new rooms demanded.",
             )
 
             retention = st.slider(
-                "Retention rate (%)",
+                "Retention Rate (%)",
                 min_value=0,
                 max_value=100,
                 value=int(round(float(u["historical_retention_rate"] * 100))),
                 step=1,
                 key=f"retention_{preset_name}",
-                help="Expected percentage of existing reservations that materialize without cancellation.",
+                help="Expected percentage of existing reservations that turn into actual stays wihtout cancellation. For example, use historical cancellations rate and subtract from 100% for retention rate.",
             )
 
             minimum = st.slider(
-                "Min price (% of ref)",
+                "Max Discount (% of Reference Price)",
                 min_value=10,
                 max_value=100,
                 value=int(round(float(a["minimum_price_multiplier"] * 100))),
                 step=5,
                 key=f"min_{preset_name}",
-                help="Lowest permitted candidate price as a percentage of the reference price.",
+                help="Set your policy floor. Enter 80 to allow rates down to 80% of the reference rate.",
             )
 
             maximum = st.slider(
-                "Max price (% of ref)",
+                "Max Markup (% of Reference Price)",
                 min_value=100,
                 max_value=500,
                 value=int(round(float(a["maximum_price_multiplier"] * 100))),
                 step=5,
                 key=f"max_{preset_name}",
-                help="Highest permitted candidate price as a percentage of the reference price.",
+                help="Set your policy ceiling. Enter 120 to allow rates up to 120% of the reference rate.",
             )
 
             increment = st.number_input(
@@ -344,7 +346,7 @@ with st.sidebar:
                 step=0.50,
                 format="%.2f",
                 key=f"increment_{preset_name}",
-                help="Currency step size between evaluated candidate prices within the guardrail band.",
+                help="Choose the unit incremental for the model to use",
             )
 
         submitted = st.form_submit_button(
