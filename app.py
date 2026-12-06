@@ -252,8 +252,7 @@ with st.sidebar:
             help="Count of rooms already booked in your reservation system on the decision date.",
         )
 
-        c_adr, c_cap = st.columns(2)
-        adr = c_adr.number_input(
+        adr = st.number_input(
             "Reference Room Rate",
             min_value=0.01,
             max_value=10000.0,
@@ -263,8 +262,8 @@ with st.sidebar:
             key=f"adr_{preset_name}",
             help="Enter the average nightly rate over the last 30 days as a baseline.",
         )
-        capacity = c_cap.number_input(
-            "Capacity",
+        capacity = st.number_input(
+            "Total Rooms",
             min_value=1,
             max_value=5000,
             value=int(a["hotel_capacity"]),
