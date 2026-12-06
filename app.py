@@ -1,6 +1,5 @@
 from datetime import date, timedelta
 from html import escape
-import inspect
 import logging
 import math
 from pathlib import Path
@@ -23,7 +22,6 @@ from components.business_presets import (
 )
 from components.ui import (
     load_styles,
-    render_header,
 )
 
 st.set_page_config(
@@ -48,14 +46,34 @@ CUSTOM_CSS = (
     "    color: #0F172A;\n"
     "}\n"
     ".block-container { max-width: 1380px; padding: 1.5rem 2.25rem 1.75rem 2.25rem; }\n"
-    "/* Hide extra pills/badges in Section 2.1 header while keeping custom subtitle visible */\n"
-    ".ps-header-badges, .ps-badge-row, .header-badges { display: none !important; }\n"
-    ".ps-header-subtitle, .header-subtitle {\n"
-    "    display: block !important;\n"
-    "    color: #475569 !important;\n"
-    "    font-size: 1.02rem !important;\n"
-    "    font-weight: 500 !important;\n"
-    "    margin-top: 0.25rem !important;\n"
+    "/* Custom HTML Executive Header */\n"
+    ".ps-custom-header {\n"
+    "    margin-bottom: 1.35rem;\n"
+    "    padding-bottom: 0.9rem;\n"
+    "    border-bottom: 1px solid #E2E8F0;\n"
+    "}\n"
+    ".ps-custom-eyebrow {\n"
+    "    font-size: 0.85rem;\n"
+    "    font-weight: 700;\n"
+    "    text-transform: uppercase;\n"
+    "    letter-spacing: 0.08em;\n"
+    "    color: #0D9488;\n"
+    "    margin-bottom: 0.2rem;\n"
+    "}\n"
+    ".ps-custom-title {\n"
+    "    font-size: 2.35rem;\n"
+    "    font-weight: 800;\n"
+    "    line-height: 1.1;\n"
+    "    color: #0F233C;\n"
+    "    letter-spacing: -0.025em;\n"
+    "    margin: 0 0 0.35rem 0;\n"
+    "}\n"
+    ".ps-custom-subtitle {\n"
+    "    font-size: 1.02rem;\n"
+    "    font-weight: 500;\n"
+    "    color: #475569;\n"
+    "    line-height: 1.4;\n"
+    "    margin: 0;\n"
     "}\n"
     "/* Distinct Deep-Navy Control Rail (Sidebar) */\n"
     "section[data-testid='stSidebar'] { background-color: #0F233C; border-right: 1px solid #1E3A5F; }\n"
@@ -796,25 +814,16 @@ if submitted:
 
 
 # ------------------------------------------------------------
-# Header & Executive Canvas
+# Custom HTML Header & Executive Canvas
 # ------------------------------------------------------------
-HEADER_TAGLINE = (
-    "A ML-powered pricing support tool to help forecast smarter and price more confidently"
+st.markdown(
+    "<div class='ps-custom-header'>"
+    "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
+    "<h1 class='ps-custom-title'>PriceSense</h1>"
+    "<p class='ps-custom-subtitle'>A ML-powered pricing support tool to help forecast smarter and price more confidently</p>"
+    "</div>",
+    unsafe_allow_html=True,
 )
-header_sig = inspect.signature(render_header)
-header_kwargs = {}
-for param_name in header_sig.parameters:
-    if param_name == "subtitle":
-        header_kwargs["subtitle"] = HEADER_TAGLINE
-    elif param_name in ("badges", "pills", "tags"):
-        header_kwargs[param_name] = []
-
-render_header(**header_kwargs)
-if "subtitle" not in header_sig.parameters:
-    st.markdown(
-        f"<p class='ps-header-subtitle' style='margin-top: -0.65rem; margin-bottom: 1.15rem;'>{HEADER_TAGLINE}</p>",
-        unsafe_allow_html=True,
-    )
 
 if st.session_state.simple_error:
     st.error(st.session_state.simple_error)
@@ -1043,7 +1052,7 @@ if result is not None:
     # ------------------------------------------------------------
     tab_bench, tab_scen, tab_gov = st.tabs(
         [
-            "Compare Pricing Strategies",
+            "Strategy Benchmarks",
             "Demand Uncertainty Scenarios",
             "Model Governance & Limitations",
         ]
