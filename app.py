@@ -1,10 +1,11 @@
-from pathlib import Path
 from datetime import date, timedelta
 from html import escape
 import inspect
 import logging
 import math
+from pathlib import Path
 import sys
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -592,7 +593,7 @@ with st.sidebar:
 
         with st.expander("Booking Pace and Price Limits", expanded=False):
             st.caption(
-                "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions."
+                "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions"
             )
             d1, d2 = st.columns(2)
             demand7 = d1.number_input(
@@ -1119,4 +1120,3 @@ with st.expander("About PriceSense", expanded=False):
         )
 
 st.caption("PriceSense | Carnegie Mellon University | Tepper School of Business")
-```[cite: 1, 2]
