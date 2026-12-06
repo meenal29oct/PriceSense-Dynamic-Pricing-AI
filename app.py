@@ -339,7 +339,7 @@ with st.sidebar:
             )
 
             increment = st.number_input(
-                "Candidate price step",
+                "Custom Rate Increment",
                 min_value=0.10,
                 max_value=100.0,
                 value=float(a["price_increment"]),
@@ -684,7 +684,7 @@ if result is not None:
 else:
     if not st.session_state.simple_error:
         st.info(
-            "Configure your stay parameters and scenario assumptions in the sidebar, "
+            "Enter your current booking details in the sidebar, "
             "then click **Analyze & Optimize** to generate a pricing recommendation."
         )
 
