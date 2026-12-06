@@ -55,28 +55,31 @@ CUSTOM_CSS = (
     "    margin-bottom: 1.35rem;\n"
     "    box-shadow: 0 2px 8px rgba(15, 35, 60, 0.12);\n"
     "}\n"
-    ".ps-custom-eyebrow {\n"
+    ".ps-custom-header .ps-custom-eyebrow {\n"
     "    font-size: 0.85rem;\n"
     "    font-weight: 700;\n"
     "    text-transform: uppercase;\n"
     "    letter-spacing: 0.08em;\n"
-    "    color: #79E3D6;\n"
+    "    color: #79E3D6 !important;\n"
     "    margin-bottom: 0.25rem;\n"
     "}\n"
-    ".ps-custom-title {\n"
-    "    font-size: 2.35rem;\n"
-    "    font-weight: 800;\n"
-    "    line-height: 1.1;\n"
-    "    color: #FFFFFF;\n"
+    ".ps-custom-header h1.ps-custom-title,\n"
+    ".ps-custom-header .ps-custom-title {\n"
+    "    font-size: 2.35rem !important;\n"
+    "    font-weight: 800 !important;\n"
+    "    line-height: 1.1 !important;\n"
+    "    color: #FFFFFF !important;\n"
     "    letter-spacing: -0.025em;\n"
-    "    margin: 0 0 0.4rem 0;\n"
+    "    margin: 0 0 0.4rem 0 !important;\n"
+    "    padding: 0 !important;\n"
     "}\n"
-    ".ps-custom-subtitle {\n"
+    ".ps-custom-header p.ps-custom-subtitle,\n"
+    ".ps-custom-header .ps-custom-subtitle {\n"
     "    font-size: 1.02rem;\n"
     "    font-weight: 400;\n"
-    "    color: #CBD5E1;\n"
+    "    color: #CBD5E1 !important;\n"
     "    line-height: 1.4;\n"
-    "    margin: 0;\n"
+    "    margin: 0 !important;\n"
     "}\n"
     "/* Distinct Deep-Navy Control Rail (Sidebar) */\n"
     "section[data-testid='stSidebar'] { background-color: #0F233C; border-right: 1px solid #1E3A5F; }\n"
@@ -524,7 +527,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", 2, "", ""),
         ("Expected new room sales", 1, " rooms", " rooms"),
-        ("Total occupancy", 1, "%", " pp"),
+        ("Total occupancy", 1, "%", "%"),
         ("Simulated revenue from new bookings", 2, "", ""),
     ]
 
@@ -533,7 +536,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
             "<div class='ps-card-header'>Before and After Rate Comparison</div>"
             "<div class='ps-card-sub'>"
             "Expected new sales equal simulated new-booking revenue divided by the room rate; "
-            "occupancy adds those sales to retained bookings (pp = percentage points)."
+            "occupancy adds those sales to retained bookings."
             "</div>",
             unsafe_allow_html=True,
         )
@@ -822,8 +825,8 @@ if submitted:
 st.markdown(
     "<div class='ps-custom-header'>"
     "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
-    "<h1 class='ps-custom-title'>PriceSense</h1>"
-    "<p class='ps-custom-subtitle'>A ML-powered pricing support tool to help forecast smarter and price more confidently</p>"
+    "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
+    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>A ML-powered pricing support tool to help forecast smarter and price more confidently</p>"
     "</div>",
     unsafe_allow_html=True,
 )
@@ -854,9 +857,9 @@ if result is not None:
     price_action_title = "Keep the reference rate"
     if actionable and before_rate is not None and after_rate is not None:
         if round(after_rate, 2) > round(before_rate, 2):
-            price_action_title = "Raise the room rate"
+            price_action_title = "Raise the price"
         elif round(after_rate, 2) < round(before_rate, 2):
-            price_action_title = "Lower the room rate"
+            price_action_title = "Lower the price"
 
     # ------------------------------------------------------------
     # Top Focal Row: Recommended Price + Colored Action Card
