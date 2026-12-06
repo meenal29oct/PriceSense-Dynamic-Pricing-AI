@@ -119,7 +119,7 @@ CUSTOM_CSS = (
     "    color: #F1F5F9 !important;\n"
     "    fill: currentColor !important;\n"
     "}\n"
-    "/* Crisp '?' Tooltip Icons in Sidebar (Stroke-Only so '?' Stays Visible) */\n"
+    "/* Crisp '?' Tooltip Icons in Sidebar */\n"
     "section[data-testid='stSidebar'] [data-testid='stTooltipIcon'],\n"
     "section[data-testid='stSidebar'] [data-testid='stTooltipHoverTarget'] {\n"
     "    color: #F1F5F9 !important;\n"
@@ -134,7 +134,7 @@ CUSTOM_CSS = (
     "div[data-baseweb='tooltip'], div[data-baseweb='tooltip'] * {\n"
     "    color: #0F172A !important;\n"
     "}\n"
-    "/* Sidebar Typography & Cards */\n"
+    "/* Sidebar Typography, Expander Visibility & Cards */\n"
     "section[data-testid='stSidebar'] h1, section[data-testid='stSidebar'] h2, section[data-testid='stSidebar'] h3,\n"
     "section[data-testid='stSidebar'] p, section[data-testid='stSidebar'] label, section[data-testid='stSidebar'] .stMarkdown,\n"
     "section[data-testid='stSidebar'] [data-testid='stWidgetLabel'] p { color: #F1F5F9 !important; }\n"
@@ -142,15 +142,21 @@ CUSTOM_CSS = (
     "section[data-testid='stSidebar'] .ps-sidebar-heading strong {\n"
     "    color: #79E3D6 !important;\n"
     "}\n"
-    "section[data-testid='stSidebar'] [data-testid='stCaptionContainer'] p { color: #94A3B8 !important; }\n"
+    "section[data-testid='stSidebar'] [data-testid='stCaptionContainer'] p { color: #CBD5E1 !important; }\n"
     "section[data-testid='stSidebar'] [data-testid='stForm'] {\n"
     "    border: 1px solid #23436B; background-color: #152D4B; border-radius: 10px; padding: 0.85rem;\n"
     "}\n"
     "section[data-testid='stSidebar'] [data-testid='stExpander'] {\n"
-    "    background-color: #102540; border: 1px solid #264973; border-radius: 8px;\n"
+    "    background-color: #102540 !important; border: 1px solid #3B6998 !important; border-radius: 8px;\n"
     "}\n"
     "section[data-testid='stSidebar'] [data-testid='stExpander'] summary,\n"
-    "section[data-testid='stSidebar'] [data-testid='stExpander'] summary p { color: #E2E8F0 !important; }\n"
+    "section[data-testid='stSidebar'] [data-testid='stExpander'] summary p,\n"
+    "section[data-testid='stSidebar'] [data-testid='stExpander'] summary span,\n"
+    "section[data-testid='stSidebar'] [data-testid='stExpander'] summary svg {\n"
+    "    color: #FFFFFF !important;\n"
+    "    fill: #FFFFFF !important;\n"
+    "    font-weight: 600 !important;\n"
+    "}\n"
     "/* Crisp White Inputs with Dark Text Inside the Navy Sidebar */\n"
     "section[data-testid='stSidebar'] input, section[data-testid='stSidebar'] [data-baseweb='select'] > div {\n"
     "    background-color: #FFFFFF !important; color: #0F172A !important;\n"
@@ -167,9 +173,10 @@ CUSTOM_CSS = (
     "    height: 100%;\n"
     "}\n"
     ".ps-hero-label { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 0.25rem; }\n"
-    ".ps-hero-price { font-size: 3.4rem; font-weight: 800; line-height: 1.05; color: #0F233C; letter-spacing: -0.03em; }\n"
+    ".ps-hero-price { font-size: 3.1rem; font-weight: 800; line-height: 1.08; color: #0F233C; letter-spacing: -0.03em; }\n"
+    ".ps-hero-price-blocked { font-size: 2.15rem; font-weight: 800; line-height: 1.15; color: #92400E; letter-spacing: -0.02em; }\n"
     ".ps-hero-delta { font-size: 0.98rem; font-weight: 600; color: #0F233C; margin-top: 0.45rem; }\n"
-    ".ps-hero-delta-muted { font-size: 0.95rem; font-weight: 500; color: #64748B; margin-top: 0.45rem; }\n"
+    ".ps-hero-delta-muted { font-size: 0.95rem; font-weight: 500; color: #475569; margin-top: 0.45rem; }\n"
     "/* Recommendation-Colored Action Card */\n"
     ".ps-action-card {\n"
     "    border-radius: 12px;\n"
@@ -207,16 +214,16 @@ CUSTOM_CSS = (
     "}\n"
     ".ps-action-hold .ps-hero-label, .ps-action-hold .ps-action-title { color: #92400E; }\n"
     ".ps-action-title { font-size: 1.28rem; font-weight: 700; margin-bottom: 0.35rem; }\n"
-    ".ps-action-body { font-size: 0.95rem; color: #1E293B; line-height: 1.45; }\n"
+    ".ps-action-body { font-size: 0.95rem; color: #1E293B; line-height: 1.48; }\n"
     "/* Supporting KPI Metric Cards */\n"
     "[data-testid='stMetric'] {\n"
     "    background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;\n"
     "    padding: 0.95rem 1.1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);\n"
     "}\n"
     "[data-testid='stMetricLabel'] { font-size: 0.8rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.03em; }\n"
-    "[data-testid='stMetricValue'] { font-size: 1.7rem; font-weight: 700; color: #0F233C; }\n"
+    "[data-testid='stMetricValue'] { font-size: 1.65rem; font-weight: 700; color: #0F233C; }\n"
     ".ps-card-header { font-size: 0.98rem; font-weight: 700; color: #0F233C; margin-bottom: 0.15rem; }\n"
-    ".ps-card-sub { font-size: 0.82rem; color: #64748B; margin-bottom: 0.55rem; }\n"
+    ".ps-card-sub { font-size: 0.82rem; color: #475569; margin-bottom: 0.55rem; }\n"
     "/* Clean Card Styling for Before & After Markdown Table */\n"
     "[data-testid='stMarkdownContainer'] table { width: 100%; background-color: #FFFFFF; border-radius: 8px; }\n"
     "/* Crimson Red Analyze & Optimize Button */\n"
@@ -243,11 +250,11 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # Formatting, Validation, & Domain Label Helpers
 # ------------------------------------------------------------
 def number(value):
-    return "N/A" if value is None else f"{value:,.2f}"
+    return "N/A" if value is None else f"{float(value):,.2f}"
 
 
 def percent(value):
-    return "N/A" if value is None else f"{value:+.2f}%"
+    return "N/A" if value is None else f"{float(value):+.2f}%"
 
 
 def whole_rooms_floor(value):
@@ -265,7 +272,7 @@ def display_value(value, minimum=0.0):
 
 
 def compact_number(value, places=1, signed=False):
-    rounded = round(value, places) or 0
+    rounded = round(float(value), places) or 0.0
     spec = f"{'+' if signed else ''},.{places}f"
     return format(rounded, spec).rstrip("0").rstrip(".")
 
@@ -288,6 +295,9 @@ FEATURE_LABELS = {
     "historical_retention_rate": "Retention rate",
     "hotel_capacity": "Total rooms",
     "price_elasticity": "Price elasticity",
+    "minimum_price_multiplier": "Minimum rate limit (% of reference rate)",
+    "maximum_price_multiplier": "Maximum rate limit (% of reference rate)",
+    "price_increment": "Custom rate increment",
 }
 
 RESULT_LABELS = {
@@ -300,21 +310,35 @@ RESULT_LABELS = {
     "benchmark_available": "Available",
     "expected_incremental_sales": "Expected new room sales",
     "price_strategy": "Pricing strategy",
+    "baseline": "Baseline demand forecast (point estimate)",
+    "lower": "Low-demand scenario (10th percentile bound)",
+    "upper": "High-demand scenario (90th percentile bound)",
+    "static_reference_adr": "Hold reference nightly rate",
+    "heuristic_occupancy_rule": "Rule-based occupancy pricing",
+    "unconstrained_optimal": "Unconstrained revenue-maximizing rate",
+    "constrained_optimal": "PriceSense guardrailed recommendation",
+    "recommended_optimal": "PriceSense guardrailed recommendation",
 }
 
 
 def friendly_label(value):
-    text = str(value)
+    text = str(value).strip()
+    key = text.lower()
+    if text in FEATURE_LABELS:
+        return FEATURE_LABELS[text]
+    if text in RESULT_LABELS:
+        return RESULT_LABELS[text]
+    if key in RESULT_LABELS:
+        return RESULT_LABELS[key]
     readable = text.replace("_", " ").strip()
-    return FEATURE_LABELS.get(
-        text, RESULT_LABELS.get(text, readable[:1].upper() + readable[1:])
-    )
+    return readable[:1].upper() + readable[1:]
 
 
 def friendly_warning(value):
     text = str(value)
     for feature, label in FEATURE_LABELS.items():
         text = text.replace(feature, label)
+    text = text.replace("No Action", "No Price Recommendation")
     return text
 
 
@@ -346,6 +370,11 @@ def validate_request(stay, inputs, policy):
         return (
             "Rooms already booked exceed Total Rooms. "
             "Check the reservation count or the hotel's sellable capacity."
+        )
+    if policy["minimum_price_multiplier"] > policy["maximum_price_multiplier"]:
+        return (
+            "Minimum allowed rate cannot exceed maximum allowed rate. "
+            "Adjust your discount floor or markup ceiling."
         )
     span = inputs["historical_adr_30d"] * (
         policy["maximum_price_multiplier"] - policy["minimum_price_multiplier"]
@@ -400,6 +429,26 @@ def unit_elastic_tie(candidates, kpis, elasticity):
     )
 
 
+def default_elasticity_boundary_applies(k, rec, analyzed_elasticity):
+    """Check whether default elasticity (-1.5) & nonbinding inventory boundary conditions hold."""
+    if not math.isclose(analyzed_elasticity, -1.5, abs_tol=1e-6):
+        return False
+    rec_price = display_value(k.get("recommended_price"), 0.01)
+    min_price = display_value(rec.get("minimum_permitted_price"), 0.01)
+    max_price = display_value(rec.get("maximum_permitted_price"), 0.01)
+    inventory = display_value(k.get("available_inventory"))
+    demand = display_value(k.get("baseline_demand"))
+    ref_price = display_value(k.get("reference_price"), 0.01)
+    if None in (rec_price, min_price, max_price, inventory, demand, ref_price):
+        return False
+    at_boundary = math.isclose(rec_price, min_price, abs_tol=0.02) or math.isclose(
+        rec_price, max_price, abs_tol=0.02
+    )
+    projected_sales_at_rec = demand * ((rec_price / ref_price) ** analyzed_elasticity)
+    nonbinding_inventory = inventory > projected_sales_at_rec + 1e-6
+    return at_boundary and nonbinding_inventory
+
+
 def friendly_table(frame):
     display = frame.rename(columns=friendly_label).copy()
     for col in display.select_dtypes(include="number"):
@@ -416,6 +465,11 @@ def friendly_table(frame):
             )
     for col in display.select_dtypes(include="bool"):
         display[col] = display[col].map({True: "Yes", False: "No"})
+    for col in display.select_dtypes(include=["object", "string"]):
+        if "scenario" in col.lower():
+            display[col] = display[col].map(
+                lambda value: friendly_label(value) if pd.notna(value) else "Unavailable"
+            )
     return display
 
 
@@ -492,6 +546,63 @@ def render_training_ranges(result, inputs):
     if rows:
         st.markdown("**Inputs Compared with Historical Training Ranges**")
         st.dataframe(rows, hide_index=True, use_container_width=True)
+
+
+def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
+    """Explain why the price increases, decreases, or holds using demand, inventory & sales."""
+    ref_rate = display_value(k.get("reference_price"), 0.01)
+    rec_rate = display_value(k.get("recommended_price"), 0.01)
+    ref_rev = display_value(k.get("reference_incremental_revenue"))
+    rec_rev = display_value(k.get("simulated_incremental_revenue"))
+    demand = display_value(k.get("baseline_demand"))
+    inventory = display_value(k.get("available_inventory"))
+
+    if not actionable:
+        raw_reason = friendly_warning(
+            rec.get(
+                "recommendation_explanation",
+                "Optimization is blocked because net available inventory is zero or input constraints prevent a valid rate adjustment.",
+            )
+        )
+        return (
+            f"<strong>Why pricing is blocked:</strong> {escape(raw_reason)} "
+            f"Available inventory is <strong>{whole_rooms_floor(inventory)} rooms</strong> "
+            f"against a baseline forecast demand of <strong>{whole_rooms_floor(demand)} rooms</strong>, "
+            "so no new-booking rate optimization can be executed."
+        )
+
+    ref_sales = (ref_rev / ref_rate) if (ref_rev is not None and ref_rate) else None
+    rec_sales = (rec_rev / rec_rate) if (rec_rev is not None and rec_rate) else None
+
+    if round(rec_rate, 2) > round(ref_rate, 2):
+        driver = (
+            f"Forecast demand (<strong>{whole_rooms_floor(demand)} rooms</strong>) is strong relative to "
+            f"available inventory (<strong>{whole_rooms_floor(inventory)} rooms</strong>) at elasticity "
+            f"<strong>{analyzed_elasticity:.2f}</strong>. Raising the room rate from "
+            f"<strong>{number(ref_rate)}</strong> to <strong>{number(rec_rate)}</strong> ({percent(k['price_change_pct'])}) "
+            f"captures higher margin per room while shifting expected new room sales from "
+            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong>, "
+            f"lifting simulated revenue by <strong>{percent(k['simulated_revenue_change_pct'])}</strong>."
+        )
+    elif round(rec_rate, 2) < round(ref_rate, 2):
+        driver = (
+            f"Available inventory (<strong>{whole_rooms_floor(inventory)} rooms</strong>) exceeds baseline demand "
+            f"(<strong>{whole_rooms_floor(demand)} rooms</strong>) at the reference rate, and assumed elasticity "
+            f"(<strong>{analyzed_elasticity:.2f}</strong>) indicates enough volume response to outweigh the lower unit price. "
+            f"Lowering the room rate from <strong>{number(ref_rate)}</strong> to <strong>{number(rec_rate)}</strong> "
+            f"({percent(k['price_change_pct'])}) stimulates expected new room sales from "
+            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong>, "
+            f"lifting simulated revenue by <strong>{percent(k['simulated_revenue_change_pct'])}</strong>."
+        )
+    else:
+        driver = (
+            f"Holding the reference room rate at <strong>{number(ref_rate)}</strong> maximizes simulated revenue "
+            f"given baseline demand (<strong>{whole_rooms_floor(demand)} rooms</strong>), available inventory "
+            f"(<strong>{whole_rooms_floor(inventory)} rooms</strong>), and assumed elasticity "
+            f"(<strong>{analyzed_elasticity:.2f}</strong>), yielding <strong>{whole_rooms_floor(ref_sales)}</strong> "
+            "expected new room sales within your policy guardrails."
+        )
+    return driver
 
 
 def render_before_after(kpis, actionable, analyzed_capacity):
@@ -729,7 +840,7 @@ with st.sidebar:
 
 
 # ------------------------------------------------------------
-# Execution State (Clean Slate on Page Load/Refresh)
+# Execution State (Clean Slate on Refresh & Input Change)
 # ------------------------------------------------------------
 user_inputs = {
     "stay_date": stay_date.isoformat() if isinstance(stay_date, date) else None,
@@ -752,7 +863,6 @@ current_request = (preset_name, user_inputs, business_assumptions)
 previous_request = st.session_state.get("submitted_request")
 inputs_changed = previous_request is not None and previous_request != current_request
 
-# Always clear results when not submitting (ensures browser refresh starts completely clean)
 if not submitted:
     st.session_state.simple_result = None
     st.session_state.simple_error = None
@@ -791,7 +901,7 @@ else:
             rec_price = (
                 number(res_kpis.get("recommended_price"))
                 if res_kpis.get("actionable_recommendation")
-                else "No Action"
+                else "No Price Recommendation"
             )
             st.session_state.run_history.append(
                 {
@@ -850,8 +960,8 @@ if result is not None:
         "display_result_elasticity", float(elasticity)
     )
     action_theme = get_action_theme_class(actionable, k.get("price_change_pct"))
-    clean_explanation = escape(
-        friendly_warning(rec.get("recommendation_explanation", ""))
+    narrative_html = build_recommendation_narrative(
+        k, rec, actionable, analyzed_elasticity
     )
 
     before_rate = display_value(k.get("reference_price"), 0.01)
@@ -864,9 +974,9 @@ if result is not None:
             price_action_title = "Lower the room rate"
 
     # ------------------------------------------------------------
-    # Top Focal Row: Recommended Price + Colored Action Card
+    # Top Focal Row: Recommended Price + Explainable Action Card
     # ------------------------------------------------------------
-    hero_left, hero_right = st.columns([1, 1.45], gap="large")
+    hero_left, hero_right = st.columns([1, 1.55], gap="large")
 
     with hero_left:
         if actionable:
@@ -880,8 +990,8 @@ if result is not None:
         else:
             left_html = (
                 "<div class='ps-hero-price-plain'>"
-                "<div class='ps-hero-label'>Recommended Room Price</div>"
-                "<div class='ps-hero-price'>No Action</div>"
+                "<div class='ps-hero-label'>Recommendation Status</div>"
+                "<div class='ps-hero-price-blocked'>No Price Recommendation</div>"
                 f"<div class='ps-hero-delta-muted'>Reference rate: {number(k['reference_price'])}</div>"
                 "</div>"
             )
@@ -893,27 +1003,29 @@ if result is not None:
                 f"<div class='ps-action-card {action_theme}'>"
                 "<div class='ps-hero-label'>Recommended Pricing Action</div>"
                 f"<div class='ps-action-title'>{escape(price_action_title)}</div>"
-                "<div class='ps-action-body'>"
-                f"Adjust room rate from <strong>{number(k['reference_price'])}</strong> to "
-                f"<strong>{number(k['recommended_price'])}</strong> ({percent(k['price_change_pct'])}) "
-                f"within policy guardrails ({number(rec.get('minimum_permitted_price'))}&ndash;{number(rec.get('maximum_permitted_price'))})."
+                f"<div class='ps-action-body'>{narrative_html} "
+                f"(Policy guardrails: {number(rec.get('minimum_permitted_price'))}&ndash;{number(rec.get('maximum_permitted_price'))})."
                 "</div>"
                 "</div>"
             )
         else:
+            blocked_title = friendly_warning(
+                str(rec.get("recommendation_status") or "Pricing Optimization Blocked")
+            )
             right_html = (
                 f"<div class='ps-action-card {action_theme}'>"
-                "<div class='ps-hero-label'>Decision Status</div>"
-                f"<div class='ps-action-title'>{escape(str(rec['recommendation_status']))}</div>"
-                f"<div class='ps-action-body'>{clean_explanation}</div>"
+                "<div class='ps-hero-label'>Why Pricing Is Blocked</div>"
+                f"<div class='ps-action-title'>{escape(blocked_title)}</div>"
+                f"<div class='ps-action-body'>{narrative_html}</div>"
                 "</div>"
             )
         st.markdown(right_html, unsafe_allow_html=True)
 
     if not -2.0 <= analyzed_elasticity <= -0.5:
         st.warning(
-            "Price elasticity is outside the evaluated range of −2.0 to −0.5. "
-            "Treat this as a sensitivity example and review carefully before using it."
+            f"**Extreme Price Elasticity Warning:** The entered elasticity ({analyzed_elasticity:.2f}) falls outside the "
+            "evaluated sensitivity range of **−2.00 to −0.50**. Demand response and simulated revenue projections "
+            "at extreme elasticities are highly sensitive and should be treated as illustrative stress tests only."
         )
 
     # ------------------------------------------------------------
@@ -937,7 +1049,7 @@ if result is not None:
         f"{whole_rooms_floor(k['baseline_demand'])} rooms",
         f"80% band: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms",
         delta_color="off",
-        help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms.",
+        help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms (78.49% historical empirical coverage).",
     )
     c3.metric(
         "Available Inventory",
@@ -947,7 +1059,7 @@ if result is not None:
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
 
-    # Risk Disclosures (with readable labels)
+    # Historical Data & Backend Risk Disclosures with Readable Feature Names
     risk_messages = [
         f"**{friendly_label(w.get('title') or w.get('code') or 'Advisory')}:** {friendly_warning(w.get('message', ''))}"
         for w in (result.get("warnings") or [])
@@ -1060,32 +1172,55 @@ if result is not None:
     # ------------------------------------------------------------
     tab_bench, tab_scen, tab_gov = st.tabs(
         [
-            "Pricing Strategy Comparisons",
+            "Pricing Strategy Comparison",
             "Demand Uncertainty Scenarios",
             "Model Governance & Limitations",
         ]
     )
 
     with tab_bench:
-        benchmarks = result.get("benchmark_comparison")
-        if isinstance(benchmarks, pd.DataFrame) and "demand_scenario" in benchmarks.columns:
-            benchmarks = benchmarks[
-                benchmarks["demand_scenario"].astype(str).str.lower() == "baseline"
-            ]
-        render_strategies(benchmarks)
-        if unit_elastic_tie(
-            result.get("candidate_simulation"), k, analyzed_elasticity
-        ):
-            st.caption(
-                "At elasticity −1.0, when available rooms cover demand across tested rates, "
-                "multiple rates can tie on simulated revenue."
+        if not actionable:
+            st.info(
+                "Strategy benchmarks are hidden because no actionable price recommendation could be generated for this blocked scenario."
             )
-        st.caption(
-            "Under default elasticity and nonbinding inventory, optimization can coincide with a "
-            "uniform boundary rate. Simulated uplift does not establish causal AI lift."
-        )
+        else:
+            benchmarks = result.get("benchmark_comparison")
+            if (
+                isinstance(benchmarks, pd.DataFrame)
+                and "demand_scenario" in benchmarks.columns
+            ):
+                benchmarks = benchmarks[
+                    benchmarks["demand_scenario"].astype(str).str.lower() == "baseline"
+                ]
+            render_strategies(benchmarks)
+            if unit_elastic_tie(
+                result.get("candidate_simulation"), k, analyzed_elasticity
+            ):
+                st.caption(
+                    "At elasticity −1.0, when available rooms cover demand across tested rates, "
+                    "multiple rates can tie on simulated revenue."
+                )
+            if default_elasticity_boundary_applies(k, rec, analyzed_elasticity):
+                st.caption(
+                    "Under default elasticity (−1.50) and nonbinding inventory, optimization coincides with a "
+                    "uniform boundary rate. Simulated uplift does not establish causal AI lift."
+                )
+            else:
+                st.caption(
+                    "Simulated revenue comparisons assume user-specified price elasticity and do not establish causal AI lift."
+                )
 
     with tab_scen:
+        cov_pct = display_value(k.get("historical_empirical_coverage_pct"))
+        cov_display = f"{cov_pct:.2f}%" if cov_pct is not None else "78.49%"
+
+        st.markdown(
+            f"**80% Empirical Prediction Interval (Historical Empirical Coverage: {cov_display})**\n\n"
+            "The interval below reflects the 10th-to-90th percentile empirical residual range calibrated on held-out "
+            "historical stays (achieving **78.49%** historical coverage, slightly below the nominal 80% target). "
+            "If realized demand lands near the lower bound after a rate increase, simulated revenue may fall below the baseline projection (potential downside risk)."
+        )
+
         s1, s2, s3 = st.columns(3)
         s1.metric("Lower Demand Bound", f"{whole_rooms_floor(k['lower_demand'])} rooms")
         s2.metric("Baseline Forecast", f"{whole_rooms_floor(k['baseline_demand'])} rooms")
@@ -1114,18 +1249,19 @@ if result is not None:
         metadata = load_model_metadata() or {}
         model_label = metadata.get("model_name", "Random Forest D")
         mae_val = metadata.get("heldout_mae", 8.15)
+        cov_pct = display_value(k.get("historical_empirical_coverage_pct"))
+        cov_display = f"{cov_pct:.2f}%" if cov_pct is not None else "78.49%"
 
         g1, g2, g3 = st.columns(3)
         g1.metric("Forecasting Model", str(model_label))
         g2.metric("Held-Out MAE", f"{float(mae_val):.2f} rooms")
-        g3.metric(
-            "Historical Coverage",
-            f"{number(k['historical_empirical_coverage_pct'])}%",
-        )
+        g3.metric("Historical Coverage", cov_display)
         st.markdown(
-            "- **Horizon & Scope:** 30-day advance booking cutoff calibrated on City Hotel historical demand.\n"
-            "- **Assumptions:** Price elasticity is user-specified rather than causally estimated from price experiments.\n"
-            "- **Execution Policy:** Academic decision-support prototype; no automatic PMS/CRS rate execution."
+            "- **Assumed Price Elasticity:** Price elasticity is user-specified rather than causally estimated from historical price experiments.\n"
+            "- **Simulated Revenue Gains:** Projected revenue changes are model-based simulations under assumed elasticity, not guaranteed financial outcomes.\n"
+            "- **Hypothetical Future Scenarios:** Evaluations for future stay dates represent hypothetical what-if scenarios calibrated on historical City Hotel data at the 30-day advance cutoff.\n"
+            "- **Strategy Ties:** Under unit elasticity or boundary-binding policies, optimization may tie simple rule-based or boundary pricing strategies.\n"
+            "- **Human-in-the-Loop Approval Required:** PriceSense is a decision-support prototype and does not automatically publish rates to a PMS or CRS; human review and approval are mandatory."
         )
 
 else:
@@ -1151,19 +1287,21 @@ with st.expander("About PriceSense", expanded=False):
         st.markdown("**How It Works**")
         st.markdown(
             "- **1. Demand Forecasting:** Predicts remaining incremental room demand and an 80% empirical "
-            "prediction interval using historical booking pace (7-day and 30-day demand) and calendar signals.\n"
+            "prediction interval (78.49% historical coverage) using historical booking pace (7-day and 30-day demand) and calendar signals.\n"
             "- **2. Inventory Accounting:** Adjusts on-the-books reservations by the expected retention rate "
             "to estimate net available room capacity.\n"
             "- **3. Guardrailed Optimization:** Evaluates candidate prices within user-defined minimum and "
             "maximum rate multipliers under an assumed price elasticity to maximize expected incremental revenue."
         )
     with a2:
-        st.markdown("**Intended Use & Operational Boundaries**")
+        st.markdown("**Responsible Use & Operational Boundaries**")
         st.markdown(
-            "- **Decision Support Only:** Designed for human-in-the-loop review; PriceSense does not "
-            "automatically push rate changes to a Property Management System (PMS) or Central Reservation System (CRS).\n"
-            "- **Calibration Scope:** Trained and validated on historical City Hotel reservation data.\n"
-            "- **Currency & Units:** All monetary outputs reflect the source dataset's currency units."
+            "- **Human Approval Required:** Designed strictly for human-in-the-loop decision support; PriceSense never "
+            "pushes rate changes automatically to a Property Management System (PMS) or Central Reservation System (CRS).\n"
+            "- **Assumed Elasticity & Simulated Gains:** Price elasticity is user-assumed and revenue uplifts are simulated, "
+            "including potential downside if realized demand falls toward the lower prediction bound.\n"
+            "- **Hypothetical Future Scenarios & Ties:** Future stay-date analyses are hypothetical scenarios calibrated on City Hotel "
+            "historical data, and optimization may tie simple pricing strategies under flat or boundary-constrained response curves."
         )
 
 st.caption("PriceSense | Carnegie Mellon University | Tepper School of Business")
