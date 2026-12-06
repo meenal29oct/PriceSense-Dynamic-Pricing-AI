@@ -527,7 +527,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", 2, "", ""),
         ("Expected new room sales", 1, " rooms", " rooms"),
-        ("Total occupancy", 1, "%", "%"),
+        ("Total occupancy", 1, "%", " pp"),
         ("Simulated revenue from new bookings", 2, "", ""),
     ]
 
@@ -536,7 +536,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
             "<div class='ps-card-header'>Before and After Rate Comparison</div>"
             "<div class='ps-card-sub'>"
             "Expected new sales equal simulated new-booking revenue divided by the room rate; "
-            "occupancy adds those sales to retained bookings."
+            "occupancy adds those sales to retained bookings (pp = percentage points)."
             "</div>",
             unsafe_allow_html=True,
         )
@@ -729,15 +729,8 @@ with st.sidebar:
 
 
 # ------------------------------------------------------------
-# Execution State (Stale-Result Clearing + Input History Log)
+# Execution State (Clean Slate on Page Load/Refresh)
 # ------------------------------------------------------------
-if "simple_result" not in st.session_state:
-    st.session_state.simple_result = None
-    st.session_state.simple_error = None
-    st.session_state.simple_scenario = None
-if "run_history" not in st.session_state:
-    st.session_state.run_history = []
-
 user_inputs = {
     "stay_date": stay_date.isoformat() if isinstance(stay_date, date) else None,
     "rooms_on_books": int(reservations),
@@ -759,13 +752,22 @@ current_request = (preset_name, user_inputs, business_assumptions)
 previous_request = st.session_state.get("submitted_request")
 inputs_changed = previous_request is not None and previous_request != current_request
 
-if inputs_changed or submitted:
+# Always clear results when not submitting (ensures browser refresh starts completely clean)
+if not submitted:
     st.session_state.simple_result = None
     st.session_state.simple_error = None
     st.session_state.simple_scenario = None
-
-if submitted:
+    if not inputs_changed:
+        st.session_state.submitted_request = None
+        st.session_state.run_history = []
+else:
+    st.session_state.simple_result = None
+    st.session_state.simple_error = None
+    st.session_state.simple_scenario = None
     st.session_state.submitted_request = current_request
+    if "run_history" not in st.session_state:
+        st.session_state.run_history = []
+
     validation_error = validate_request(stay_date, user_inputs, business_assumptions)
     if validation_error:
         st.session_state.simple_error = validation_error
