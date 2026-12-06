@@ -1060,7 +1060,7 @@ if result is not None:
     # ------------------------------------------------------------
     tab_bench, tab_scen, tab_gov = st.tabs(
         [
-            "Strategy Benchmarks",
+            "Pricing Strategy Comparisons",
             "Demand Uncertainty Scenarios",
             "Model Governance & Limitations",
         ]
