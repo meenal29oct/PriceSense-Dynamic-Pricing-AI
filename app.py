@@ -527,7 +527,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", 2, "", ""),
         ("Expected new room sales", 1, " rooms", " rooms"),
-        ("Total occupancy", 1, "%", " pp"),
+        ("Total occupancy", 1, "%", "%"),
         ("Simulated revenue from new bookings", 2, "", ""),
     ]
 
@@ -536,7 +536,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
             "<div class='ps-card-header'>Before and After Rate Comparison</div>"
             "<div class='ps-card-sub'>"
             "Expected new sales equal simulated new-booking revenue divided by the room rate; "
-            "occupancy adds those sales to retained bookings (pp = percentage points)."
+            "occupancy adds those sales to retained bookings."
             "</div>",
             unsafe_allow_html=True,
         )
@@ -859,9 +859,9 @@ if result is not None:
     price_action_title = "Keep the reference rate"
     if actionable and before_rate is not None and after_rate is not None:
         if round(after_rate, 2) > round(before_rate, 2):
-            price_action_title = "Raise the price"
+            price_action_title = "Raise the room rate"
         elif round(after_rate, 2) < round(before_rate, 2):
-            price_action_title = "Lower the price"
+            price_action_title = "Lower the room rate"
 
     # ------------------------------------------------------------
     # Top Focal Row: Recommended Price + Colored Action Card
