@@ -1,9 +1,11 @@
 from pathlib import Path
+from datetime import date, timedelta
+from html import escape
 import inspect
 import logging
 import math
 import sys
-from datetime import date, timedelta
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -180,13 +182,22 @@ CUSTOM_CSS = (
     "[data-testid='stMetricValue'] { font-size: 1.7rem; font-weight: 700; color: #0F233C; }\n"
     ".ps-card-header { font-size: 0.98rem; font-weight: 700; color: #0F233C; margin-bottom: 0.15rem; }\n"
     ".ps-card-sub { font-size: 0.82rem; color: #64748B; margin-bottom: 0.55rem; }\n"
-    "button[kind='primary'] { background-color: #0D9488 !important; border-color: #0D9488 !important; color: #FFFFFF !important; font-weight: 600 !important; }\n"
-    "button[kind='primary']:hover { background-color: #0F766E !important; border-color: #0F766E !important; }\n"
+    "/* Clean Card Styling for Before & After Markdown Table */\n"
+    "[data-testid='stMarkdownContainer'] table { width: 100%; background-color: #FFFFFF; border-radius: 8px; }\n"
+    "button[kind='primary'], button[kind='primaryFormSubmit'] {\n"
+    "    background-color: #0D9488 !important; border-color: #0D9488 !important; color: #FFFFFF !important; font-weight: 600 !important;\n"
+    "}\n"
+    "button[kind='primary']:hover, button[kind='primaryFormSubmit']:hover {\n"
+    "    background-color: #0F766E !important; border-color: #0F766E !important;\n"
+    "}\n"
     "</style>"
 )
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
+# ------------------------------------------------------------
+# Formatting, Validation, & Domain Label Helpers
+# ------------------------------------------------------------
 def number(value):
     return "N/A" if value is None else f"{value:,.2f}"
 
@@ -200,6 +211,21 @@ def whole_rooms_floor(value):
     return "N/A" if value is None else f"{math.floor(float(value)):,d}"
 
 
+def display_value(value, minimum=0.0):
+    """Return a displayable finite backend value, including NumPy numbers."""
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return numeric if math.isfinite(numeric) and numeric >= minimum else None
+
+
+def compact_number(value, places=1, signed=False):
+    rounded = round(value, places) or 0
+    spec = f"{'+' if signed else ''},.{places}f"
+    return format(rounded, spec).rstrip("0").rstrip(".")
+
+
 def get_action_theme_class(actionable: bool, price_change_pct) -> str:
     if not actionable:
         return "ps-action-hold"
@@ -208,6 +234,298 @@ def get_action_theme_class(actionable: bool, price_change_pct) -> str:
     if price_change_pct is not None and price_change_pct < -1e-6:
         return "ps-action-decrease"
     return "ps-action-neutral"
+
+
+FEATURE_LABELS = {
+    "rooms_on_books": "Rooms already booked",
+    "historical_adr_30d": "Reference room rate",
+    "historical_demand_7d": "Weekly average demand (7-day pace)",
+    "historical_demand_30d": "Monthly average demand (30-day pace)",
+    "historical_retention_rate": "Retention rate",
+    "hotel_capacity": "Total rooms",
+    "price_elasticity": "Price elasticity",
+}
+
+RESULT_LABELS = {
+    "demand_scenario": "Demand scenario",
+    "strategy": "Pricing strategy",
+    "evaluated_price": "Nightly rate (source currency)",
+    "candidate_price": "Nightly rate (source currency)",
+    "simulated_incremental_revenue": "New-booking revenue (source currency)",
+    "baseline_incremental_revenue": "New-booking revenue (source currency)",
+    "benchmark_available": "Available",
+    "expected_incremental_sales": "Expected new room sales",
+    "price_strategy": "Pricing strategy",
+}
+
+
+def friendly_label(value):
+    text = str(value)
+    readable = text.replace("_", " ").strip()
+    return FEATURE_LABELS.get(
+        text, RESULT_LABELS.get(text, readable[:1].upper() + readable[1:])
+    )
+
+
+def friendly_warning(value):
+    text = str(value)
+    for feature, label in FEATURE_LABELS.items():
+        text = text.replace(feature, label)
+    return text
+
+
+def validate_request(stay, inputs, policy):
+    if not isinstance(stay, date) or stay < date.min + timedelta(days=30):
+        return "Choose a stay date with a valid decision date 30 days earlier."
+    limits = (
+        (inputs, "rooms_on_books", 0, 5000),
+        (inputs, "historical_adr_30d", 0.01, 10000),
+        (inputs, "historical_demand_7d", 0, 5000),
+        (inputs, "historical_demand_30d", 0, 5000),
+        (inputs, "historical_retention_rate", 0, 1),
+        (policy, "hotel_capacity", 1, 5000),
+        (policy, "price_elasticity", -10, 0),
+        (policy, "minimum_price_multiplier", 0.1, 1),
+        (policy, "maximum_price_multiplier", 1, 5),
+        (policy, "price_increment", 0.1, 100),
+    )
+    for values, key, low, high in limits:
+        value = values.get(key)
+        if value is None or not math.isfinite(value) or not low <= value <= high:
+            bounds = (
+                f"{low:.0%} to {high:.0%}"
+                if key.endswith(("rate", "multiplier"))
+                else f"{low:g} to {high:g}"
+            )
+            return f"Set {friendly_label(key).lower()} to a number from {bounds}."
+    if inputs["rooms_on_books"] > policy["hotel_capacity"]:
+        return (
+            "Rooms already booked exceed Total Rooms. "
+            "Check the reservation count or the hotel's sellable capacity."
+        )
+    span = inputs["historical_adr_30d"] * (
+        policy["maximum_price_multiplier"] - policy["minimum_price_multiplier"]
+    )
+    if math.ceil(span / policy["price_increment"]) + 2 > 10_000:
+        return (
+            "This configuration would test more than 10,000 candidate rates. "
+            "Increase the rate increment or narrow the discount/markup limits."
+        )
+    return None
+
+
+def chart_points(candidates, kpis, elasticity):
+    columns = ["candidate_price", "baseline_incremental_revenue"]
+    if not isinstance(candidates, pd.DataFrame) or not set(columns).issubset(candidates):
+        return pd.DataFrame(columns=columns)
+    points = candidates[columns].apply(pd.to_numeric, errors="coerce").dropna()
+    points = (
+        points[
+            points["candidate_price"].map(math.isfinite)
+            & points["baseline_incremental_revenue"].map(math.isfinite)
+            & points["candidate_price"].gt(0)
+        ]
+        .sort_values("candidate_price")
+        .drop_duplicates("candidate_price")
+    )
+    if math.isclose(elasticity, -1.0, abs_tol=1e-9):
+        demand = display_value(kpis.get("baseline_demand"))
+        rate = display_value(kpis.get("reference_price"), 0.01)
+        inventory = display_value(kpis.get("available_inventory"))
+        if None not in (demand, rate, inventory):
+            # Under unit elasticity, demand * rate is constant until limited by room supply.
+            points = points.copy()
+            points["baseline_incremental_revenue"] = (
+                points["candidate_price"] * inventory
+            ).clip(upper=demand * rate)
+    return points
+
+
+def unit_elastic_tie(candidates, kpis, elasticity):
+    if not math.isclose(elasticity, -1.0, abs_tol=1e-9):
+        return False
+    points = chart_points(candidates, kpis, elasticity)
+    demand = display_value(kpis.get("baseline_demand"))
+    rate = display_value(kpis.get("reference_price"), 0.01)
+    inventory = display_value(kpis.get("available_inventory"))
+    return (
+        len(points) >= 2
+        and None not in (demand, rate, inventory)
+        and demand > 0
+        and inventory >= demand * rate / points["candidate_price"].min()
+    )
+
+
+def friendly_table(frame):
+    display = frame.rename(columns=friendly_label).copy()
+    for col in display.select_dtypes(include="number"):
+        if any(
+            word in col.lower()
+            for word in ("rooms", "occupancy", "demand", "sales")
+        ):
+            display[col] = display[col].map(
+                lambda value: whole_rooms_floor(value) if pd.notna(value) else "Unavailable"
+            )
+        else:
+            display[col] = display[col].map(
+                lambda value: f"{value:,.2f}" if pd.notna(value) else "Unavailable"
+            )
+    for col in display.select_dtypes(include="bool"):
+        display[col] = display[col].map({True: "Yes", False: "No"})
+    return display
+
+
+def render_strategies(frame):
+    if not isinstance(frame, pd.DataFrame) or frame.empty:
+        st.info("This analysis did not return pricing benchmarks.")
+        return
+    cols = [
+        col
+        for col in (
+            "strategy",
+            "evaluated_price",
+            "simulated_incremental_revenue",
+            "benchmark_available",
+        )
+        if col in frame
+    ]
+    if not cols:
+        st.info("This analysis did not return readable pricing benchmarks.")
+        return
+    frame = frame[cols].copy()
+    if "benchmark_available" in frame:
+        available = frame["benchmark_available"].map(
+            lambda value: str(value).strip().casefold() in {"true", "yes", "1"}
+        )
+        numeric_keys = [
+            key
+            for key in ("evaluated_price", "simulated_incremental_revenue")
+            if key in frame
+        ]
+        frame[numeric_keys] = frame[numeric_keys].where(available, axis=0)
+        frame["benchmark_available"] = available
+    if "strategy" in frame:
+        frame["strategy"] = frame["strategy"].map(friendly_label)
+    st.dataframe(friendly_table(frame), hide_index=True, use_container_width=True)
+
+
+def render_training_ranges(result, inputs):
+    ranges = result.get("training_ranges")
+    if not isinstance(ranges, dict) or not ranges:
+        try:
+            metadata = load_model_metadata() or {}
+            ranges = metadata.get("training_ranges") or metadata.get("feature_ranges")
+        except (OSError, ValueError):
+            ranges = None
+    if not isinstance(ranges, dict):
+        return
+    rows = []
+    for key, bounds in ranges.items():
+        if key not in FEATURE_LABELS or key not in inputs:
+            continue
+        if isinstance(bounds, dict):
+            low, high = bounds.get("min"), bounds.get("max")
+        elif isinstance(bounds, (list, tuple)) and len(bounds) == 2:
+            low, high = bounds
+        else:
+            continue
+        low, high = display_value(low), display_value(high)
+        if low is None or high is None or low > high:
+            continue
+        value = inputs[key]
+        if key == "historical_retention_rate":
+            value_text, range_text = f"{value:.0%}", f"{low:.0%}–{high:.0%}"
+        else:
+            value_text, range_text = f"{value:,.2f}", f"{low:,.2f}–{high:,.2f}"
+        rows.append(
+            {
+                "Input": FEATURE_LABELS[key],
+                "Entered": value_text,
+                "Historical range": range_text,
+                "Comparison": "Within range" if low <= value <= high else "Outside range",
+            }
+        )
+    if rows:
+        st.markdown("**Inputs Compared with Historical Training Ranges**")
+        st.dataframe(rows, hide_index=True, use_container_width=True)
+
+
+def render_before_after(kpis, actionable, analyzed_capacity):
+    """Compare reference vs. recommended rates using existing simulation outputs."""
+    reference_rate = display_value(kpis.get("reference_price"))
+    reference_revenue = display_value(kpis.get("reference_incremental_revenue"))
+    proposed_rate = (
+        display_value(kpis.get("recommended_price")) if actionable else reference_rate
+    )
+    proposed_revenue = (
+        display_value(kpis.get("simulated_incremental_revenue"))
+        if actionable
+        else reference_revenue
+    )
+    inventory = display_value(kpis.get("available_inventory"))
+    capacity = display_value(analyzed_capacity, minimum=1.0)
+
+    def compare_case(rate, revenue):
+        sales = revenue / rate if revenue is not None and rate else None
+        occupancy = None
+        if (
+            sales is not None
+            and capacity
+            and inventory is not None
+            and inventory <= capacity
+        ):
+            retained = capacity - inventory
+            occupancy = min(100.0, (retained + sales) / capacity * 100)
+        return rate, sales, occupancy, revenue
+
+    before = compare_case(reference_rate, reference_revenue)
+    after = compare_case(proposed_rate, proposed_revenue)
+    comparison = [
+        ("Nightly room rate", 2, "", ""),
+        ("Expected new room sales", 1, " rooms", " rooms"),
+        ("Total occupancy", 1, "%", " pp"),
+        ("Simulated revenue from new bookings", 2, "", ""),
+    ]
+
+    with st.container(border=True):
+        st.markdown(
+            "<div class='ps-card-header'>Before and After Rate Comparison</div>"
+            "<div class='ps-card-sub'>"
+            "Expected new sales equal simulated new-booking revenue divided by the room rate; "
+            "occupancy adds those sales to retained bookings (pp = percentage points)."
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        after_title = "Recommended rate" if actionable else "Keep reference rate"
+        rows = [
+            f"| Measure | Reference rate | {after_title} | Change |",
+            "|---|---:|---:|---:|",
+        ]
+        for (label, precision, unit, delta_unit), initial, suggested in zip(
+            comparison, before, after
+        ):
+
+            def formatted(value):
+                if value is None:
+                    return "Unavailable"
+                res = (
+                    compact_number(value, precision)
+                    if unit
+                    else f"{value:,.{precision}f}"
+                )
+                return res + unit
+
+            before_text, after_text = formatted(initial), formatted(suggested)
+            change = "Unavailable"
+            if initial is not None and suggested is not None:
+                delta = round(suggested - initial, precision) or 0
+                change = (
+                    compact_number(delta, precision, signed=True)
+                    if unit
+                    else f"{delta:+,.{precision}f}"
+                ) + delta_unit
+            rows.append(f"| {label} | {before_text} | {after_text} | {change} |")
+        st.markdown("\n".join(rows))
 
 
 # ------------------------------------------------------------
@@ -274,7 +592,7 @@ with st.sidebar:
 
         with st.expander("Booking Pace and Price Limits", expanded=False):
             st.caption(
-            "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions"
+                "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions."
             )
             d1, d2 = st.columns(2)
             demand7 = d1.number_input(
@@ -314,7 +632,7 @@ with st.sidebar:
                 value=int(round(float(u["historical_retention_rate"] * 100))),
                 step=1,
                 key=f"retention_{preset_name}",
-                help="Expected percentage of existing reservations that turn into actual stays wihtout cancellation. For example, use historical cancellations rate and subtract from 100% for retention rate.",
+                help="Expected percentage of existing reservations that turn into actual stays without cancellation. For example, subtract historical cancellation rate from 100%.",
             )
 
             minimum = st.slider(
@@ -345,7 +663,7 @@ with st.sidebar:
                 step=0.50,
                 format="%.2f",
                 key=f"increment_{preset_name}",
-                help="Choose the unit incremental for the model to use",
+                help="Choose the unit increment for the model to use.",
             )
 
         submitted = st.form_submit_button(
@@ -361,54 +679,98 @@ with st.sidebar:
 
 
 # ------------------------------------------------------------
-# Execution State (Wait Until User Clicks Analyze & Optimize)
+# Execution State (Stale-Result Clearing + Input History Log)
 # ------------------------------------------------------------
 if "simple_result" not in st.session_state:
     st.session_state.simple_result = None
     st.session_state.simple_error = None
     st.session_state.simple_scenario = None
+if "run_history" not in st.session_state:
+    st.session_state.run_history = []
 
-if submitted:
+user_inputs = {
+    "stay_date": stay_date.isoformat() if isinstance(stay_date, date) else None,
+    "rooms_on_books": int(reservations),
+    "historical_demand_7d": float(demand7),
+    "historical_demand_30d": float(demand30),
+    "historical_adr_30d": float(adr),
+    "historical_retention_rate": float(retention) / 100.0,
+}
+
+business_assumptions = {
+    "hotel_capacity": int(capacity),
+    "price_elasticity": float(elasticity),
+    "minimum_price_multiplier": float(minimum) / 100.0,
+    "maximum_price_multiplier": float(maximum) / 100.0,
+    "price_increment": float(increment),
+}
+
+current_request = (preset_name, user_inputs, business_assumptions)
+previous_request = st.session_state.get("submitted_request")
+inputs_changed = previous_request is not None and previous_request != current_request
+
+if inputs_changed or submitted:
     st.session_state.simple_result = None
     st.session_state.simple_error = None
     st.session_state.simple_scenario = None
 
-    user_inputs = {
-        "stay_date": stay_date.isoformat(),
-        "rooms_on_books": int(reservations),
-        "historical_demand_7d": float(demand7),
-        "historical_demand_30d": float(demand30),
-        "historical_adr_30d": float(adr),
-        "historical_retention_rate": float(retention) / 100.0,
-    }
+if submitted:
+    st.session_state.submitted_request = current_request
+    validation_error = validate_request(stay_date, user_inputs, business_assumptions)
+    if validation_error:
+        st.session_state.simple_error = validation_error
+    else:
+        try:
+            with st.spinner("Optimizing pricing recommendation..."):
+                st.session_state.simple_result = execute_pricing_request(
+                    user_inputs.copy(),
+                    business_assumptions.copy(),
+                )
+            st.session_state.simple_scenario = preset_name
+            st.session_state.display_result_stay = stay_date
+            st.session_state.display_result_capacity = business_assumptions[
+                "hotel_capacity"
+            ]
+            st.session_state.display_result_elasticity = business_assumptions[
+                "price_elasticity"
+            ]
 
-    business_assumptions = {
-        "hotel_capacity": int(capacity),
-        "price_elasticity": float(elasticity),
-        "minimum_price_multiplier": float(minimum) / 100.0,
-        "maximum_price_multiplier": float(maximum) / 100.0,
-        "price_increment": float(increment),
-    }
-
-    try:
-        with st.spinner("Optimizing pricing recommendation..."):
-            st.session_state.simple_result = execute_pricing_request(
-                user_inputs,
-                business_assumptions,
+            res_kpis = st.session_state.simple_result.get("kpis", {})
+            rec_price = (
+                number(res_kpis.get("recommended_price"))
+                if res_kpis.get("actionable_recommendation")
+                else "No Action"
             )
-        st.session_state.simple_scenario = preset_name
-    except (ValueError, TypeError) as error:
-        st.session_state.simple_error = str(error)
-    except Exception:
-        logging.exception("PriceSense analysis failed")
-        st.session_state.simple_error = (
-            "Analysis could not be completed. "
-            "Please review your inputs and try again."
-        )
+            st.session_state.run_history.append(
+                {
+                    "Run #": len(st.session_state.run_history) + 1,
+                    "Starting Point": preset_name,
+                    "Stay Date": stay_date.isoformat(),
+                    "Rooms Booked": int(reservations),
+                    "Total Rooms": int(capacity),
+                    "Reference Rate": number(adr),
+                    "7d / 30d Pace": f"{int(demand7)} / {int(demand30)}",
+                    "Elasticity": f"{float(elasticity):.2f}",
+                    "Retention": f"{int(retention)}%",
+                    "Price Band": f"{int(minimum)}%–{int(maximum)}%",
+                    "Recommended Price": rec_price,
+                }
+            )
+        except (ValueError, TypeError) as error:
+            st.session_state.simple_error = (
+                "Check the stay date and booking inputs. "
+                + friendly_warning(str(error))
+            )
+        except Exception:
+            logging.exception("PriceSense analysis failed")
+            st.session_state.simple_error = (
+                "Analysis could not be completed. "
+                "Please review your inputs and try again."
+            )
 
 
 # ------------------------------------------------------------
-#  Header & Executive Canvas
+# Header & Executive Canvas (Preserved Layout)
 # ------------------------------------------------------------
 header_sig = inspect.signature(render_header)
 header_kwargs = {}
@@ -422,6 +784,10 @@ render_header(**header_kwargs)
 
 if st.session_state.simple_error:
     st.error(st.session_state.simple_error)
+elif inputs_changed and st.session_state.simple_result is None:
+    st.info(
+        "Inputs have changed since the last run. Click **Analyze & Optimize** to generate updated results."
+    )
 
 result = st.session_state.simple_result
 
@@ -429,11 +795,18 @@ if result is not None:
     k = result["kpis"]
     rec = result["recommendation"]
     actionable = bool(k["actionable_recommendation"])
-    decision_date = (stay_date - timedelta(days=30)).isoformat()
+    result_stay = st.session_state.get("display_result_stay", stay_date)
+    analyzed_elasticity = st.session_state.get(
+        "display_result_elasticity", float(elasticity)
+    )
+    decision_date = (result_stay - timedelta(days=30)).isoformat()
     action_theme = get_action_theme_class(actionable, k.get("price_change_pct"))
+    clean_explanation = escape(
+        friendly_warning(rec.get("recommendation_explanation", ""))
+    )
 
     # ------------------------------------------------------------
-    # Top Focal Row:  Recommended Price + Colored Action
+    # Top Focal Row: Recommended Price + Colored Action Card
     # ------------------------------------------------------------
     hero_left, hero_right = st.columns([1, 1.45], gap="large")
 
@@ -461,15 +834,15 @@ if result is not None:
             right_html = (
                 f"<div class='ps-action-card {action_theme}'>"
                 "<div class='ps-hero-label'>Recommended Pricing Action</div>"
-                f"<div class='ps-action-title'>{rec['recommended_action']}</div>"
+                f"<div class='ps-action-title'>{escape(str(rec['recommended_action']))}</div>"
                 "<div class='ps-action-body'>"
                 f"Adjust room rate from <strong>{number(k['reference_price'])}</strong> to "
                 f"<strong>{number(k['recommended_price'])}</strong> ({percent(k['price_change_pct'])}) "
                 f"within policy guardrails ({number(rec.get('minimum_permitted_price'))}&ndash;{number(rec.get('maximum_permitted_price'))})."
                 "</div>"
                 "<div class='ps-action-meta'>"
-                f"Scenario: <strong>{st.session_state.simple_scenario}</strong> &bull; "
-                f"Stay Date: <strong>{stay_date.isoformat()}</strong> &bull; "
+                f"Scenario: <strong>{escape(str(st.session_state.simple_scenario))}</strong> &bull; "
+                f"Stay Date: <strong>{result_stay.isoformat()}</strong> &bull; "
                 f"Decision Cutoff: <strong>{decision_date}</strong>"
                 "</div>"
                 "</div>"
@@ -478,16 +851,22 @@ if result is not None:
             right_html = (
                 f"<div class='ps-action-card {action_theme}'>"
                 "<div class='ps-hero-label'>Decision Status</div>"
-                f"<div class='ps-action-title'>{rec['recommendation_status']}</div>"
-                f"<div class='ps-action-body'>{rec['recommendation_explanation']}</div>"
+                f"<div class='ps-action-title'>{escape(str(rec['recommendation_status']))}</div>"
+                f"<div class='ps-action-body'>{clean_explanation}</div>"
                 "<div class='ps-action-meta'>"
-                f"Scenario: <strong>{st.session_state.simple_scenario}</strong> &bull; "
-                f"Stay Date: <strong>{stay_date.isoformat()}</strong> &bull; "
+                f"Scenario: <strong>{escape(str(st.session_state.simple_scenario))}</strong> &bull; "
+                f"Stay Date: <strong>{result_stay.isoformat()}</strong> &bull; "
                 f"Decision Cutoff: <strong>{decision_date}</strong>"
                 "</div>"
                 "</div>"
             )
         st.markdown(right_html, unsafe_allow_html=True)
+
+    if not -2.0 <= analyzed_elasticity <= -0.5:
+        st.warning(
+            "Price elasticity is outside the evaluated range of −2.0 to −0.5. "
+            "Treat this as a sensitivity example and review carefully before using it."
+        )
 
     # ------------------------------------------------------------
     # Divider Line Before Supporting Operational Metrics
@@ -520,20 +899,24 @@ if result is not None:
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
 
-    # Risk Disclosures (if any)
+    # Risk Disclosures (with readable labels)
     risk_messages = [
-        f"**{w.get('title', w.get('code', 'Advisory'))}:** {w.get('message', '')}"
-        for w in result["warnings"]
-        if w.get("severity") in ("warning", "error")
+        f"**{friendly_label(w.get('title') or w.get('code') or 'Advisory')}:** {friendly_warning(w.get('message', ''))}"
+        for w in (result.get("warnings") or [])
+        if isinstance(w, dict) and w.get("severity") in ("warning", "error")
     ]
     if risk_messages:
         for msg in risk_messages:
             st.warning(msg)
 
     # ------------------------------------------------------------
-    # Side-by-Side Visual Row
+    # Operational Before & After Table + Side-by-Side Visual Row
     # ------------------------------------------------------------
     if actionable:
+        render_before_after(
+            k, actionable, st.session_state.get("display_result_capacity")
+        )
+
         col_left, col_right = st.columns([1, 1.35], gap="medium")
 
         with col_left:
@@ -580,7 +963,14 @@ if result is not None:
                     "<div class='ps-card-sub'>Simulated incremental revenue across all policy-permitted prices</div>",
                     unsafe_allow_html=True,
                 )
-                candidates = result["candidate_simulation"]
+                candidates = chart_points(
+                    result.get("candidate_simulation"), k, analyzed_elasticity
+                )
+                if math.isclose(analyzed_elasticity, -1.0, abs_tol=1e-9):
+                    st.caption(
+                        "At elasticity −1.0, this curve reflects continuous fractional demand; "
+                        "revenue levels off once available room supply stops limiting sales."
+                    )
 
                 fig_curve = go.Figure(
                     go.Scatter(
@@ -629,22 +1019,19 @@ if result is not None:
     )
 
     with tab_bench:
-        benchmarks = result["benchmark_comparison"]
-        if "demand_scenario" in benchmarks.columns:
+        benchmarks = result.get("benchmark_comparison")
+        if isinstance(benchmarks, pd.DataFrame) and "demand_scenario" in benchmarks.columns:
             benchmarks = benchmarks[
                 benchmarks["demand_scenario"].astype(str).str.lower() == "baseline"
             ]
-        columns = [
-            c
-            for c in [
-                "strategy",
-                "evaluated_price",
-                "simulated_incremental_revenue",
-                "benchmark_available",
-            ]
-            if c in benchmarks.columns
-        ]
-        st.dataframe(benchmarks[columns], hide_index=True, use_container_width=True)
+        render_strategies(benchmarks)
+        if unit_elastic_tie(
+            result.get("candidate_simulation"), k, analyzed_elasticity
+        ):
+            st.caption(
+                "At elasticity −1.0, when available rooms cover demand across tested rates, "
+                "multiple rates can tie on simulated revenue."
+            )
         st.caption(
             "Under default elasticity and nonbinding inventory, optimization can coincide with a "
             "uniform boundary rate. Simulated uplift does not establish causal AI lift."
@@ -655,12 +1042,25 @@ if result is not None:
         s1.metric("Lower Demand Bound", f"{whole_rooms_floor(k['lower_demand'])} rooms")
         s2.metric("Baseline Forecast", f"{whole_rooms_floor(k['baseline_demand'])} rooms")
         s3.metric("Upper Demand Bound", f"{whole_rooms_floor(k['upper_demand'])} rooms")
-        if "scenario_evaluations" in result and not result["scenario_evaluations"].empty:
+
+        if (
+            "scenario_evaluations" in result
+            and isinstance(result["scenario_evaluations"], pd.DataFrame)
+            and not result["scenario_evaluations"].empty
+        ):
+            st.markdown("**Scenario Demand Sensitivity**")
             st.dataframe(
-                result["scenario_evaluations"],
+                friendly_table(result["scenario_evaluations"]),
                 hide_index=True,
                 use_container_width=True,
             )
+
+        render_training_ranges(result, user_inputs)
+
+        if st.session_state.run_history:
+            st.markdown("**Session Input & Run History**")
+            history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
+            st.dataframe(history_df, hide_index=True, use_container_width=True)
 
     with tab_gov:
         metadata = load_model_metadata() or {}
@@ -681,7 +1081,7 @@ if result is not None:
         )
 
 else:
-    if not st.session_state.simple_error:
+    if not st.session_state.simple_error and not inputs_changed:
         st.info(
             "Enter your current booking details in the sidebar, "
             "then click **Analyze & Optimize** to generate a pricing recommendation."
@@ -719,3 +1119,4 @@ with st.expander("About PriceSense", expanded=False):
         )
 
 st.caption("PriceSense | Carnegie Mellon University | Tepper School of Business")
+```[cite: 1, 2]
