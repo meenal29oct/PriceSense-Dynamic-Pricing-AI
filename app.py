@@ -1059,23 +1059,22 @@ if result is not None:
         if actionable and k.get("simulated_revenue_change") is not None
         else "No rate change",
         delta_color="normal" if actionable else "off",
-        help="Projected percentage and currency change in incremental room revenue relative to holding the reference ADR.",
+        help="Projected percentage and currency change in incremental room revenue relative to keeping the reference room rate.",
     )
     c2.metric(
-        "Forecast additional room demand",
+        "Forecast Demand",
         f"{whole_rooms_floor(k['baseline_demand'])} rooms",
-
-        help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms (78.49% historical empirical coverage).",
+        f"80% band: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms",
+        delta_color="off",
+        help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms.",
     )
     c3.metric(
-        "Expected available rooms",
+        "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-
+        f"Permitted range: {number(rec.get('minimum_permitted_price'))}–{number(rec.get('maximum_permitted_price'))}",
+        delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
-
-    c2.caption(f"Estimated demand range: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms. Residual-based range targeting 80% coverage; historical held-out coverage was 78.49%, not a future guarantee.")
-    c3.caption(f"Permitted rate range: {number(rec.get('minimum_permitted_price'))}–{number(rec.get('maximum_permitted_price'))} CU")
 
     # Historical Data & Backend Risk Disclosures with Readable Feature Names
     risk_messages = [
