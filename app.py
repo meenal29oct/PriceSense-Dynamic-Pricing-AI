@@ -706,11 +706,12 @@ with st.sidebar:
     )
 
     preset_names = get_preset_names()
-    preset_name = st.selectbox(
-        "Example scenario",
-        preset_names,
-        help="Loads sample inputs and assumptions. Replace them with your own hotel records or planned assumptions.",
-    )
+    #preset_name = st.selectbox(
+    #    "Example scenario",
+    #    preset_names,
+    #    help="Loads sample inputs and assumptions. Replace them with your own hotel records or planned assumptions.",
+    #)
+    preset_name = get_preset_names()[0]
     st.caption(
         "The form below displays default historical values. Adjust using real-time records for bookings and enter your own pricing assumptions."
     )
@@ -917,7 +918,7 @@ else:
             st.session_state.run_history.append(
                 {
                     "Run #": len(st.session_state.run_history) + 1,
-                    "Example scenario": preset_name,
+                    
                     "Stay Date": stay_date.isoformat(),
                     "Rooms Booked": int(reservations),
                     "Total sellable rooms": int(capacity),
