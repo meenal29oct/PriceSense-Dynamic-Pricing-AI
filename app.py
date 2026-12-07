@@ -808,7 +808,7 @@ with st.sidebar:
             )
 
             minimum = st.slider(
-                "Minimum rate (% of reference)",
+                "Maximum Discount (% of Reference)",
                 min_value=10,
                 max_value=100,
                 value=int(round(float(a["minimum_price_multiplier"] * 100))),
@@ -818,7 +818,7 @@ with st.sidebar:
             )
 
             maximum = st.slider(
-                "Maximum rate (% of reference)",
+                "Maximum Surcharge (% of Reference)",
                 min_value=100,
                 max_value=500,
                 value=int(round(float(a["maximum_price_multiplier"] * 100))),
@@ -828,7 +828,7 @@ with st.sidebar:
             )
 
             increment = st.number_input(
-                "Price comparison step (CU)",
+                "Price Comparison Step",
                 min_value=0.10,
                 max_value=100.0,
                 value=float(a["price_increment"]),
@@ -1121,7 +1121,7 @@ if result is not None:
                     fig_bar.update_layout(
                         height=290,
                         margin=dict(l=10, r=10, t=20, b=10),
-                        yaxis_title="Incremental revenue (CU)",
+                        yaxis_title="Incremental Revenue",
                         yaxis=dict(
                             rangemode="tozero",
                             range=[0, max_y * 1.2 if max_y > 0 else 10],
@@ -1181,8 +1181,8 @@ if result is not None:
                         fig_curve.update_layout(
                             height=290,
                             margin=dict(l=10, r=10, t=25, b=10),
-                            xaxis_title="Nightly Room Rate (CU)",
-                            yaxis_title="Simulated New-Booking Revenue (CU)",
+                            xaxis_title="Nightly Room Rate",
+                            yaxis_title="Simulated New-Booking Revenue",
                             yaxis=dict(gridcolor="#F1F5F9", tickformat=",.2f"),
                             xaxis=dict(gridcolor="#F1F5F9"),
                             plot_bgcolor="#FFFFFF",
