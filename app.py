@@ -1170,14 +1170,14 @@ if result is not None:
                         x=k["reference_price"],
                         line_dash="dot",
                         line_color="#64748B",
-                        annotation_text=f"Reference Rate ({number(k['reference_price'])})",
+                        annotation_text=f"Ref ({number(k['reference_price'])})",
                         annotation_position="top left",
                     )
                     fig_curve.add_vline(
                         x=k["recommended_price"],
                         line_dash="dash",
                         line_color="#0D9488",
-                        annotation_text=f"Recommended Rate ({number(k['recommended_price'])})",
+                        annotation_text=f"Rec ({number(k['recommended_price'])})",
                         annotation_position="top right",
                     )
                     fig_curve.update_layout(
