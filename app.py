@@ -245,7 +245,7 @@ CUSTOM_CSS = (
 "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button:hover { background-color: #ffffff !important; }\n"
     "header.stAppHeader {display:none;}\n"
     ".stMainBlockContainer {padding-top:0 !important;}\n"
-    ".stVerticalBlock {gap: 0 !important; margin-top: 15px;}\n"
+    ".stMainBlockContainer > .stVerticalBlock {gap: 0 !important; margin-top: 15px;}\n"
     "</style>"
 )
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
