@@ -645,7 +645,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", 2, "", ""),
         ("Expected new room sales", 1, " rooms", " rooms"),
-        ("Expected total occupancy", 1, "%", " pp"),
+        ("Expected total occupancy", 1, "%", "%"),
         ("Simulated revenue from new bookings", 2, "", ""),
     ]
 
