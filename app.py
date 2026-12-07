@@ -660,8 +660,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
         st.markdown(
             "<div class='ps-card-header'>Before and After Rate Comparison</div>"
             "<div class='ps-card-sub'>"
-            "Expected new sales equal simulated new-booking revenue divided by the room rate; "
-            "occupancy adds those sales to retained bookings."
+            "Compare how the recommended rate could affect room sales, occupancy and revenue."
             "</div>",
             unsafe_allow_html=True,
         )
@@ -1046,13 +1045,6 @@ if result is not None:
             )
         st.markdown(right_html, unsafe_allow_html=True)
 
-    if not -2.0 <= analyzed_elasticity <= -0.5:
-        st.warning(
-            f"**Extreme Price Elasticity Warning:** The entered elasticity ({analyzed_elasticity:.2f}) falls outside the "
-            "evaluated sensitivity range of **−2.00 to −0.50**. Demand response and simulated revenue projections "
-            "at extreme elasticities are highly sensitive and should be treated as illustrative stress tests only."
-        )
-
     # ------------------------------------------------------------
     # Divider Line Before Supporting Operational Metrics
     # ------------------------------------------------------------
@@ -1084,15 +1076,45 @@ if result is not None:
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
 
-    # Historical Data & Backend Risk Disclosures with Readable Feature Names
-    risk_messages = [
-        f"**{friendly_label(w.get('title') or w.get('code') or 'Advisory')}:** {friendly_warning(w.get('message', ''))}"
-        for w in (result.get("warnings") or [])
-        if isinstance(w, dict) and w.get("severity") in ("warning", "error")
-    ]
+    # Manager-friendly warnings; preserve backend warning conditions.
+    risk_messages = []
+    blocking_messages = []
+    warning_copy = {
+        "CAPACITY_CONFLICT": ("Overbooking Alert", "Expected occupied rooms exceed hotel capacity. Review existing reservations before making new pricing decisions. No price recommendation is available."),
+        "NO_AVAILABLE_INVENTORY": ("No Rooms Available", "Existing reservations are expected to fill all available rooms. No new price recommendation is available."),
+        "BOOKING_EXPOSURE": ("Potential Overbooking", "Current reservations exceed hotel capacity. Room availability depends on how many reservations result in actual stays."),
+        "ZERO_BASELINE_DEMAND": ("No Additional Demand Expected", "The forecast predicts no additional occupied rooms. No new price recommendation is available."),
+        "SCENARIO_REVENUE_DOWNSIDE": ("Revenue Risk", "The evaluated rate may generate less revenue than the reference rate under some demand scenarios."),
+        "SCENARIO_OPPORTUNITY_COST": ("Pricing Uncertainty", "A different room rate may generate more revenue if actual demand differs from the forecast."),
+    }
+    for w in result.get("warnings") or []:
+        if not isinstance(w, dict) or w.get("severity") not in ("warning", "error"):
+            continue
+        code = w.get("code")
+        if code == "HISTORICAL_SUPPORT":
+            raw = friendly_warning(w.get("message", ""))
+            features = raw.split(":", 1)[-1].split(". Additional", 1)[0].strip().rstrip(".")
+            title = "Forecast Reliability"
+            message = f"The following inputs are outside the model's historical data range: {features}. Review the recommendation carefully."
+        else:
+            title, message = warning_copy.get(code, (
+                friendly_label(w.get("title") or code or "Advisory"),
+                friendly_warning(w.get("message", "")),
+            ))
+        text = f"**{title}:** {message}"
+        if w.get("severity") == "error" or code in {"CAPACITY_CONFLICT", "NO_AVAILABLE_INVENTORY", "ZERO_BASELINE_DEMAND"}:
+            blocking_messages.append(text)
+        else:
+            risk_messages.append(text)
+
+    if not -2.0 <= analyzed_elasticity <= -0.5:
+        risk_messages.append(
+            f"**Unusual Price Sensitivity:** Your setting ({analyzed_elasticity:.2f}) is outside the tested range of −2.0 to −0.5. Treat the revenue estimates with extra caution."
+        )
+    if blocking_messages:
+        st.error("\n\n".join(blocking_messages))
     if risk_messages:
-        for msg in risk_messages:
-            st.warning(msg)
+        st.warning("**Important Pricing Considerations**\n\n" + "\n\n".join(risk_messages))
 
     # ------------------------------------------------------------
     # Operational Before & After Table + Side-by-Side Visual Row
@@ -1153,14 +1175,13 @@ if result is not None:
                         result.get("candidate_simulation"), k, analyzed_elasticity
                     )
                     if rec.get("pricing_boundary_status") == "Fixed permitted price" or len(candidates) == 1:
-                        st.info("Fixed-price policy: Only the reference rate is permitted. A price-response curve is not applicable because no alternative prices can be evaluated.")
+                        st.info("Your pricing limits allow only one room rate, so a comparison chart is not needed.")
                     elif candidates.empty:
-                        st.info("No candidate price curve is available for this analysis.")
+                        st.info("A revenue comparison chart is unavailable for this analysis.")
                     else:
                         if math.isclose(analyzed_elasticity, -1.0, abs_tol=1e-9):
                             st.caption(
-                                "At elasticity −1.0, this curve reflects continuous fractional demand; "
-                                "revenue levels off once available room supply stops limiting sales."
+                                "Under this price sensitivity assumption, changing the room rate does not increase estimated revenue once enough rooms are available."
                             )
 
                         fig_curve = go.Figure(
@@ -1305,10 +1326,11 @@ if result is not None:
         cov_display = f"{cov_pct:.2f}%" if cov_pct is not None else "78.49%"
 
         st.markdown(
-            f"**80% Empirical Prediction Interval (Historical Empirical Coverage: {cov_display})**\n\n"
-            "The interval below reflects the 10th-to-90th percentile empirical residual range calibrated on development "
-            "historical data and evaluated on held-out stays (achieving **78.49%** historical coverage, slightly below the nominal 80% target). "
-            "If realized demand lands near the lower bound after a rate increase, simulated revenue may fall below the baseline projection (potential downside risk)."
+            "**Understanding Demand Uncertainty**\n\n"
+            "Actual room demand may be higher or lower than the forecast. "
+            "The estimates below show three possible demand scenarios to help you understand this uncertainty.\n\n"
+            f"The forecast range captured **{cov_display}** of actual demand outcomes during historical testing, "
+            "compared with a target of 80%. Future demand may fall outside this range, and revenue may be lower than expected."
         )
 
         s1, s2, s3 = st.columns(3)
