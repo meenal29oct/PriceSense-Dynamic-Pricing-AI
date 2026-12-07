@@ -921,18 +921,17 @@ else:
 
             res_kpis = st.session_state.simple_result.get("kpis", {})
             rec_price = (
-                number(res_kpis.get("recommended_price"))
+                currency(res_kpis.get("recommended_price"))
                 if res_kpis.get("actionable_recommendation")
                 else "No Price Recommendation"
             )
             st.session_state.run_history.append(
                 {
                     "Run #": len(st.session_state.run_history) + 1,
-                    
                     "Stay Date": stay_date.isoformat(),
                     "Rooms Booked": int(reservations),
                     "Total sellable rooms": int(capacity),
-                    "Reference Rate": number(adr),
+                    "Reference Rate": currency(adr),
                     "7d / 30d Pace": f"{int(demand7)} / {int(demand30)}",
                     "Elasticity": f"{float(elasticity):.2f}",
                     "Retention": f"{int(retention)}%",
@@ -1064,11 +1063,11 @@ if result is not None:
     c1.metric(
         "Simulated new-booking revenue change",
         percent(k["simulated_revenue_change_pct"]) if actionable else "N/A",
-        f"{number(k['simulated_revenue_change'])} incremental delta"
+        f"{currency(k['simulated_revenue_change'])} incremental delta"
         if actionable and k.get("simulated_revenue_change") is not None
         else "No rate change",
         delta_color="normal" if actionable else "off",
-        help="Projected percentage and currency change in incremental room revenue relative to keeping the reference room rate.",
+        help="Projected percentage and monetary change in incremental room revenue relative to keeping the reference room rate.",
     )
     c2.metric(
         "Forecast Demand",
@@ -1122,7 +1121,7 @@ if result is not None:
                             x=["Reference Rate", "Recommended Rate"],
                             y=[ref_rev, rec_rev],
                             marker_color=["#94A3B8", "#0D9488"],
-                            text=[number(ref_rev), number(rec_rev)],
+                            text=[currency(ref_rev), currency(rec_rev)],
                             textposition="outside",
                             width=0.45,
                         )
@@ -1177,14 +1176,14 @@ if result is not None:
                             x=k["reference_price"],
                             line_dash="dot",
                             line_color="#64748B",
-                            annotation_text=f"Ref ({number(k['reference_price'])})",
+                            annotation_text=f"Ref ({currency(k['reference_price'])})",
                             annotation_position="top left",
                         )
                         fig_curve.add_vline(
                             x=k["recommended_price"],
                             line_dash="dash",
                             line_color="#0D9488",
-                            annotation_text=f"Rec ({number(k['recommended_price'])})",
+                            annotation_text=f"Rec ({currency(k['recommended_price'])})",
                             annotation_position="top right",
                         )
                         fig_curve.update_layout(
