@@ -569,8 +569,9 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
                 "Optimization is blocked because net available inventory is zero or input constraints prevent a valid rate adjustment.",
             )
         )
+        clean_reason = escape(raw_reason.rstrip(". "))
         return (
-            f"<strong>No rate change available:</strong> {escape(raw_reason)}. "
+            f"<strong>No rate change available:</strong> {escape(clean_reason)}. "
             f"With <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> remaining against "
             f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, no rate adjustment can be recommended."
         )
@@ -1377,7 +1378,7 @@ with st.expander(
 
     # Compact application scope
     st.caption(
-        "City Hotel  |  30 days ahead  |  "
+        "Hotel Data  |  30 days ahead  |  "
         "One rate per stay date"
     )
 
@@ -1455,7 +1456,7 @@ with st.expander(
 
         st.markdown(
             "**Historical Data:** "
-            "Uses City Hotel data from 2015–2017. "
+            "Uses hotel data from 2015–2017. "
             "Live market conditions, competitor rates "
             "and local events are not included."
         )
@@ -1492,6 +1493,11 @@ with st.expander(
         "PriceSense does not automatically publish room rates."
     )
 
+    st.caption(
+    "Data Citation: Antonio, N., de Almeida, A., & Nunes, L. (2019). "
+    "Hotel booking demand datasets. Data in Brief, 22, 41–49."
+    "Available on Kaggle: [Hotel Booking Demand Dataset](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand)."
+    )
 
 # ------------------------------------------------------------
 # Application Footer
