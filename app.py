@@ -862,6 +862,18 @@ with st.sidebar:
 
 
 # ------------------------------------------------------------
+# Custom HTML Navy Header & Executive Canvas
+# ------------------------------------------------------------
+st.markdown(
+    "<div class='ps-custom-header'>"
+    "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
+    "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
+    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>A ML-powered pricing support tool to help forecast smarter and price more confidently</p>"
+    "</div>",
+    unsafe_allow_html=True,
+)
+
+# ------------------------------------------------------------
 # Execution State (Clean Slate on Refresh & Input Change)
 # ------------------------------------------------------------
 user_inputs = {
@@ -905,7 +917,7 @@ else:
         st.session_state.simple_error = validation_error
     else:
         try:
-            with st.spinner("Optimizing pricing recommendation..."):
+            with st.spinner("Analyzing your pricing options... Forecasting demand and comparing room rates.", show_time=True):
                 st.session_state.simple_result = execute_pricing_request(
                     user_inputs.copy(),
                     business_assumptions.copy(),
@@ -953,18 +965,6 @@ else:
                 "Please review your inputs and try again."
             )
 
-
-# ------------------------------------------------------------
-# Custom HTML Navy Header & Executive Canvas
-# ------------------------------------------------------------
-st.markdown(
-    "<div class='ps-custom-header'>"
-    "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
-    "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
-    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>A ML-powered pricing support tool to help forecast smarter and price more confidently</p>"
-    "</div>",
-    unsafe_allow_html=True,
-)
 
 if st.session_state.simple_error:
     st.error(st.session_state.simple_error)
