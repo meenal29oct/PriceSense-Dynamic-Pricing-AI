@@ -466,7 +466,7 @@ def friendly_table(frame):
             )
         else:
             display[col] = display[col].map(
-                lambda value: f"{value:,.2f}" if pd.notna(value) else "Unavailable"
+                lambda value: f"${value:,.2f}" if pd.notna(value) else "Unavailable"
             )
     for col in display.select_dtypes(include="bool"):
         display[col] = display[col].map({True: "Yes", False: "No"})
