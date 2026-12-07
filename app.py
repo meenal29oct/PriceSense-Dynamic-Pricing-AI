@@ -1200,7 +1200,6 @@ if result is not None:
         [
             "Pricing Strategy Comparison",
             "Demand Uncertainty Scenarios",
-            "Model Governance & Limitations",
         ]
     )
 
@@ -1270,25 +1269,6 @@ if result is not None:
             st.markdown("**Session Input & Run History**")
             history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
             st.dataframe(history_df, hide_index=True, use_container_width=True)
-
-    with tab_gov:
-        metadata = load_model_metadata() or {}
-        model_label = metadata.get("model_name", "Random Forest D")
-        mae_val = metadata.get("heldout_mae", 8.15)
-        cov_pct = display_value(k.get("historical_empirical_coverage_pct"))
-        cov_display = f"{cov_pct:.2f}%" if cov_pct is not None else "78.49%"
-
-        g1, g2, g3 = st.columns(3)
-        g1.metric("Forecasting Model", str(model_label))
-        g2.metric("Held-Out MAE", f"{float(mae_val):.2f} rooms")
-        g3.metric("Historical Coverage", cov_display)
-        st.markdown(
-            "- **Assumed Price Elasticity:** Price elasticity is user-specified rather than causally estimated from historical price experiments.\n"
-            "- **Simulated Revenue Gains:** Projected revenue changes are model-based simulations under assumed elasticity, not guaranteed financial outcomes.\n"
-            "- **Hypothetical Future Scenarios:** Evaluations for future stay dates represent hypothetical what-if scenarios calibrated on historical City Hotel data at the 30-day advance cutoff.\n"
-            "- **Strategy Ties:** Under unit elasticity or boundary-binding policies, optimization may tie simple rule-based or boundary pricing strategies.\n"
-            "- **Human-in-the-Loop Approval Required:** PriceSense is a decision-support prototype and does not automatically publish rates to a PMS or CRS; human review and approval are mandatory."
-        )
 
 else:
     if not st.session_state.simple_error and not inputs_changed:
