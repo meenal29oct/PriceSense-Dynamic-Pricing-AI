@@ -552,7 +552,7 @@ def render_training_ranges(result, inputs):
 
 
 def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
-    """Provide practical, manager-focused rationale for raising, lowering, or holding rates."""
+    """Provide a concise, two-sentence manager rationale for raising, lowering, or holding rates."""
     ref_rate = display_value(k.get("reference_price"), 0.01)
     rec_rate = display_value(k.get("recommended_price"), 0.01)
     ref_rev = display_value(k.get("reference_incremental_revenue"))
@@ -568,10 +568,9 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
             )
         )
         return (
-            f"<strong>No rate change available:</strong> {escape(raw_reason)} "
+            f"<strong>No rate change available:</strong> {escape(raw_reason)}. "
             f"With <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> remaining against "
-            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, "
-            "no rate adjustment can be recommended for this stay date"
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, no rate adjustment can be recommended."
         )
 
     ref_sales = (ref_rev / ref_rate) if (ref_rev is not None and ref_rate) else None
@@ -582,37 +581,39 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
     if rec.get("pricing_boundary_status") == "Fixed permitted price":
         return (
             f"<strong>Fixed-price policy:</strong> Only the reference nightly rate of "
-            f"<strong>{number(ref_rate)} CU</strong> is permitted. No alternative prices "
-            f"can be evaluated. Expected new room sales remain at {ref_sales:,.1f} rooms, "
-            "with no simulated revenue change."
+            f"<strong>${number(ref_rate)}</strong> is permitted, so no alternative rates can be evaluated. "
+            f"Expected new room sales remain at <strong>{whole_rooms_floor(ref_sales)} rooms</strong> with no simulated revenue change."
         )
 
-    if rec_rate > ref_rate + 1e-8:
-        if demand > inventory:
-            reason = "<strong>Limited inventory supports a rate increase:</strong> "
-        elif analyzed_elasticity > -1.0:
-            reason = "<strong>Low assumed price sensitivity supports a rate increase:</strong> "
-        else:
-            reason = "<strong>Simulated revenue supports a rate increase:</strong> "
-    elif rec_rate < ref_rate - 1e-8:
-        reason = "<strong>Simulated revenue supports a rate decrease:</strong> "
-    else:
+    if round(rec_rate, 2) > round(ref_rate, 2):
         return (
-            f"<strong>Maintain the reference rate:</strong> The nightly rate of "
-            f"{number(ref_rate)} CU is preferred under the evaluated assumptions and "
-            "permitted candidate rates. No alternative provides sufficiently higher "
-            f"baseline simulated revenue under the optimization tie policy. Expected "
-            f"new room sales remain at {ref_sales:,.1f} rooms."
+            f"<strong>Strong demand supports a rate increase:</strong> Projected demand "
+            f"(<strong>{whole_rooms_floor(demand)} rooms</strong>) is strong relative to your "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong>, giving you pricing power to push rates. "
+            f"Raising the nightly rate from <strong>${number(ref_rate)}</strong> to <strong>${number(rec_rate)}</strong> "
+            f"({percent(k.get('price_change_pct'))}) shifts expected sales from "
+            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong> "
+            f"and lifts simulated revenue by <strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>."
         )
+
+    if round(rec_rate, 2) < round(ref_rate, 2):
+        return (
+            f"<strong>Opportunity to fill unsold rooms:</strong> You have "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong> against "
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong> at your "
+            f"<strong>${number(ref_rate)}</strong> reference rate. "
+            f"Lowering the nightly rate to <strong>${number(rec_rate)}</strong> ({percent(k.get('price_change_pct'))}) "
+            f"is projected to grow sales from <strong>{whole_rooms_floor(ref_sales)}</strong> to "
+            f"<strong>{whole_rooms_floor(rec_sales)} rooms</strong> and lift simulated revenue by "
+            f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>."
+        )
+
     return (
-        reason + f"Forecast additional demand at the reference rate is {demand:,.1f} rooms, "
-        f"with {inventory:,.1f} expected available rooms. Changing the nightly rate from "
-        f"<strong>{number(ref_rate)} CU</strong> to <strong>{number(rec_rate)} CU</strong> "
-        f"({percent(k.get('price_change_pct'))}), under assumed elasticity "
-        f"{analyzed_elasticity:.2f}, changes expected new room sales from {ref_sales:,.1f} "
-        f"to {rec_sales:,.1f} rooms. Simulated new-booking revenue change: "
-        f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>. "
-        "Actual outcomes are not guaranteed."
+        f"<strong>Hold current rates:</strong> Keeping your nightly rate at <strong>${number(ref_rate)}</strong> "
+        f"strikes the best balance across your <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> and "
+        f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>. "
+        f"Under assumed elasticity ({analyzed_elasticity:.2f}), holding rate captures an estimated "
+        f"<strong>{whole_rooms_floor(ref_sales)} new bookings</strong> without eroding margin."
     )
 
 
@@ -727,34 +728,34 @@ with st.sidebar:
         )
 
         stay_date = st.date_input(
-            "Stay date",
+            "Stay Date",
             value=default_stay_date,
             key=f"date_{preset_name}",
-            help="Choose the arrival date. The pricing decision date is 30 days before arrival.",
+            help="Choose the stay date. The app predicts prices 30 days in advance.",
         )
 
         reservations = st.number_input(
-            "Rooms already booked",
+            "Rooms Booked",
             min_value=0,
             max_value=5000,
             value=int(u["rooms_on_books"]),
             step=1,
             key=f"rooms_{preset_name}",
-            help="Enter a whole number of existing reservations on the decision date. Zero is allowed; negative bookings are invalid.",
+            help="Enter the number of existing reservations on the decision date.",
         )
 
         adr = st.number_input(
-            "Reference room rate (CU)",
+            "Reference Room Rate",
             min_value=0.01,
             max_value=10000.0,
             value=float(u["historical_adr_30d"]),
             step=1.0,
             format="%.2f",
             key=f"adr_{preset_name}",
-            help="Enter the historical average nightly room rate in source currency units (CU). The rate must be greater than zero.",
+            help="Enter the historical average nightly room rate over the last 30 days.",
         )
         capacity = st.number_input(
-            "Total sellable rooms",
+            "Hotel Capacity",
             min_value=1,
             max_value=5000,
             value=int(a["hotel_capacity"]),
@@ -762,10 +763,30 @@ with st.sidebar:
             key=f"capacity_{preset_name}",
             help="Total count of physical rooms to book in hotel, inclusive of already booked rooms.",
         )
+        retention = st.slider(
+            "Expected Retention Rate(%)",
+            min_value=0,
+            max_value=100,
+            value=int(round(float(u["historical_retention_rate"] * 100))),
+            step=1,
+            key=f"retention_{preset_name}",
+            help="Expected percentage of existing reservations that turn into actual stays without cancellation. Alternatively, subtract historical cancellation rate from 100%.",
+        )
+        elasticity = st.number_input(
+            "Assumed Price Elasticity",
+            min_value=-10.0,
+            max_value=0.0,
+            value=float(a["price_elasticity"]),
+            step=0.1,
+            format="%.2f",
+            key=f"elasticity_{preset_name}",
+            help="Enter an assumed price sensitivity. For example, −1.5 means a small 1% rate increase implies about 1.5% fewer new rooms demanded.",
+        )
+
 
         with st.expander("Booking Pace and Price Limits", expanded=False):
             st.caption(
-                "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions"
+                "Booking pace comes from hotel records and price limits are assumptions"
             )
             d1, d2 = st.columns(2)
             demand7 = d1.number_input(
@@ -787,29 +808,8 @@ with st.sidebar:
                 help="Enter average new rooms booked per day over the last 30 days, rounded to a whole number.",
             )
 
-            elasticity = st.number_input(
-                "Assumed price elasticity",
-                min_value=-10.0,
-                max_value=0.0,
-                value=float(a["price_elasticity"]),
-                step=0.1,
-                format="%.2f",
-                key=f"elasticity_{preset_name}",
-                help="Enter an assumed price sensitivity. For example, −1.5 means a small 1% rate increase implies about 1.5% fewer new rooms demanded.",
-            )
-
-            retention = st.slider(
-                "Expected booking retention (%)",
-                min_value=0,
-                max_value=100,
-                value=int(round(float(u["historical_retention_rate"] * 100))),
-                step=1,
-                key=f"retention_{preset_name}",
-                help="Expected percentage of existing reservations that turn into actual stays without cancellation. For example, subtract historical cancellation rate from 100%.",
-            )
-
             minimum = st.slider(
-                "Minimum rate (% of reference)",
+                "Maximum Discount (% of Reference)",
                 min_value=10,
                 max_value=100,
                 value=int(round(float(a["minimum_price_multiplier"] * 100))),
@@ -819,7 +819,7 @@ with st.sidebar:
             )
 
             maximum = st.slider(
-                "Maximum rate (% of reference)",
+                "Maximum Surcharge (% of Reference)",
                 min_value=100,
                 max_value=500,
                 value=int(round(float(a["maximum_price_multiplier"] * 100))),
@@ -829,7 +829,7 @@ with st.sidebar:
             )
 
             increment = st.number_input(
-                "Price comparison step (CU)",
+                "Price Comparison Step",
                 min_value=0.10,
                 max_value=100.0,
                 value=float(a["price_increment"]),
@@ -846,7 +846,7 @@ with st.sidebar:
         )
 
     st.caption(
-        "Monetary figures are expressed in source currency units. "
+        "Monetary figures are expressed in source currency units and representived with '$' in this app. "
         "Human approval is required before publishing rate changes."
     )
 
@@ -970,7 +970,6 @@ if result is not None:
     k = result["kpis"]
     rec = result["recommendation"]
     st.caption("Results reflect the last successfully submitted inputs. Correct invalid fields and click Analyze & Optimize after editing settings.")
-    st.caption(f"Analyzed stay date: {st.session_state.get('display_result_stay')} | Decision date: {st.session_state.get('display_result_stay') - timedelta(days=30)}")
     actionable = bool(k["actionable_recommendation"])
     analyzed_elasticity = st.session_state.get(
         "display_result_elasticity", float(elasticity)
@@ -1022,9 +1021,7 @@ if result is not None:
                 f"<div class='ps-action-card {action_theme}'>"
                 "<div class='ps-hero-label'>Recommended Pricing Action</div>"
                 f"<div class='ps-action-title'>{escape(price_action_title)}</div>"
-                f"<div class='ps-action-body'>{narrative_html} "
-                f"(Policy guardrails: {number(rec.get('minimum_permitted_price'))}&ndash;{number(rec.get('maximum_permitted_price'))})."
-                "</div>"
+                f"<div class='ps-action-body'>{narrative_html}</div>"
                 "</div>"
             )
         else:
@@ -1061,23 +1058,22 @@ if result is not None:
         if actionable and k.get("simulated_revenue_change") is not None
         else "No rate change",
         delta_color="normal" if actionable else "off",
-        help="Projected percentage and currency change in incremental room revenue relative to holding the reference ADR.",
+        help="Projected percentage and currency change in incremental room revenue relative to keeping the reference room rate.",
     )
     c2.metric(
-        "Forecast additional room demand",
+        "Forecast Demand",
         f"{whole_rooms_floor(k['baseline_demand'])} rooms",
-
-        help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms (78.49% historical empirical coverage).",
+        f"80% band: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms",
+        delta_color="off",
+        help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms.",
     )
     c3.metric(
-        "Expected available rooms",
+        "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-
+        f"Permitted range: {number(rec.get('minimum_permitted_price'))}–{number(rec.get('maximum_permitted_price'))}",
+        delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
-
-    c2.caption(f"Estimated demand range: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms. Residual-based range targeting 80% coverage; historical held-out coverage was 78.49%, not a future guarantee.")
-    c3.caption(f"Permitted rate range: {number(rec.get('minimum_permitted_price'))}–{number(rec.get('maximum_permitted_price'))} CU")
 
     # Historical Data & Backend Risk Disclosures with Readable Feature Names
     risk_messages = [
@@ -1124,7 +1120,7 @@ if result is not None:
                     fig_bar.update_layout(
                         height=290,
                         margin=dict(l=10, r=10, t=20, b=10),
-                        yaxis_title="Incremental revenue (CU)",
+                        yaxis_title="Incremental Revenue",
                         yaxis=dict(
                             rangemode="tozero",
                             range=[0, max_y * 1.2 if max_y > 0 else 10],
@@ -1184,8 +1180,8 @@ if result is not None:
                         fig_curve.update_layout(
                             height=290,
                             margin=dict(l=10, r=10, t=25, b=10),
-                            xaxis_title="Nightly Room Rate (CU)",
-                            yaxis_title="Simulated New-Booking Revenue (CU)",
+                            xaxis_title="Nightly Room Rate",
+                            yaxis_title="Simulated New-Booking Revenue",
                             yaxis=dict(gridcolor="#F1F5F9", tickformat=",.2f"),
                             xaxis=dict(gridcolor="#F1F5F9"),
                             plot_bgcolor="#FFFFFF",
