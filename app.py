@@ -1261,12 +1261,12 @@ if result is not None:
             and isinstance(result["scenario_evaluations"], pd.DataFrame)
             and not result["scenario_evaluations"].empty
         ):
-            st.markdown("**Scenario Demand Sensitivity**")
-            st.dataframe(
-                friendly_table(result["scenario_evaluations"]),
-                hide_index=True,
-                use_container_width=True,
-            )
+            #st.markdown("**Scenario Demand Sensitivity**")
+            #st.dataframe(
+            #    friendly_table(result["scenario_evaluations"]),
+            #    hide_index=True,
+            #    use_container_width=True,
+            #)
 
         render_training_ranges(result, user_inputs)
 
