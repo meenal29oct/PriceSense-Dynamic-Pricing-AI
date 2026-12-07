@@ -243,7 +243,7 @@ CUSTOM_CSS = (
     "}\n"
     "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button { background-color: #ffffff !important; }\n"
 "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button:hover { background-color: #ffffff !important; }\n"
-    "header.stAppHeader {display:none;}\n"
+    
     ".stMainBlockContainer {padding-top:0 !important;}\n"
     ".stMainBlockContainer > .stVerticalBlock { margin-top: -20px;}\n"
     "</style>"
