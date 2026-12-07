@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from html import escape
 import logging
 import math
+import time
 from pathlib import Path
 import sys
 
@@ -917,11 +918,67 @@ else:
         st.session_state.simple_error = validation_error
     else:
         try:
-            with st.spinner("Analyzing your pricing options... Forecasting demand and comparing room rates.", show_time=True):
+                    try:
+            loader = st.empty()
+            start_time = time.monotonic()
+
+            loader.markdown(
+                """
+                <style>
+                @keyframes ps-spin {
+                    to { transform: rotate(360deg); }
+                }
+                .ps-loader {
+                    width: 36px;
+                    height: 36px;
+                    border: 4px solid #E2E8F0;
+                    border-top-color: #0D9488;
+                    border-radius: 50%;
+                    animation: ps-spin 0.8s linear infinite;
+                    flex-shrink: 0;
+                }
+                </style>
+
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 20px;
+                    padding: 30px;
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 12px;
+                ">
+                    <div class="ps-loader"></div>
+                    <div>
+                        <div style="
+                            font-size: 18px;
+                            font-weight: 600;
+                            color: #0F233C;
+                        ">
+                            Analyzing your pricing options...
+                        </div>
+                        <div style="
+                            font-size: 14px;
+                            color: #64748B;
+                            margin-top: 5px;
+                        ">
+                            Forecasting demand and comparing room rates.
+                        </div>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            try:
                 st.session_state.simple_result = execute_pricing_request(
                     user_inputs.copy(),
                     business_assumptions.copy(),
                 )
+            finally:
+                elapsed = time.monotonic() - start_time
+                time.sleep(max(0.0, 0.8 - elapsed))
+                loader.empty()
             st.session_state.simple_scenario = preset_name
             st.session_state.display_result_stay = stay_date
             st.session_state.display_result_capacity = business_assumptions[
