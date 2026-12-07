@@ -243,6 +243,7 @@ CUSTOM_CSS = (
     "}\n"
     "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button { background-color: #ffffff !important; }\n"
     "header.stAppHeader {display:none;}\n"
+    ".stMainBlockContainer {padding-top:0 !important;}\n"
     "</style>"
 )
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
