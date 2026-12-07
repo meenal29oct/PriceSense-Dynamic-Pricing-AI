@@ -1097,100 +1097,101 @@ if result is not None:
             k, actionable, st.session_state.get("display_result_capacity")
         )
 
-        col_left, col_right = st.columns([1, 1.35], gap="medium")
+        with st.expander("Pricing & Revenue Insights", expanded=False):
+            col_left, col_right = st.columns([1, 1.35], gap="medium")
 
-        with col_left:
-            with st.container(border=True):
-                st.markdown(
-                    "<div class='ps-card-header'>Incremental Revenue Comparison</div>"
-                    "<div class='ps-card-sub'>Simulated incremental revenue at reference vs. recommended rate</div>",
-                    unsafe_allow_html=True,
-                )
-                ref_rev = k["reference_incremental_revenue"]
-                rec_rev = k["simulated_incremental_revenue"]
-                max_y = max(ref_rev, rec_rev)
-
-                fig_bar = go.Figure(
-                    go.Bar(
-                        x=["Reference Rate", "Recommended Rate"],
-                        y=[ref_rev, rec_rev],
-                        marker_color=["#94A3B8", "#0D9488"],
-                        text=[number(ref_rev), number(rec_rev)],
-                        textposition="outside",
-                        width=0.45,
+            with col_left:
+                with st.container(border=True):
+                    st.markdown(
+                        "<div class='ps-card-header'>Incremental Revenue Comparison</div>"
+                        "<div class='ps-card-sub'>Simulated incremental revenue at reference vs. recommended rate</div>",
+                        unsafe_allow_html=True,
                     )
-                )
-                fig_bar.update_layout(
-                    height=290,
-                    margin=dict(l=10, r=10, t=20, b=10),
-                    yaxis_title="Incremental revenue (CU)",
-                    yaxis=dict(
-                        rangemode="tozero",
-                        range=[0, max_y * 1.2 if max_y > 0 else 10],
-                        gridcolor="#F1F5F9",
-                    ),
-                    xaxis=dict(showgrid=False),
-                    showlegend=False,
-                    plot_bgcolor="#FFFFFF",
-                    paper_bgcolor="#FFFFFF",
-                )
-                st.plotly_chart(fig_bar, use_container_width=True)
+                    ref_rev = k["reference_incremental_revenue"]
+                    rec_rev = k["simulated_incremental_revenue"]
+                    max_y = max(ref_rev, rec_rev)
 
-        with col_right:
-            with st.container(border=True):
-                st.markdown(
-                    "<div class='ps-card-header'>Revenue Optimization Curve</div>"
-                    "<div class='ps-card-sub'>Compare expected revenue from new bookings across permitted room rates</div>",
-                    unsafe_allow_html=True,
-                )
-                candidates = chart_points(
-                    result.get("candidate_simulation"), k, analyzed_elasticity
-                )
-                if rec.get("pricing_boundary_status") == "Fixed permitted price" or len(candidates) == 1:
-                    st.info("Fixed-price policy: Only the reference rate is permitted. A price-response curve is not applicable because no alternative prices can be evaluated.")
-                elif candidates.empty:
-                    st.info("No candidate price curve is available for this analysis.")
-                else:
-                    if math.isclose(analyzed_elasticity, -1.0, abs_tol=1e-9):
-                        st.caption(
-                            "At elasticity −1.0, this curve reflects continuous fractional demand; "
-                            "revenue levels off once available room supply stops limiting sales."
-                        )
-
-                    fig_curve = go.Figure(
-                        go.Scatter(
-                            x=candidates["candidate_price"],
-                            y=candidates["baseline_incremental_revenue"],
-                            mode="lines",
-                            name="Simulated Revenue",
-                            line=dict(color="#0F233C", width=3),
+                    fig_bar = go.Figure(
+                        go.Bar(
+                            x=["Reference Rate", "Recommended Rate"],
+                            y=[ref_rev, rec_rev],
+                            marker_color=["#94A3B8", "#0D9488"],
+                            text=[number(ref_rev), number(rec_rev)],
+                            textposition="outside",
+                            width=0.45,
                         )
                     )
-                    fig_curve.add_vline(
-                        x=k["reference_price"],
-                        line_dash="dot",
-                        line_color="#64748B",
-                        annotation_text=f"Ref ({number(k['reference_price'])})",
-                        annotation_position="top left",
-                    )
-                    fig_curve.add_vline(
-                        x=k["recommended_price"],
-                        line_dash="dash",
-                        line_color="#0D9488",
-                        annotation_text=f"Rec ({number(k['recommended_price'])})",
-                        annotation_position="top right",
-                    )
-                    fig_curve.update_layout(
+                    fig_bar.update_layout(
                         height=290,
-                        margin=dict(l=10, r=10, t=25, b=10),
-                        xaxis_title="Nightly Room Rate (CU)",
-                        yaxis_title="Simulated New-Booking Revenue (CU)",
-                        yaxis=dict(gridcolor="#F1F5F9", tickformat=",.2f"),
-                        xaxis=dict(gridcolor="#F1F5F9"),
+                        margin=dict(l=10, r=10, t=20, b=10),
+                        yaxis_title="Incremental revenue (CU)",
+                        yaxis=dict(
+                            rangemode="tozero",
+                            range=[0, max_y * 1.2 if max_y > 0 else 10],
+                            gridcolor="#F1F5F9",
+                        ),
+                        xaxis=dict(showgrid=False),
+                        showlegend=False,
                         plot_bgcolor="#FFFFFF",
                         paper_bgcolor="#FFFFFF",
                     )
-                    st.plotly_chart(fig_curve, use_container_width=True)
+                    st.plotly_chart(fig_bar, use_container_width=True)
+
+            with col_right:
+                with st.container(border=True):
+                    st.markdown(
+                        "<div class='ps-card-header'>Revenue Optimization Curve</div>"
+                        "<div class='ps-card-sub'>Compare expected revenue from new bookings across permitted room rates</div>",
+                        unsafe_allow_html=True,
+                    )
+                    candidates = chart_points(
+                        result.get("candidate_simulation"), k, analyzed_elasticity
+                    )
+                    if rec.get("pricing_boundary_status") == "Fixed permitted price" or len(candidates) == 1:
+                        st.info("Fixed-price policy: Only the reference rate is permitted. A price-response curve is not applicable because no alternative prices can be evaluated.")
+                    elif candidates.empty:
+                        st.info("No candidate price curve is available for this analysis.")
+                    else:
+                        if math.isclose(analyzed_elasticity, -1.0, abs_tol=1e-9):
+                            st.caption(
+                                "At elasticity −1.0, this curve reflects continuous fractional demand; "
+                                "revenue levels off once available room supply stops limiting sales."
+                            )
+
+                        fig_curve = go.Figure(
+                            go.Scatter(
+                                x=candidates["candidate_price"],
+                                y=candidates["baseline_incremental_revenue"],
+                                mode="lines",
+                                name="Simulated Revenue",
+                                line=dict(color="#0F233C", width=3),
+                            )
+                        )
+                        fig_curve.add_vline(
+                            x=k["reference_price"],
+                            line_dash="dot",
+                            line_color="#64748B",
+                            annotation_text=f"Ref ({number(k['reference_price'])})",
+                            annotation_position="top left",
+                        )
+                        fig_curve.add_vline(
+                            x=k["recommended_price"],
+                            line_dash="dash",
+                            line_color="#0D9488",
+                            annotation_text=f"Rec ({number(k['recommended_price'])})",
+                            annotation_position="top right",
+                        )
+                        fig_curve.update_layout(
+                            height=290,
+                            margin=dict(l=10, r=10, t=25, b=10),
+                            xaxis_title="Nightly Room Rate (CU)",
+                            yaxis_title="Simulated New-Booking Revenue (CU)",
+                            yaxis=dict(gridcolor="#F1F5F9", tickformat=",.2f"),
+                            xaxis=dict(gridcolor="#F1F5F9"),
+                            plot_bgcolor="#FFFFFF",
+                            paper_bgcolor="#FFFFFF",
+                        )
+                        st.plotly_chart(fig_curve, use_container_width=True)
 
     # ------------------------------------------------------------
     # Compact Bottom Tabs for Analytical Deep Dives
