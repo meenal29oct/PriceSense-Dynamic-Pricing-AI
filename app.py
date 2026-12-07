@@ -1256,17 +1256,7 @@ if result is not None:
         s2.metric("Baseline Forecast", f"{whole_rooms_floor(k['baseline_demand'])} rooms")
         s3.metric("Upper Demand Bound", f"{whole_rooms_floor(k['upper_demand'])} rooms")
 
-        if (
-            "scenario_evaluations" in result
-            and isinstance(result["scenario_evaluations"], pd.DataFrame)
-            and not result["scenario_evaluations"].empty
-        ):
-            #st.markdown("**Scenario Demand Sensitivity**")
-            #st.dataframe(
-            #    friendly_table(result["scenario_evaluations"]),
-            #    hide_index=True,
-            #    use_container_width=True,
-            #)
+        
 
         render_training_ranges(result, user_inputs)
 
