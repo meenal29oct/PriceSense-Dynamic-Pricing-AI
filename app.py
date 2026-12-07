@@ -1192,7 +1192,7 @@ if result is not None:
     # ------------------------------------------------------------
     # Compact Bottom Tabs for Analytical Deep Dives
     # ------------------------------------------------------------
-    tab_bench, tab_scen, tab_gov = st.tabs(
+    tab_bench, tab_scen = st.tabs(
         [
             "Pricing Strategy Comparison",
             "Demand Uncertainty Scenarios",
