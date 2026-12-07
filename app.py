@@ -1294,31 +1294,13 @@ with st.expander(
         "informed hotel pricing decisions."
     )
 
-    # Application scope
-    st.markdown("#### Application Scope")
-
-    scope1, scope2, scope3 = st.columns(3)
-
-    scope1.metric(
-        "Hotel Scope",
-        "City Hotel"
-    )
-
-    scope2.metric(
-        "Decision Horizon",
-        "30 days ahead"
-    )
-
-    scope3.metric(
-        "Recommendation",
+    # Compact application scope
+    st.caption(
+        "City Hotel  |  30 days ahead  |  "
         "One rate per stay date"
     )
 
-    st.divider()
-
     # Model performance
-    st.markdown("#### Model Performance")
-
     metadata = load_model_metadata() or {}
 
     mae_val = metadata.get(
@@ -1360,84 +1342,75 @@ with st.expander(
     st.divider()
 
     # Methodology and limitations
-    a1, a2 = st.columns(2, gap="large")
+    a1, a2 = st.columns(2, gap="medium")
 
     with a1:
 
-        st.markdown("#### How It Works")
+        st.markdown("**How It Works**")
 
         st.markdown(
-            "**1. Demand Forecasting**\n\n"
+            "**Demand Forecasting:** "
             "Predicts additional occupied rooms using "
             "historical demand, existing bookings, "
-            "historical room rates, booking retention "
-            "and calendar patterns."
+            "room rates, booking retention and "
+            "calendar patterns."
         )
 
         st.markdown(
-            "**2. Inventory Assessment**\n\n"
-            "Estimates available rooms based on "
-            "existing reservations, expected booking "
-            "retention and hotel capacity."
+            "**Inventory Assessment:** "
+            "Estimates available rooms after adjusting "
+            "existing reservations for expected retention."
         )
 
         st.markdown(
-            "**3. Revenue Optimization**\n\n"
-            "Identifies the nightly room rate that "
-            "maximizes simulated new-booking revenue "
-            "within permitted pricing limits and "
-            "available room capacity."
+            "**Revenue Optimization:** "
+            "Identifies the nightly rate that maximizes "
+            "simulated new-booking revenue within "
+            "pricing and capacity limits."
         )
 
     with a2:
 
+        st.markdown("**Limitations & Responsible Use**")
+
         st.markdown(
-            "#### Limitations & Responsible Use"
+            "**Historical Data:** "
+            "Uses City Hotel data from 2015–2017. "
+            "Live market conditions, competitor rates "
+            "and local events are not included."
         )
 
         st.markdown(
-            "**Historical Data & Market Conditions**\n\n"
-            "Trained on City Hotel data from 2015–2017. "
-            "Competitor rates, local events and live "
-            "market conditions are not included."
+            "**Pricing Risk:** "
+            "Elasticity and expected retention are "
+            "user-defined assumptions. Simulated revenue "
+            "gains are not guaranteed, and alternative "
+            "demand scenarios may produce revenue losses "
+            "relative to reference pricing."
         )
 
         st.markdown(
-            "**Pricing Assumptions**\n\n"
-            "Price elasticity and expected booking "
-            "retention are user-defined assumptions. "
-            "Revenue gains are simulated, not guaranteed. "
-            "Alternative demand scenarios may produce "
-            "lower revenue than reference pricing."
-        )
-
-        st.markdown(
-            "**Forecast Reliability**\n\n"
+            "**Forecast Reliability:** "
             "Historical reference rates exceeded the "
             "training range on 78 of 93 held-out test "
-            "dates. Exercise additional caution when "
-            "evaluating high room rates or unfamiliar "
-            "market conditions."
+            "dates. Use caution with unfamiliar rates "
+            "and market conditions."
         )
 
-        st.markdown(
-            "**Pricing Strategy Limitations**\n\n"
-            "Under default assumptions, all 185 "
-            "evaluated stay dates matched a simple "
-            "20% discount strategy. Demand forecasts "
-            "can influence pricing decisions when "
-            "available inventory becomes limited."
-        )
+    # Key business finding
+    st.markdown(
+        "**Key Finding:** Under default assumptions, "
+        "all 185 evaluated stay dates matched a simple "
+        "20% discount strategy. Demand forecasts can "
+        "influence pricing decisions when available "
+        "inventory becomes limited."
+    )
 
-    st.divider()
-
-    # Human approval
-    st.info(
-        "**Human Approval Required:** PriceSense is "
-        "a decision-support prototype, not an automated "
-        "pricing system. Future analyses are hypothetical, "
-        "and all recommendations require managerial "
-        "review before implementation."
+    st.caption(
+        "**Human approval required:** Future scenarios "
+        "are hypothetical. All recommendations require "
+        "managerial review before implementation. "
+        "PriceSense does not automatically publish room rates."
     )
 
 
