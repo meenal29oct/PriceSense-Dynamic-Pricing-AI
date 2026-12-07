@@ -1011,8 +1011,8 @@ if result is not None:
             left_html = (
                 "<div class='ps-hero-price-plain'>"
                 "<div class='ps-hero-label'>Recommended Room Price</div>"
-                f"<div class='ps-hero-price'>{number(k['recommended_price'])}</div>"
-                f"<div class='ps-hero-delta'>{percent(k['price_change_pct'])} vs. reference ({number(k['reference_price'])})</div>"
+                f"<div class='ps-hero-price'>{currency(k['recommended_price'])}</div>"
+                f"<div class='ps-hero-delta'>{percent(k['price_change_pct'])} vs. reference ({currency(k['reference_price'])})</div>"
                 "</div>"
             )
         else:
@@ -1020,7 +1020,7 @@ if result is not None:
                 "<div class='ps-hero-price-plain'>"
                 "<div class='ps-hero-label'>Recommendation Status</div>"
                 "<div class='ps-hero-price-blocked'>No Price Recommendation</div>"
-                f"<div class='ps-hero-delta-muted'>Reference rate: {number(k['reference_price'])}</div>"
+                f"<div class='ps-hero-delta-muted'>Reference rate: {currency(k['reference_price'])}</div>"
                 "</div>"
             )
         st.markdown(left_html, unsafe_allow_html=True)
