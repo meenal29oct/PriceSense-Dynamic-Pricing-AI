@@ -650,10 +650,10 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     before = compare_case(reference_rate, reference_revenue)
     after = compare_case(proposed_rate, proposed_revenue)
     comparison = [
-        ("Nightly room rate", 2, "", ""),
-        ("Expected new room sales", 1, " rooms", " rooms"),
-        ("Expected total occupancy", 1, "%", "%"),
-        ("Simulated revenue from new bookings", 2, "", ""),
+        ("Nightly room rate", "currency", 2, "", ""),
+        ("Expected new room sales", "rooms", 0, " rooms", " rooms"),
+        ("Expected total occupancy", "float", 1, "%", "%"),
+        ("Simulated revenue from new bookings", "currency", 2, "", ""),
     ]
 
     with st.container(border=True):
@@ -670,29 +670,37 @@ def render_before_after(kpis, actionable, analyzed_capacity):
             f"| Measure | Reference rate | {after_title} | Change |",
             "|---|---:|---:|---:|",
         ]
-        for (label, precision, unit, delta_unit), initial, suggested in zip(
+        for (label, fmt_type, precision, unit, delta_unit), initial, suggested in zip(
             comparison, before, after
         ):
 
             def formatted(value):
                 if value is None:
                     return "Unavailable"
-                res = (
-                    compact_number(value, precision)
-                    if unit
-                    else f"{value:,.{precision}f}"
-                )
+                if fmt_type == "currency":
+                    return currency(value)
+                if fmt_type == "rooms":
+                    return f"{whole_rooms_floor(value)}{unit}"
+                res = compact_number(value, precision)
                 return res + unit
 
             before_text, after_text = formatted(initial), formatted(suggested)
             change = "Unavailable"
             if initial is not None and suggested is not None:
-                delta = round(suggested - initial, precision) or 0
-                change = (
-                    compact_number(delta, precision, signed=True)
-                    if unit
-                    else f"{delta:+,.{precision}f}"
-                ) + delta_unit
+                if fmt_type == "currency":
+                    delta = round(suggested - initial, 2) or 0.0
+                    sign = "+" if delta > 0 else ("-" if delta < 0 else "")
+                    change = f"{sign}${abs(delta):,.2f}"
+                elif fmt_type == "rooms":
+                    delta = math.floor(float(suggested)) - math.floor(float(initial))
+                    change = f"{delta:+d}{delta_unit}"
+                else:
+                    delta = round(suggested - initial, precision) or 0
+                    change = (
+                        compact_number(delta, precision, signed=True)
+                        if unit
+                        else f"{delta:+,.{precision}f}"
+                    ) + delta_unit
             rows.append(f"| {label} | {before_text} | {after_text} | {change} |")
         st.markdown("\n".join(rows))
 
