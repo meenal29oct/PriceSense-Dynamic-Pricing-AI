@@ -730,31 +730,31 @@ with st.sidebar:
             "Stay Date",
             value=default_stay_date,
             key=f"date_{preset_name}",
-            help="Choose the arrival date. The pricing decision date is 30 days before arrival.",
+            help="Choose the stay date. The app predicts prices 30 days in advance.",
         )
 
         reservations = st.number_input(
-            "Rooms already booked",
+            "Rooms Booked",
             min_value=0,
             max_value=5000,
             value=int(u["rooms_on_books"]),
             step=1,
             key=f"rooms_{preset_name}",
-            help="Enter a whole number of existing reservations on the decision date. Zero is allowed; negative bookings are invalid.",
+            help="Enter the number of existing reservations on the decision date.",
         )
 
         adr = st.number_input(
-            "Reference room rate (CU)",
+            "Reference Room Rate",
             min_value=0.01,
             max_value=10000.0,
             value=float(u["historical_adr_30d"]),
             step=1.0,
             format="%.2f",
             key=f"adr_{preset_name}",
-            help="Enter the historical average nightly room rate in source currency units (CU). The rate must be greater than zero.",
+            help="Enter the historical average nightly room rate over the last 30 days.",
         )
         capacity = st.number_input(
-            "Total sellable rooms",
+            "Hotel Capacity",
             min_value=1,
             max_value=5000,
             value=int(a["hotel_capacity"]),
@@ -762,10 +762,30 @@ with st.sidebar:
             key=f"capacity_{preset_name}",
             help="Total count of physical rooms to book in hotel, inclusive of already booked rooms.",
         )
+        retention = st.slider(
+            "Expected Retention Rate(%)",
+            min_value=0,
+            max_value=100,
+            value=int(round(float(u["historical_retention_rate"] * 100))),
+            step=1,
+            key=f"retention_{preset_name}",
+            help="Expected percentage of existing reservations that turn into actual stays without cancellation. Alternatively, subtract historical cancellation rate from 100%.",
+        )
+        elasticity = st.number_input(
+            "Assumed Price Elasticity",
+            min_value=-10.0,
+            max_value=0.0,
+            value=float(a["price_elasticity"]),
+            step=0.1,
+            format="%.2f",
+            key=f"elasticity_{preset_name}",
+            help="Enter an assumed price sensitivity. For example, −1.5 means a small 1% rate increase implies about 1.5% fewer new rooms demanded.",
+        )
+
 
         with st.expander("Booking Pace and Price Limits", expanded=False):
             st.caption(
-                "Booking pace comes from hotel records. Retention, price response, and price limits are assumptions"
+                "Booking pace comes from hotel records and price limits are assumptions"
             )
             d1, d2 = st.columns(2)
             demand7 = d1.number_input(
@@ -785,27 +805,6 @@ with st.sidebar:
                 step=1,
                 key=f"d30_{preset_name}",
                 help="Enter average new rooms booked per day over the last 30 days, rounded to a whole number.",
-            )
-
-            elasticity = st.number_input(
-                "Assumed price elasticity",
-                min_value=-10.0,
-                max_value=0.0,
-                value=float(a["price_elasticity"]),
-                step=0.1,
-                format="%.2f",
-                key=f"elasticity_{preset_name}",
-                help="Enter an assumed price sensitivity. For example, −1.5 means a small 1% rate increase implies about 1.5% fewer new rooms demanded.",
-            )
-
-            retention = st.slider(
-                "Expected booking retention (%)",
-                min_value=0,
-                max_value=100,
-                value=int(round(float(u["historical_retention_rate"] * 100))),
-                step=1,
-                key=f"retention_{preset_name}",
-                help="Expected percentage of existing reservations that turn into actual stays without cancellation. For example, subtract historical cancellation rate from 100%.",
             )
 
             minimum = st.slider(
@@ -846,7 +845,7 @@ with st.sidebar:
         )
 
     st.caption(
-        "Monetary figures are expressed in source currency units. "
+        "Monetary figures are expressed in source currency units and representived with '$' in this app. "
         "Human approval is required before publishing rate changes."
     )
 
@@ -970,7 +969,6 @@ if result is not None:
     k = result["kpis"]
     rec = result["recommendation"]
     st.caption("Results reflect the last successfully submitted inputs. Correct invalid fields and click Analyze & Optimize after editing settings.")
-    st.caption(f"Analyzed stay date: {st.session_state.get('display_result_stay')} | Decision date: {st.session_state.get('display_result_stay') - timedelta(days=30)}")
     actionable = bool(k["actionable_recommendation"])
     analyzed_elasticity = st.session_state.get(
         "display_result_elasticity", float(elasticity)
