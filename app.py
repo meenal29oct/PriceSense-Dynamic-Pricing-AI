@@ -243,9 +243,10 @@ CUSTOM_CSS = (
     "}\n"
     "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button { background-color: #ffffff !important; }\n"
 "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button:hover { background-color: #ffffff !important; }\n"
-    
+    ".stAppToolbar > div .stToolbarActions, .stAppToolbar > div #MainMenu{display:none;}\n"
     ".stMainBlockContainer {padding-top:0 !important;}\n"
     ".stMainBlockContainer > .stVerticalBlock { margin-top: -20px;}\n"
+    "Header.stAppHeader{background: transparent !important;}\n"
     "</style>"
 )
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
