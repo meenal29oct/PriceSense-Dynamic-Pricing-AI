@@ -258,6 +258,8 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 def number(value):
     return "N/A" if value is None else f"{float(value):,.2f}"
 
+def currency(value):
+    return "N/A" if value is None else f"${float(value):,.2f}"
 
 def percent(value):
     return "N/A" if value is None else f"{float(value):+.2f}%"
