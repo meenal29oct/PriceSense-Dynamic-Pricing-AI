@@ -552,7 +552,7 @@ def render_training_ranges(result, inputs):
 
 
 def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
-    """Provide practical, manager-focused rationale for raising, lowering, or holding rates."""
+    """Provide a concise, two-sentence manager rationale for raising, lowering, or holding rates."""
     ref_rate = display_value(k.get("reference_price"), 0.01)
     rec_rate = display_value(k.get("recommended_price"), 0.01)
     ref_rev = display_value(k.get("reference_incremental_revenue"))
@@ -568,51 +568,52 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
             )
         )
         return (
-            f"<strong>No rate change available:</strong> {escape(raw_reason)} "
+            f"<strong>No rate change available:</strong> {escape(raw_reason)}. "
             f"With <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> remaining against "
-            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, "
-            "no rate adjustment can be recommended for this stay date"
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, no rate adjustment can be recommended"
         )
 
     ref_sales = (ref_rev / ref_rate) if (ref_rev is not None and ref_rate) else None
     rec_sales = (rec_rev / rec_rate) if (rec_rev is not None and rec_rate) else None
     if None in (ref_rate, rec_rate, ref_sales, rec_sales, demand, inventory):
-        return "Recommendation details are unavailable. Review the simulation before approving a rate."
+        return "Recommendation details are unavailable. Review the simulation before approving a rate"
 
     if rec.get("pricing_boundary_status") == "Fixed permitted price":
         return (
             f"<strong>Fixed-price policy:</strong> Only the reference nightly rate of "
-            f"<strong>{number(ref_rate)} CU</strong> is permitted. No alternative prices "
-            f"can be evaluated. Expected new room sales remain at {ref_sales:,.1f} rooms, "
-            "with no simulated revenue change."
+            f"<strong>${number(ref_rate)}</strong> is permitted, so no alternative rates can be evaluated. "
+            f"Expected new room sales remain at <strong>{whole_rooms_floor(ref_sales)} rooms</strong> with no simulated revenue change"
         )
 
-    if rec_rate > ref_rate + 1e-8:
-        if demand > inventory:
-            reason = "<strong>Limited inventory supports a rate increase:</strong> "
-        elif analyzed_elasticity > -1.0:
-            reason = "<strong>Low assumed price sensitivity supports a rate increase:</strong> "
-        else:
-            reason = "<strong>Simulated revenue supports a rate increase:</strong> "
-    elif rec_rate < ref_rate - 1e-8:
-        reason = "<strong>Simulated revenue supports a rate decrease:</strong> "
-    else:
+    if round(rec_rate, 2) > round(ref_rate, 2):
         return (
-            f"<strong>Maintain the reference rate:</strong> The nightly rate of "
-            f"{number(ref_rate)} CU is preferred under the evaluated assumptions and "
-            "permitted candidate rates. No alternative provides sufficiently higher "
-            f"baseline simulated revenue under the optimization tie policy. Expected "
-            f"new room sales remain at {ref_sales:,.1f} rooms."
+            f"<strong>Strong demand supports a rate increase:</strong> Projected demand "
+            f"(<strong>{whole_rooms_floor(demand)} rooms</strong>) is strong relative to your "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong>, giving you pricing power to push rates. "
+            f"Raising the nightly rate from <strong>${number(ref_rate)}</strong> to <strong>${number(rec_rate)}</strong> "
+            f"({percent(k.get('price_change_pct'))}) shifts expected sales from "
+            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong> "
+            f"and lifts simulated revenue by <strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>"
         )
+
+    if round(rec_rate, 2) < round(ref_rate, 2):
+        return (
+            f"<strong>Opportunity to fill unsold rooms:</strong> You have "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong> against "
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong> at your "
+            f"<strong>${number(ref_rate)}</strong> reference rate. "
+            f"Lowering the nightly rate to <strong>${number(rec_rate)}</strong> ({percent(k.get('price_change_pct'))}) "
+            f"is projected to grow sales from <strong>{whole_rooms_floor(ref_sales)}</strong> to "
+            f"<strong>{whole_rooms_floor(rec_sales)} rooms</strong> and lift simulated revenue by "
+            f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>"
+        )
+
     return (
-        reason + f"Forecast additional demand at the reference rate is {demand:,.1f} rooms, "
-        f"with {inventory:,.1f} expected available rooms. Changing the nightly rate from "
-        f"<strong>{number(ref_rate)} CU</strong> to <strong>{number(rec_rate)} CU</strong> "
-        f"({percent(k.get('price_change_pct'))}), under assumed elasticity "
-        f"{analyzed_elasticity:.2f}, changes expected new room sales from {ref_sales:,.1f} "
-        f"to {rec_sales:,.1f} rooms. Simulated new-booking revenue change: "
-        f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>. "
-        "Actual outcomes are not guaranteed."
+        f"<strong>Hold current rates:</strong> Keeping your nightly rate at <strong>${number(ref_rate)}</strong> "
+        f"strikes the best balance across your <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> and "
+        f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>. "
+        f"Under assumed elasticity ({analyzed_elasticity:.2f}), holding rate captures an estimated "
+        f"<strong>{whole_rooms_floor(ref_sales)} new bookings</strong> without eroding margin"
     )
 
 
