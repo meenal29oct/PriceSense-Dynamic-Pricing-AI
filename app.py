@@ -918,7 +918,6 @@ else:
         st.session_state.simple_error = validation_error
     else:
         try:
-                    try:
             loader = st.empty()
             start_time = time.monotonic()
 
