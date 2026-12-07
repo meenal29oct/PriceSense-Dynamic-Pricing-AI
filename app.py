@@ -1223,22 +1223,82 @@ if result is not None:
                     benchmarks["demand_scenario"].astype(str).str.lower() == "baseline"
                 ]
             render_strategies(benchmarks)
-            if unit_elastic_tie(
-                result.get("candidate_simulation"), k, analyzed_elasticity
+
+            if rec.get("pricing_boundary_status") == "Fixed permitted price":
+                st.markdown(
+                    "**Strategy insight:** Your pricing policy allows only "
+                    "the reference rate, so no alternative rate can be recommended."
+                )
+
+            elif math.isclose(
+                k["recommended_price"],
+                k["reference_price"],
+                abs_tol=1e-8,
+                rel_tol=0.0,
             ):
-                st.caption(
-                    "At elasticity −1.0, when available rooms cover demand across tested rates, "
-                    "multiple rates can tie on simulated revenue."
+                st.markdown(
+                    "**Strategy insight:** Maintaining the reference rate "
+                    "is preferred under your selected assumptions."
                 )
-            if default_elasticity_boundary_applies(k, rec, analyzed_elasticity):
-                st.caption(
-                    "Under default elasticity (−1.50) and nonbinding inventory, optimization coincides with a "
-                    "uniform boundary rate. Simulated uplift does not establish causal AI lift."
-                )
-            else:
-                st.caption(
-                    "Simulated revenue comparisons assume user-specified price elasticity and do not establish causal AI lift."
-                )
+
+            elif (
+                isinstance(benchmarks, pd.DataFrame)
+                and not benchmarks.empty
+                and {
+                    "strategy",
+                    "simulated_incremental_revenue",
+                    "benchmark_available",
+                }.issubset(benchmarks.columns)
+            ):
+                fixed_strategies = benchmarks[
+                    ~benchmarks["strategy"].astype(str).str.contains(
+                        "PriceSense", case=False, na=False
+                    )
+                    & benchmarks["benchmark_available"].map(
+                        lambda value: str(value).strip().lower()
+                        in {"true", "yes", "1"}
+                    )
+                ]
+
+                fixed_revenues = pd.to_numeric(
+                    fixed_strategies["simulated_incremental_revenue"],
+                    errors="coerce",
+                ).dropna()
+
+                if not fixed_revenues.empty:
+                    best_fixed_revenue = fixed_revenues.max()
+                    optimized_revenue = k["simulated_incremental_revenue"]
+
+                    if math.isclose(
+                        optimized_revenue,
+                        best_fixed_revenue,
+                        abs_tol=0.005,
+                        rel_tol=0.0,
+                    ):
+                        st.markdown(
+                            "**Strategy insight:** The recommended rate "
+                            "matches the simulated revenue of the "
+                            "best-performing fixed pricing strategy."
+                        )
+
+                    elif optimized_revenue > best_fixed_revenue:
+                        st.markdown(
+                            "**Strategy insight:** PriceSense generates "
+                            "higher simulated revenue than the fixed "
+                            "pricing strategies evaluated."
+                        )
+
+                    else:
+                        st.markdown(
+                            "**Strategy insight:** A fixed pricing strategy "
+                            "generates higher simulated revenue. Review "
+                            "the comparison before selecting a rate."
+                        )
+
+            st.caption(
+                "Revenue projections are based on your selected pricing "
+                "assumptions and do not guarantee actual financial results."
+            )
 
     with tab_scen:
         cov_pct = display_value(k.get("historical_empirical_coverage_pct"))
