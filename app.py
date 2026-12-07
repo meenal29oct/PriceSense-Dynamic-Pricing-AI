@@ -755,7 +755,7 @@ with st.sidebar:
         )
 
         adr = st.number_input(
-            "Reference Room Rate",
+            "Reference Room Rate ($)",
             min_value=0.01,
             max_value=10000.0,
             value=float(u["historical_adr_30d"]),
@@ -774,7 +774,7 @@ with st.sidebar:
             help="Total count of physical rooms to book in hotel, inclusive of already booked rooms.",
         )
         retention = st.slider(
-            "Expected Retention Rate(%)",
+            "Expected Retention Rate (%)",
             min_value=0,
             max_value=100,
             value=int(round(float(u["historical_retention_rate"] * 100))),
