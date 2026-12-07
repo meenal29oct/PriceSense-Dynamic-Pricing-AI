@@ -258,6 +258,8 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 def number(value):
     return "N/A" if value is None else f"{float(value):,.2f}"
 
+def currency(value):
+    return "N/A" if value is None else f"${float(value):,.2f}"
 
 def percent(value):
     return "N/A" if value is None else f"{float(value):+.2f}%"
@@ -464,7 +466,7 @@ def friendly_table(frame):
             )
         else:
             display[col] = display[col].map(
-                lambda value: f"{value:,.2f}" if pd.notna(value) else "Unavailable"
+                lambda value: f"${value:,.2f}" if pd.notna(value) else "Unavailable"
             )
     for col in display.select_dtypes(include="bool"):
         display[col] = display[col].map({True: "Yes", False: "No"})
@@ -648,10 +650,10 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     before = compare_case(reference_rate, reference_revenue)
     after = compare_case(proposed_rate, proposed_revenue)
     comparison = [
-        ("Nightly room rate", 2, "", ""),
-        ("Expected new room sales", 1, " rooms", " rooms"),
-        ("Expected total occupancy", 1, "%", "%"),
-        ("Simulated revenue from new bookings", 2, "", ""),
+        ("Nightly room rate", "currency", 2, "", ""),
+        ("Expected new room sales", "rooms", 0, " rooms", " rooms"),
+        ("Expected total occupancy", "float", 1, "%", "%"),
+        ("Simulated revenue from new bookings", "currency", 2, "", ""),
     ]
 
     with st.container(border=True):
@@ -668,29 +670,37 @@ def render_before_after(kpis, actionable, analyzed_capacity):
             f"| Measure | Reference rate | {after_title} | Change |",
             "|---|---:|---:|---:|",
         ]
-        for (label, precision, unit, delta_unit), initial, suggested in zip(
+        for (label, fmt_type, precision, unit, delta_unit), initial, suggested in zip(
             comparison, before, after
         ):
 
             def formatted(value):
                 if value is None:
                     return "Unavailable"
-                res = (
-                    compact_number(value, precision)
-                    if unit
-                    else f"{value:,.{precision}f}"
-                )
+                if fmt_type == "currency":
+                    return currency(value)
+                if fmt_type == "rooms":
+                    return f"{whole_rooms_floor(value)}{unit}"
+                res = compact_number(value, precision)
                 return res + unit
 
             before_text, after_text = formatted(initial), formatted(suggested)
             change = "Unavailable"
             if initial is not None and suggested is not None:
-                delta = round(suggested - initial, precision) or 0
-                change = (
-                    compact_number(delta, precision, signed=True)
-                    if unit
-                    else f"{delta:+,.{precision}f}"
-                ) + delta_unit
+                if fmt_type == "currency":
+                    delta = round(suggested - initial, 2) or 0.0
+                    sign = "+" if delta > 0 else ("-" if delta < 0 else "")
+                    change = f"{sign}${abs(delta):,.2f}"
+                elif fmt_type == "rooms":
+                    delta = math.floor(float(suggested)) - math.floor(float(initial))
+                    change = f"{delta:+d}{delta_unit}"
+                else:
+                    delta = round(suggested - initial, precision) or 0
+                    change = (
+                        compact_number(delta, precision, signed=True)
+                        if unit
+                        else f"{delta:+,.{precision}f}"
+                    ) + delta_unit
             rows.append(f"| {label} | {before_text} | {after_text} | {change} |")
         st.markdown("\n".join(rows))
 
@@ -745,7 +755,7 @@ with st.sidebar:
         )
 
         adr = st.number_input(
-            "Reference Room Rate",
+            "Reference Room Rate ($)",
             min_value=0.01,
             max_value=10000.0,
             value=float(u["historical_adr_30d"]),
@@ -764,7 +774,7 @@ with st.sidebar:
             help="Total count of physical rooms to book in hotel, inclusive of already booked rooms.",
         )
         retention = st.slider(
-            "Expected Retention Rate(%)",
+            "Expected Retention Rate (%)",
             min_value=0,
             max_value=100,
             value=int(round(float(u["historical_retention_rate"] * 100))),
@@ -911,18 +921,17 @@ else:
 
             res_kpis = st.session_state.simple_result.get("kpis", {})
             rec_price = (
-                number(res_kpis.get("recommended_price"))
+                currency(res_kpis.get("recommended_price"))
                 if res_kpis.get("actionable_recommendation")
                 else "No Price Recommendation"
             )
             st.session_state.run_history.append(
                 {
                     "Run #": len(st.session_state.run_history) + 1,
-                    
                     "Stay Date": stay_date.isoformat(),
                     "Rooms Booked": int(reservations),
                     "Total sellable rooms": int(capacity),
-                    "Reference Rate": number(adr),
+                    "Reference Rate": currency(adr),
                     "7d / 30d Pace": f"{int(demand7)} / {int(demand30)}",
                     "Elasticity": f"{float(elasticity):.2f}",
                     "Retention": f"{int(retention)}%",
@@ -1001,8 +1010,8 @@ if result is not None:
             left_html = (
                 "<div class='ps-hero-price-plain'>"
                 "<div class='ps-hero-label'>Recommended Room Price</div>"
-                f"<div class='ps-hero-price'>{number(k['recommended_price'])}</div>"
-                f"<div class='ps-hero-delta'>{percent(k['price_change_pct'])} vs. reference ({number(k['reference_price'])})</div>"
+                f"<div class='ps-hero-price'>{currency(k['recommended_price'])}</div>"
+                f"<div class='ps-hero-delta'>{percent(k['price_change_pct'])} vs. reference ({currency(k['reference_price'])})</div>"
                 "</div>"
             )
         else:
@@ -1010,7 +1019,7 @@ if result is not None:
                 "<div class='ps-hero-price-plain'>"
                 "<div class='ps-hero-label'>Recommendation Status</div>"
                 "<div class='ps-hero-price-blocked'>No Price Recommendation</div>"
-                f"<div class='ps-hero-delta-muted'>Reference rate: {number(k['reference_price'])}</div>"
+                f"<div class='ps-hero-delta-muted'>Reference rate: {currency(k['reference_price'])}</div>"
                 "</div>"
             )
         st.markdown(left_html, unsafe_allow_html=True)
@@ -1054,11 +1063,11 @@ if result is not None:
     c1.metric(
         "Simulated new-booking revenue change",
         percent(k["simulated_revenue_change_pct"]) if actionable else "N/A",
-        f"{number(k['simulated_revenue_change'])} incremental delta"
+        f"{currency(k['simulated_revenue_change'])} incremental delta"
         if actionable and k.get("simulated_revenue_change") is not None
         else "No rate change",
         delta_color="normal" if actionable else "off",
-        help="Projected percentage and currency change in incremental room revenue relative to keeping the reference room rate.",
+        help="Projected percentage and monetary change in incremental room revenue relative to keeping the reference room rate.",
     )
     c2.metric(
         "Forecast Demand",
@@ -1112,7 +1121,7 @@ if result is not None:
                             x=["Reference Rate", "Recommended Rate"],
                             y=[ref_rev, rec_rev],
                             marker_color=["#94A3B8", "#0D9488"],
-                            text=[number(ref_rev), number(rec_rev)],
+                            text=[currency(ref_rev), currency(rec_rev)],
                             textposition="outside",
                             width=0.45,
                         )
@@ -1167,14 +1176,14 @@ if result is not None:
                             x=k["reference_price"],
                             line_dash="dot",
                             line_color="#64748B",
-                            annotation_text=f"Ref ({number(k['reference_price'])})",
+                            annotation_text=f"Ref ({currency(k['reference_price'])})",
                             annotation_position="top left",
                         )
                         fig_curve.add_vline(
                             x=k["recommended_price"],
                             line_dash="dash",
                             line_color="#0D9488",
-                            annotation_text=f"Rec ({number(k['recommended_price'])})",
+                            annotation_text=f"Rec ({currency(k['recommended_price'])})",
                             annotation_position="top right",
                         )
                         fig_curve.update_layout(
