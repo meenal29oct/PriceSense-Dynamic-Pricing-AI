@@ -705,7 +705,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    #preset_names = get_preset_names()
+    preset_names = get_preset_names()
     #preset_name = st.selectbox(
     #    "Example scenario",
     #    preset_names,
