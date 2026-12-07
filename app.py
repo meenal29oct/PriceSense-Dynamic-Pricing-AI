@@ -570,19 +570,19 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
         return (
             f"<strong>No rate change available:</strong> {escape(raw_reason)}. "
             f"With <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> remaining against "
-            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, no rate adjustment can be recommended"
+            f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>, no rate adjustment can be recommended."
         )
 
     ref_sales = (ref_rev / ref_rate) if (ref_rev is not None and ref_rate) else None
     rec_sales = (rec_rev / rec_rate) if (rec_rev is not None and rec_rate) else None
     if None in (ref_rate, rec_rate, ref_sales, rec_sales, demand, inventory):
-        return "Recommendation details are unavailable. Review the simulation before approving a rate"
+        return "Recommendation details are unavailable. Review the simulation before approving a rate."
 
     if rec.get("pricing_boundary_status") == "Fixed permitted price":
         return (
             f"<strong>Fixed-price policy:</strong> Only the reference nightly rate of "
             f"<strong>${number(ref_rate)}</strong> is permitted, so no alternative rates can be evaluated. "
-            f"Expected new room sales remain at <strong>{whole_rooms_floor(ref_sales)} rooms</strong> with no simulated revenue change"
+            f"Expected new room sales remain at <strong>{whole_rooms_floor(ref_sales)} rooms</strong> with no simulated revenue change."
         )
 
     if round(rec_rate, 2) > round(ref_rate, 2):
@@ -593,7 +593,7 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
             f"Raising the nightly rate from <strong>${number(ref_rate)}</strong> to <strong>${number(rec_rate)}</strong> "
             f"({percent(k.get('price_change_pct'))}) shifts expected sales from "
             f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong> "
-            f"and lifts simulated revenue by <strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>"
+            f"and lifts simulated revenue by <strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>."
         )
 
     if round(rec_rate, 2) < round(ref_rate, 2):
@@ -605,7 +605,7 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
             f"Lowering the nightly rate to <strong>${number(rec_rate)}</strong> ({percent(k.get('price_change_pct'))}) "
             f"is projected to grow sales from <strong>{whole_rooms_floor(ref_sales)}</strong> to "
             f"<strong>{whole_rooms_floor(rec_sales)} rooms</strong> and lift simulated revenue by "
-            f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>"
+            f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>."
         )
 
     return (
@@ -613,7 +613,7 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
         f"strikes the best balance across your <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> and "
         f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>. "
         f"Under assumed elasticity ({analyzed_elasticity:.2f}), holding rate captures an estimated "
-        f"<strong>{whole_rooms_floor(ref_sales)} new bookings</strong> without eroding margin"
+        f"<strong>{whole_rooms_floor(ref_sales)} new bookings</strong> without eroding margin."
     )
 
 
@@ -1021,9 +1021,7 @@ if result is not None:
                 f"<div class='ps-action-card {action_theme}'>"
                 "<div class='ps-hero-label'>Recommended Pricing Action</div>"
                 f"<div class='ps-action-title'>{escape(price_action_title)}</div>"
-                f"<div class='ps-action-body'>{narrative_html} "
-                f"(Policy guardrails: {number(rec.get('minimum_permitted_price'))}&ndash;{number(rec.get('maximum_permitted_price'))})."
-                "</div>"
+                f"<div class='ps-action-body'>{narrative_html}</div>"
                 "</div>"
             )
         else:
