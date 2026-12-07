@@ -705,7 +705,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    preset_names = get_preset_names()
+    #preset_names = get_preset_names()
     #preset_name = st.selectbox(
     #    "Example scenario",
     #    preset_names,
@@ -715,9 +715,9 @@ with st.sidebar:
         "The form below displays default historical values. Adjust using real-time records for bookings and enter your own pricing assumptions."
     )
 
-    preset = get_business_preset(preset_name)
-    u = preset["user_inputs"]
-    a = preset["business_assumptions"]
+    #preset = get_business_preset(preset_name)
+    #u = preset["user_inputs"]
+    #a = preset["business_assumptions"]
 
     with st.form("business_pricing_form"):
         st.markdown(
