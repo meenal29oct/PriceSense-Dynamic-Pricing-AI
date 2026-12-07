@@ -241,6 +241,8 @@ CUSTOM_CSS = (
     "button[kind='primary']:hover, button[kind='primaryFormSubmit']:hover {\n"
     "    background-color: #941B2B !important; border-color: #E27A85 !important;\n"
     "}\n"
+    "section[data-testid='stSidebar'] [data-testid='stSidebarHeader'] button, section[data-testid='stSidebar'] [data-testid='stSidebarCollapseButton'] button { background-color: #ffffff !important; }\n"
+    "header.stAppHeader {display:none;}\n"
     "</style>"
 )
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -1292,7 +1294,7 @@ else:
 # ------------------------------------------------------------
 # Collapsed About Section at the Bottom of the Page
 # ------------------------------------------------------------
-with st.expander("About PriceSense", expanded=False):
+with st.expander("About PriceSense", expanded=True):
     st.markdown(
         "**PriceSense** is an AI-powered hotel revenue management decision-support prototype "
         "developed at **Carnegie Mellon University's Tepper School of Business**. It helps "
