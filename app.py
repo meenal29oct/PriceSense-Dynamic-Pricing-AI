@@ -727,7 +727,7 @@ with st.sidebar:
         )
 
         stay_date = st.date_input(
-            "Stay date",
+            "Stay Date",
             value=default_stay_date,
             key=f"date_{preset_name}",
             help="Choose the arrival date. The pricing decision date is 30 days before arrival.",
