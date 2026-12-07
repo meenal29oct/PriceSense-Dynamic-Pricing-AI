@@ -1276,34 +1276,176 @@ else:
 # ------------------------------------------------------------
 # Collapsed About Section at the Bottom of the Page
 # ------------------------------------------------------------
-with st.expander("About PriceSense", expanded=True):
+# ------------------------------------------------------------
+# About PriceSense & Model Reliability
+# ------------------------------------------------------------
+
+with st.expander(
+    "About PriceSense & Model Reliability",
+    expanded=False
+):
+
     st.markdown(
-        "**PriceSense** is an AI-powered hotel revenue management decision-support prototype "
-        "developed at **Carnegie Mellon University's Tepper School of Business**. It helps "
-        "revenue managers evaluate room pricing decisions at the **30-day advance booking cutoff** "
-        "by combining machine learning demand forecasting with constrained price-response optimization."
+        "**PriceSense** is a machine learning-powered hotel "
+        "revenue management prototype developed as a student "
+        "course project at **Carnegie Mellon University's "
+        "Tepper School of Business**. It combines demand "
+        "forecasting and pricing optimization to support "
+        "informed hotel pricing decisions."
     )
 
-    a1, a2 = st.columns(2, gap="medium")
-    with a1:
-        st.markdown("**How It Works**")
-        st.markdown(
-            "- **1. Demand Forecasting:** Predicts remaining incremental room demand and an 80% empirical "
-            "prediction interval (78.49% historical coverage) using historical booking pace (7-day and 30-day demand) and calendar signals.\n"
-            "- **2. Inventory Accounting:** Adjusts on-the-books reservations by the expected retention rate "
-            "to estimate net available room capacity.\n"
-            "- **3. Guardrailed Optimization:** Evaluates candidate prices within user-defined minimum and "
-            "maximum rate multipliers under an assumed price elasticity to maximize expected incremental revenue."
+    # Application scope
+    st.markdown("#### Application Scope")
+
+    scope1, scope2, scope3 = st.columns(3)
+
+    scope1.metric(
+        "Hotel Scope",
+        "City Hotel"
+    )
+
+    scope2.metric(
+        "Decision Horizon",
+        "30 days ahead"
+    )
+
+    scope3.metric(
+        "Recommendation",
+        "One rate per stay date"
+    )
+
+    st.divider()
+
+    # Model performance
+    st.markdown("#### Model Performance")
+
+    metadata = load_model_metadata() or {}
+
+    mae_val = metadata.get(
+        "held_out_mae", 8.153292350039845
+    )
+
+    coverage_val = metadata.get(
+        "empirical_uncertainty_coverage_pct",
+        78.49462365591397
+    )
+
+    g1, g2, g3 = st.columns(3)
+
+    g1.metric(
+        "Forecasting Model",
+        "Random Forest"
+    )
+
+    g2.metric(
+        "Average Forecast Error",
+        f"{float(mae_val):.2f} rooms",
+        help=(
+            "Mean Absolute Error (MAE) measured "
+            "on held-out historical test dates."
         )
-    with a2:
-        st.markdown("**Responsible Use & Operational Boundaries**")
+    )
+
+    g3.metric(
+        "Historical Interval Coverage",
+        f"{float(coverage_val):.2f}%",
+        help=(
+            "Percentage of held-out observations "
+            "within the forecast interval. "
+            "Target coverage was 80%. "
+            "Future coverage is not guaranteed."
+        )
+    )
+
+    st.divider()
+
+    # Methodology and limitations
+    a1, a2 = st.columns(2, gap="large")
+
+    with a1:
+
+        st.markdown("#### How It Works")
+
         st.markdown(
-            "- **Human Approval Required:** Designed strictly for human-in-the-loop decision support; PriceSense never "
-            "pushes rate changes automatically to a Property Management System (PMS) or Central Reservation System (CRS).\n"
-            "- **Assumed Elasticity & Simulated Gains:** Price elasticity is user-assumed and revenue uplifts are simulated, "
-            "including potential downside if realized demand falls toward the lower prediction bound.\n"
-            "- **Hypothetical Future Scenarios & Ties:** Future stay-date analyses are hypothetical scenarios calibrated on City Hotel "
-            "historical data, and optimization may tie simple pricing strategies under flat or boundary-constrained response curves."
+            "**1. Demand Forecasting**\n\n"
+            "Predicts additional occupied rooms using "
+            "historical demand, existing bookings, "
+            "historical room rates, booking retention "
+            "and calendar patterns."
         )
 
-st.caption("PriceSense | Carnegie Mellon University | Tepper School of Business")
+        st.markdown(
+            "**2. Inventory Assessment**\n\n"
+            "Estimates available rooms based on "
+            "existing reservations, expected booking "
+            "retention and hotel capacity."
+        )
+
+        st.markdown(
+            "**3. Revenue Optimization**\n\n"
+            "Identifies the nightly room rate that "
+            "maximizes simulated new-booking revenue "
+            "within permitted pricing limits and "
+            "available room capacity."
+        )
+
+    with a2:
+
+        st.markdown(
+            "#### Limitations & Responsible Use"
+        )
+
+        st.markdown(
+            "**Historical Data & Market Conditions**\n\n"
+            "Trained on City Hotel data from 2015–2017. "
+            "Competitor rates, local events and live "
+            "market conditions are not included."
+        )
+
+        st.markdown(
+            "**Pricing Assumptions**\n\n"
+            "Price elasticity and expected booking "
+            "retention are user-defined assumptions. "
+            "Revenue gains are simulated, not guaranteed. "
+            "Alternative demand scenarios may produce "
+            "lower revenue than reference pricing."
+        )
+
+        st.markdown(
+            "**Forecast Reliability**\n\n"
+            "Historical reference rates exceeded the "
+            "training range on 78 of 93 held-out test "
+            "dates. Exercise additional caution when "
+            "evaluating high room rates or unfamiliar "
+            "market conditions."
+        )
+
+        st.markdown(
+            "**Pricing Strategy Limitations**\n\n"
+            "Under default assumptions, all 185 "
+            "evaluated stay dates matched a simple "
+            "20% discount strategy. Demand forecasts "
+            "can influence pricing decisions when "
+            "available inventory becomes limited."
+        )
+
+    st.divider()
+
+    # Human approval
+    st.info(
+        "**Human Approval Required:** PriceSense is "
+        "a decision-support prototype, not an automated "
+        "pricing system. Future analyses are hypothetical, "
+        "and all recommendations require managerial "
+        "review before implementation."
+    )
+
+
+# ------------------------------------------------------------
+# Application Footer
+# ------------------------------------------------------------
+
+st.caption(
+    "PriceSense | Student Course Project | "
+    "Carnegie Mellon University | Tepper School of Business"
+)
