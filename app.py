@@ -1348,7 +1348,6 @@ with st.expander(
         )
     )
 
-    st.divider()
 
     # Methodology and limitations
     a1, a2 = st.columns(2, gap="medium")
@@ -1408,14 +1407,13 @@ with st.expander(
 
     # Key business finding
     st.markdown(
-        "**Key Finding:** Under default assumptions, "
-        "all 185 evaluated stay dates matched a simple "
-        "20% discount strategy. Demand forecasts can "
-        "influence pricing decisions when available "
-        "inventory becomes limited."
+        "**Key Finding:** Under default pricing assumptions, "
+        "all 185 evaluated stay dates matched a simple 20% "
+        "discount strategy. PriceSense can recommend different "
+        "rates when room availability or pricing assumptions change."
     )
 
-    st.caption(
+    st.info(
         "**Human approval required:** Future scenarios "
         "are hypothetical. All recommendations require "
         "managerial review before implementation. "
