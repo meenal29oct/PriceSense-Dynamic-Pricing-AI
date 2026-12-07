@@ -1139,8 +1139,8 @@ if result is not None:
         with col_right:
             with st.container(border=True):
                 st.markdown(
-                    "<div class='ps-card-header'>Candidate Price Response Curve</div>"
-                    "<div class='ps-card-sub'>Simulated incremental revenue across all policy-permitted prices</div>",
+                    "<div class='ps-card-header'>Revenue Optimization Curve</div>"
+                    "<div class='ps-card-sub'>Compare expected revenue from new bookings across permitted room rates</div>",
                     unsafe_allow_html=True,
                 )
                 candidates = chart_points(
@@ -1170,21 +1170,21 @@ if result is not None:
                         x=k["reference_price"],
                         line_dash="dot",
                         line_color="#64748B",
-                        annotation_text=f"Ref ({number(k['reference_price'])})",
+                        annotation_text=f"Reference Rate ({number(k['reference_price'])})",
                         annotation_position="top left",
                     )
                     fig_curve.add_vline(
                         x=k["recommended_price"],
                         line_dash="dash",
                         line_color="#0D9488",
-                        annotation_text=f"Rec ({number(k['recommended_price'])})",
+                        annotation_text=f"Recommended Rate ({number(k['recommended_price'])})",
                         annotation_position="top right",
                     )
                     fig_curve.update_layout(
                         height=290,
                         margin=dict(l=10, r=10, t=25, b=10),
-                        xaxis_title="Candidate room price (CU)",
-                        yaxis_title="Simulated incremental revenue (CU)",
+                        xaxis_title="Nightly Room Rate (CU)",
+                        yaxis_title="Simulated New-Booking Revenue (CU)",
                         yaxis=dict(gridcolor="#F1F5F9", tickformat=",.2f"),
                         xaxis=dict(gridcolor="#F1F5F9"),
                         plot_bgcolor="#FFFFFF",
