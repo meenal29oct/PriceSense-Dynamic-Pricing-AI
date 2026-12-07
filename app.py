@@ -1112,7 +1112,7 @@ if result is not None:
     c1.metric(
         "Simulated new-booking revenue change",
         percent(k["simulated_revenue_change_pct"]) if actionable else "N/A",
-        f"{currency(k['simulated_revenue_change'])} incremental delta"
+        f"{currency(k['simulated_revenue_change'])} incremental revenue"
         if actionable and k.get("simulated_revenue_change") is not None
         else "No rate change",
         delta_color="normal" if actionable else "off",
@@ -1121,14 +1121,14 @@ if result is not None:
     c2.metric(
         "Forecast Demand",
         f"{whole_rooms_floor(k['baseline_demand'])} rooms",
-        f"80% band: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms",
+        f"Predicted range: {whole_rooms_floor(k['lower_demand'])}–{whole_rooms_floor(k['upper_demand'])} rooms",
         delta_color="off",
         help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms.",
     )
     c3.metric(
         "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-        f"Permitted range: {whole_rooms_floor(rec.get('minimum_permitted_price'))}–{whole_rooms_floor(rec.get('maximum_permitted_price'))}",
+        f"Permitted range: {whole_rooms_floor(rec.get('minimum_permitted_price'))}–{whole_rooms_floor(rec.get('maximum_permitted_price'))} rooms",
         delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
