@@ -403,27 +403,33 @@ def validate_request(stay, inputs, policy):
     return None
 
 
+def canonical_analysis_value(value):
+    """Normalize missing values, NumPy scalars/arrays and tabular outputs."""
+    if isinstance(value, pd.DataFrame):
+        return ("frame", tuple(map(str, value.columns)),
+                tuple(canonical_analysis_value(row) for row in value.itertuples(index=False, name=None)))
+    if isinstance(value, pd.Series):
+        return canonical_analysis_value(value.tolist())
+    if isinstance(value, dict):
+        return tuple(sorted((str(k), canonical_analysis_value(v)) for k, v in value.items()))
+    if isinstance(value, (list, tuple)):
+        return tuple(canonical_analysis_value(v) for v in value)
+    if hasattr(value, "tolist"):
+        return canonical_analysis_value(value.tolist())
+    if value is None or bool(pd.isna(value)):
+        return None
+    if isinstance(value, float):
+        return round(value, 10)
+    return value
+
+
 def same_analysis_value(left, right):
-    """Compare raw analysis values, including tables and missing values."""
-    if isinstance(left, pd.DataFrame) or isinstance(right, pd.DataFrame):
-        return isinstance(left, pd.DataFrame) and isinstance(right, pd.DataFrame) and left.equals(right)
-    if isinstance(left, pd.Series) or isinstance(right, pd.Series):
-        return isinstance(left, pd.Series) and isinstance(right, pd.Series) and left.equals(right)
-    if isinstance(left, dict) and isinstance(right, dict):
-        return left.keys() == right.keys() and all(same_analysis_value(left[key], right[key]) for key in left)
-    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
-        return len(left) == len(right) and all(same_analysis_value(a, b) for a, b in zip(left, right))
-    try:
-        if bool(pd.isna(left)) and bool(pd.isna(right)):
-            return True
-        return bool(left == right)
-    except (TypeError, ValueError):
-        return False
+    return canonical_analysis_value(left) == canonical_analysis_value(right)
 
 
 def analysis_snapshot(request, result):
-    """Keep complete request and substantive outputs, not formatted history cells."""
-    return deepcopy((request, {
+    """Compare complete inputs and substantive model outputs."""
+    return canonical_analysis_value((request, {
         key: result.get(key) for key in (
             "kpis", "recommendation", "warnings", "training_ranges",
             "benchmark_comparison", "candidate_simulation",
@@ -785,7 +791,7 @@ with st.sidebar:
     u = preset["user_inputs"]
     a = preset["business_assumptions"]
 
-    with st.form("business_pricing_form"):
+    with st.container(border=True):
         st.markdown(
             '<p class="ps-sidebar-heading"><strong>Current Booking Details</strong></p>',
             unsafe_allow_html=True,
@@ -804,8 +810,6 @@ with st.sidebar:
 
         reservations = st.number_input(
             "Rooms Booked",
-            min_value=0,
-            max_value=5000,
             value=int(u["rooms_on_books"]),
             step=1,
             key=f"rooms_{preset_name}",
@@ -814,8 +818,6 @@ with st.sidebar:
 
         adr = st.number_input(
             "Reference Room Rate ($)",
-            min_value=0.01,
-            max_value=10000.0,
             value=float(u["historical_adr_30d"]),
             step=1.0,
             format="%.2f",
@@ -824,8 +826,6 @@ with st.sidebar:
         )
         capacity = st.number_input(
             "Hotel Capacity",
-            min_value=1,
-            max_value=5000,
             value=int(a["hotel_capacity"]),
             step=1,
             key=f"capacity_{preset_name}",
@@ -842,8 +842,6 @@ with st.sidebar:
         )
         elasticity = st.number_input(
             "Assumed Price Elasticity",
-            min_value=-10.0,
-            max_value=0.0,
             value=float(a["price_elasticity"]),
             step=0.1,
             format="%.2f",
@@ -859,8 +857,6 @@ with st.sidebar:
             d1, d2 = st.columns(2)
             demand7 = d1.number_input(
                 "Weekly Average Demand (Rooms Per Day)",
-                min_value=0,
-                max_value=5000,
                 value=int(round(float(u["historical_demand_7d"]))),
                 step=1,
                 key=f"d7_{preset_name}",
@@ -868,8 +864,6 @@ with st.sidebar:
             )
             demand30 = d2.number_input(
                 "Monthly Average Demand (Rooms Per Day)",
-                min_value=0,
-                max_value=5000,
                 value=int(round(float(u["historical_demand_30d"]))),
                 step=1,
                 key=f"d30_{preset_name}",
@@ -898,8 +892,6 @@ with st.sidebar:
 
             increment = st.number_input(
                 "Price Comparison Step",
-                min_value=0.10,
-                max_value=100.0,
                 value=float(a["price_increment"]),
                 step=0.50,
                 format="%.2f",
@@ -907,7 +899,7 @@ with st.sidebar:
                 help="Choose the unit increment for the model to use.",
             )
 
-        submitted = st.form_submit_button(
+        submitted = st.button(
             "Analyze & Optimize",
             type="primary",
             use_container_width=True,
@@ -962,6 +954,8 @@ for state_key, default in (
     if state_key not in st.session_state:
         st.session_state[state_key] = default
 
+validation_error = validate_request(stay_date, user_inputs, business_assumptions)
+
 if submitted:
     # Invalid or failed submissions must not leave old recommendations on screen.
     st.session_state.simple_result = None
@@ -970,7 +964,6 @@ if submitted:
     st.session_state.analysis_error_kind = None
     st.session_state.submitted_request = deepcopy(current_request)
 
-    validation_error = validate_request(stay_date, user_inputs, business_assumptions)
     if validation_error:
         st.session_state.simple_error = validation_error
         st.session_state.analysis_error_kind = "validation"
@@ -1052,9 +1045,7 @@ if submitted:
                 else "No Price Recommendation"
             )
             snapshot = analysis_snapshot(current_request, st.session_state.simple_result)
-            if not st.session_state.run_history or not same_analysis_value(
-                snapshot, st.session_state.last_history_snapshot
-            ):
+            if not st.session_state.run_history or snapshot != st.session_state.last_history_snapshot:
                 st.session_state.run_history.append(
                     {
                         "Run #": len(st.session_state.run_history) + 1,
@@ -1094,26 +1085,23 @@ previous_request = st.session_state.submitted_request
 inputs_changed = previous_request is not None and not same_analysis_value(previous_request, current_request)
 result = st.session_state.simple_result
 
-if st.session_state.simple_error:
-    if st.session_state.analysis_error_kind == "validation":
-        st.error(
-            "**Analysis not updated — invalid inputs.** "
-            + st.session_state.simple_error
-            + " Correct the fields and click **Analyze & Optimize** again. "
-            "No new results were generated; previous results are hidden."
-        )
-    else:
-        st.error("**Analysis not completed.** " + st.session_state.simple_error +
-                 " Previous results are hidden.")
+if validation_error:
+    st.error(
+        "**Invalid inputs — analysis not current.** " + validation_error
+        + " Correct the fields and click **Analyze & Optimize**. "
+        "Previous results are hidden."
+    )
+    result = None
 elif inputs_changed:
     st.warning(
         "**Inputs have changed.** Click **Analyze & Optimize** to update the analysis. "
-        "Any displayed results are from the previous submitted inputs."
+        "Previous results are hidden."
     )
-elif result is not None:
-    if submitted:
-        st.success("Analysis completed successfully.")
-    st.caption("Results are based on the last submitted inputs. If you edit the form, click Analyze & Optimize to refresh them.")
+    result = None
+elif st.session_state.simple_error:
+    st.error("**Analysis not completed.** " + st.session_state.simple_error
+             + " Previous results are hidden.")
+    result = None
 
 if result is not None:
     k = result["kpis"]
@@ -1527,7 +1515,7 @@ if result is not None:
                         st.plotly_chart(fig_curve, use_container_width=True)
 
 else:
-    if not st.session_state.simple_error and not inputs_changed:
+    if not validation_error and not st.session_state.simple_error and not inputs_changed:
         st.info(
             "Enter your current booking details in the sidebar, "
             "then click **Analyze & Optimize** to generate a pricing recommendation."
