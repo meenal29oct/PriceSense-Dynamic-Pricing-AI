@@ -249,6 +249,10 @@ CUSTOM_CSS = (
     ".stMainBlockContainer {padding-top:0 !important;}\n"
     ".stMainBlockContainer > .stVerticalBlock { margin-top: -20px;}\n"
     "Header.stAppHeader{background: transparent !important;}\n"
+    "section[data-testid='stSidebar'] [data-testid='stExpander'] summary { background-color: #102540 !important; }\n"
+    "section[data-testid='stSidebar'] .ps-field-error { color: #FCA5A5 !important; font-size: 0.78rem; }\n"
+    "section[data-testid='stSidebar'] [data-testid='stElementContainer']:has(+ [data-testid='stElementContainer'] .ps-field-error) [data-baseweb='input'] { outline: 2px solid #F87171; border-radius: 6px; }\n"
+    "section[data-testid='stSidebar'] button[kind='primary']:disabled { opacity: 0.45 !important; cursor: not-allowed; }\n"
     "</style>"
 )
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -352,55 +356,45 @@ def friendly_warning(value):
     return text
 
 
-def validate_request(stay, inputs, policy):
+def field_errors(stay, inputs, policy):
+    errors = {}
     if not isinstance(stay, date) or stay < date.min + timedelta(days=30):
-        return "Choose a stay date with a valid decision date 30 days earlier."
+        errors["stay_date"] = "Choose a valid stay date."
     limits = (
-        (inputs, "rooms_on_books", 0, 5000),
-        (inputs, "historical_adr_30d", 0.01, 10000),
-        (inputs, "historical_demand_7d", 0, 5000),
-        (inputs, "historical_demand_30d", 0, 5000),
-        (inputs, "historical_retention_rate", 0, 1),
-        (policy, "hotel_capacity", 1, 5000),
-        (policy, "price_elasticity", -10, 0),
-        (policy, "minimum_price_multiplier", 0.1, 1),
-        (policy, "maximum_price_multiplier", 1, 5),
-        (policy, "price_increment", 0.1, 100),
+        (inputs, "rooms_on_books", 0, 5000, "Enter 0–5,000 rooms."),
+        (inputs, "historical_adr_30d", 0.01, 10000, "Enter $0.01–$10,000."),
+        (inputs, "historical_demand_7d", 0, 5000, "Enter 0–5,000 rooms/day."),
+        (inputs, "historical_demand_30d", 0, 5000, "Enter 0–5,000 rooms/day."),
+        (inputs, "historical_retention_rate", 0, 1, "Enter 0–100%."),
+        (policy, "hotel_capacity", 1, 5000, "Enter 1–5,000 rooms."),
+        (policy, "price_elasticity", -10, 0, "Enter a value from −10 to 0."),
+        (policy, "minimum_price_multiplier", 0.1, 1, "Choose 10–100%."),
+        (policy, "maximum_price_multiplier", 1, 5, "Choose 100–500%."),
+        (policy, "price_increment", 0.1, 100, "Enter $0.10–$100."),
     )
-    for values, key, low, high in limits:
+    for values, key, low, high, message in limits:
         value = values.get(key)
         if value is None or not math.isfinite(value) or not low <= value <= high:
-            bounds = (
-                f"{low:.0%} to {high:.0%}"
-                if key == "historical_retention_rate" or key.endswith("multiplier")
-                else f"{low:g} to {high:g}"
-            )
-            return f"Set {friendly_label(key).lower()} to a number from {bounds}."
-    # Both demand averages are rounded to whole rooms per day in the UI.
-    # Allow up to 7 * 0.5 + 30 * 0.5 rooms of combined rounding error.
-    demand_7d = inputs["historical_demand_7d"]
-    demand_30d = inputs["historical_demand_30d"]
-    if 7 * demand_7d > 30 * demand_30d + 18.5:
-        return (
-            "Weekly and monthly average demand are inconsistent. "
-            "Total demand over the 7-day period cannot exceed "
-            "total demand over the 30-day period. "
-            "Please review your booking pace inputs."
-        )
-    if policy["minimum_price_multiplier"] > policy["maximum_price_multiplier"]:
-        return (
-            "Minimum allowed rate cannot exceed maximum allowed rate. "
-            "Adjust your discount floor or markup ceiling."
-        )
-    span = inputs["historical_adr_30d"] * (
-        policy["maximum_price_multiplier"] - policy["minimum_price_multiplier"]
-    )
-    if math.ceil(span / policy["price_increment"]) + 2 > 10_000:
-        return (
-            "This configuration would test more than 10,000 candidate rates. "
-            "Increase the rate increment or narrow the discount/markup limits."
-        )
-    return None
+            errors[key] = message
+    demand_keys = ("historical_demand_7d", "historical_demand_30d")
+    if not any(k in errors for k in demand_keys):
+        if 7 * inputs[demand_keys[0]] > 30 * inputs[demand_keys[1]] + 18.5:
+            for key in demand_keys:
+                errors[key] = "Check weekly and monthly demand together."
+    price_keys = ("historical_adr_30d", "minimum_price_multiplier", "maximum_price_multiplier", "price_increment")
+    if not any(k in errors for k in price_keys):
+        if policy[price_keys[1]] > policy[price_keys[2]]:
+            errors[price_keys[1]] = errors[price_keys[2]] = "Minimum rate must not exceed maximum rate."
+        else:
+            span = inputs[price_keys[0]] * (policy[price_keys[2]] - policy[price_keys[1]])
+            if math.ceil(span / policy[price_keys[3]]) + 2 > 10_000:
+                suggested = math.ceil(span / 9998 * 100) / 100
+                errors[price_keys[3]] = f"Price range too wide. Use a step of {currency(suggested)} or more, or narrow the range."
+    return errors
+
+
+def validate_request(stay, inputs, policy):
+    return next(iter(field_errors(stay, inputs, policy).values()), None)
 
 
 def canonical_analysis_value(value):
@@ -797,24 +791,25 @@ with st.sidebar:
             unsafe_allow_html=True,
         )
 
+        error_slots = {}
         stay_date = st.date_input(
             "Stay Date",
             value=default_stay_date,
             key=f"date_{preset_name}",
             help=(
-                "Choose the intended stay date. PriceSense forecasts "
-                "additional room demand and recommends pricing using "
-                "booking information available 30 days before this date."
+                'Stay date; use booking data from 30 days earlier.'
             ),
         )
+        error_slots["stay_date"] = st.empty()
 
         reservations = st.number_input(
             "Rooms Booked",
             value=int(u["rooms_on_books"]),
             step=1,
             key=f"rooms_{preset_name}",
-            help="Enter the number of existing reservations on the decision date.",
+            help='Existing reservations on the decision date (0–5,000).',
         )
+        error_slots["rooms_on_books"] = st.empty()
 
         adr = st.number_input(
             "Reference Room Rate ($)",
@@ -822,15 +817,17 @@ with st.sidebar:
             step=1.0,
             format="%.2f",
             key=f"adr_{preset_name}",
-            help="Enter the historical average nightly room rate over the last 30 days.",
+            help='Median nightly rate over the prior 30 days ($0.01–$10,000).',
         )
+        error_slots["historical_adr_30d"] = st.empty()
         capacity = st.number_input(
             "Hotel Capacity",
             value=int(a["hotel_capacity"]),
             step=1,
             key=f"capacity_{preset_name}",
-            help="Total count of physical rooms to book in hotel, inclusive of already booked rooms.",
+            help='Total physical rooms (1–5,000).',
         )
+        error_slots["hotel_capacity"] = st.empty()
         retention = st.slider(
             "Expected Retention Rate (%)",
             min_value=0,
@@ -838,16 +835,18 @@ with st.sidebar:
             value=int(round(float(u["historical_retention_rate"] * 100))),
             step=1,
             key=f"retention_{preset_name}",
-            help="Expected percentage of existing reservations that turn into actual stays without cancellation. Alternatively, subtract historical cancellation rate from 100%.",
+            help='Share of existing bookings expected to stay (0–100%).',
         )
+        error_slots["historical_retention_rate"] = st.empty()
         elasticity = st.number_input(
             "Assumed Price Elasticity",
             value=float(a["price_elasticity"]),
             step=0.1,
             format="%.2f",
             key=f"elasticity_{preset_name}",
-            help="Enter an assumed price sensitivity. For example, −1.5 means a small 1% rate increase implies about 1.5% fewer new rooms demanded.",
+            help='Demand sensitivity (−10 to 0); −1.5 means 1% higher price reduces demand by about 1.5%.',
         )
+        error_slots["price_elasticity"] = st.empty()
 
 
         with st.expander("Booking Pace and Price Limits", expanded=False):
@@ -860,35 +859,42 @@ with st.sidebar:
                 value=int(round(float(u["historical_demand_7d"]))),
                 step=1,
                 key=f"d7_{preset_name}",
-                help="Enter average new rooms booked per day over the last 7 days, rounded to a whole number.",
+                help='Daily average occupied rooms over 7 days, ending 45 days before decision (0–5,000).',
             )
+            error_slots["historical_demand_7d"] = d1.empty()
             demand30 = d2.number_input(
                 "Monthly Average Demand (Rooms Per Day)",
                 value=int(round(float(u["historical_demand_30d"]))),
                 step=1,
                 key=f"d30_{preset_name}",
-                help="Enter average new rooms booked per day over the last 30 days, rounded to a whole number.",
+                help='Daily average occupied rooms over 30 days, ending 45 days before decision (0–5,000).',
             )
+            error_slots["historical_demand_30d"] = d2.empty()
 
             minimum = st.slider(
-                "Maximum Discount (% of Reference)",
+                "Minimum Rate (% of Reference)",
                 min_value=10,
                 max_value=100,
                 value=int(round(float(a["minimum_price_multiplier"] * 100))),
                 step=5,
                 key=f"min_{preset_name}",
-                help="Set your policy floor. Enter 80 to allow rates down to 80% of the reference rate.",
+                help='Lowest allowed rate: 80% means a 20% discount.',
             )
+            error_slots["minimum_price_multiplier"] = st.empty()
 
             maximum = st.slider(
-                "Maximum Surcharge (% of Reference)",
+                "Maximum Rate (% of Reference)",
                 min_value=100,
                 max_value=500,
                 value=int(round(float(a["maximum_price_multiplier"] * 100))),
                 step=5,
                 key=f"max_{preset_name}",
-                help="Set your policy ceiling. Enter 120 to allow rates up to 120% of the reference rate.",
+                help='Highest allowed rate: 120% means a 20% increase.',
             )
+            error_slots["maximum_price_multiplier"] = st.empty()
+
+            if math.isfinite(adr) and 0.01 <= adr <= 10000:
+                st.caption(f"Allowed rates: {currency(adr * minimum / 100)}–{currency(adr * maximum / 100)}")
 
             increment = st.number_input(
                 "Price Comparison Step",
@@ -896,17 +902,53 @@ with st.sidebar:
                 step=0.50,
                 format="%.2f",
                 key=f"increment_{preset_name}",
-                help="Choose the unit increment for the model to use.",
+                help='Gap between tested rates ($0.10–$100).',
             )
+            error_slots["price_increment"] = st.empty()
+
+        user_inputs = {
+            "stay_date": stay_date.isoformat() if isinstance(stay_date, date) else None,
+            "rooms_on_books": int(reservations),
+            "historical_demand_7d": float(demand7),
+            "historical_demand_30d": float(demand30),
+            "historical_adr_30d": float(adr),
+            "historical_retention_rate": float(retention) / 100.0,
+        }
+
+        business_assumptions = {
+            "hotel_capacity": int(capacity),
+            "price_elasticity": float(elasticity),
+            "minimum_price_multiplier": float(minimum) / 100.0,
+            "maximum_price_multiplier": float(maximum) / 100.0,
+            "price_increment": float(increment),
+        }
+
+        errors = field_errors(stay_date, user_inputs, business_assumptions)
+        for field, message in errors.items():
+            error_slots[field].markdown(
+                f"<div class='ps-field-error'>{escape(message)}</div>",
+                unsafe_allow_html=True,
+            )
+        if errors:
+            widget_prefixes = {"stay_date": "date", "rooms_on_books": "rooms", "historical_adr_30d": "adr", "hotel_capacity": "capacity", "historical_retention_rate": "retention", "price_elasticity": "elasticity", "historical_demand_7d": "d7", "historical_demand_30d": "d30", "minimum_price_multiplier": "min", "maximum_price_multiplier": "max", "price_increment": "increment"}
+            # Streamlit sanitizes widget keys into CSS classes.
+            import re
+            selectors = []
+            for field in errors:
+                css_key = re.sub(r"[^a-zA-Z0-9_-]", "-", f"{widget_prefixes[field]}_{preset_name}")
+                selectors.append(f".st-key-{css_key} [data-baseweb='input']")
+            st.markdown("<style>" + ",".join(selectors) + "{outline:2px solid #F87171;border-radius:6px;}</style>", unsafe_allow_html=True)
+            st.caption("Correct the highlighted fields to continue.")
 
         submitted = st.button(
             "Analyze & Optimize",
             type="primary",
+            disabled=bool(errors),
             use_container_width=True,
         )
 
     st.caption(
-        "Monetary figures are expressed in source currency units and representived with '$' in this app. "
+        "Monetary figures are expressed in source currency units and represented with '$' in this app. "
         "Human approval is required before publishing rate changes."
     )
 
@@ -926,23 +968,6 @@ st.markdown(
 # ------------------------------------------------------------
 # Execution State (Clean Slate on Refresh & Input Change)
 # ------------------------------------------------------------
-user_inputs = {
-    "stay_date": stay_date.isoformat() if isinstance(stay_date, date) else None,
-    "rooms_on_books": int(reservations),
-    "historical_demand_7d": float(demand7),
-    "historical_demand_30d": float(demand30),
-    "historical_adr_30d": float(adr),
-    "historical_retention_rate": float(retention) / 100.0,
-}
-
-business_assumptions = {
-    "hotel_capacity": int(capacity),
-    "price_elasticity": float(elasticity),
-    "minimum_price_multiplier": float(minimum) / 100.0,
-    "maximum_price_multiplier": float(maximum) / 100.0,
-    "price_increment": float(increment),
-}
-
 current_request = (preset_name, user_inputs, business_assumptions)
 # Keep the last completed analysis and history across ordinary UI reruns.
 for state_key, default in (
@@ -1087,15 +1112,12 @@ result = st.session_state.simple_result
 
 if validation_error:
     st.error(
-        "**Invalid inputs — analysis not current.** " + validation_error
-        + " Correct the fields and click **Analyze & Optimize**. "
-        "Previous results are hidden."
+        "Please correct the highlighted fields."
     )
     result = None
 elif inputs_changed:
     st.warning(
-        "**Inputs have changed.** Click **Analyze & Optimize** to update the analysis. "
-        "Previous results are hidden."
+        "Inputs changed. Click **Analyze & Optimize** to update results."
     )
     result = None
 elif st.session_state.simple_error:
