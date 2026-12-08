@@ -765,7 +765,7 @@ default_stay_date = date.today() + timedelta(days=30)
 
 with st.sidebar:
     st.markdown(
-        '<h3 class="ps-sidebar-heading">Pricing Analysis</h3>',
+        '<h3 class="ps-sidebar-heading">Get a Recommended Room Rate</h3>',
         unsafe_allow_html=True,
     )
 
@@ -777,7 +777,7 @@ with st.sidebar:
     #)
     preset_name = get_preset_names()[0]
     st.caption(
-        "Review the sample values or enter your hotel’s booking data and pricing assumptions."
+        "Enter your booking details and pricing preferences to find a room rate that maximizes expected revenue for your selected stay date."
     )
 
     preset = get_business_preset(preset_name)
