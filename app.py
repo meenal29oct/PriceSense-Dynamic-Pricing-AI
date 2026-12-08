@@ -1454,7 +1454,7 @@ else:
 
 with st.expander(
     "**About PriceSense & Model Reliability**",
-    expanded=True
+    expanded=(result is None)
 ):
 
     st.markdown(
