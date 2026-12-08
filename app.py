@@ -897,9 +897,6 @@ with st.sidebar:
 
             price_group_error = st.empty()
 
-            if math.isfinite(adr) and 0.01 <= adr <= 10000:
-                st.caption(f"Allowed rates: {currency(adr * minimum / 100)}–{currency(adr * maximum / 100)}")
-
             increment = st.number_input(
                 "Price Comparison Step",
                 value=float(a["price_increment"]),
@@ -955,15 +952,6 @@ with st.sidebar:
                 css_key = re.sub(r"[^a-zA-Z0-9_-]", "-", f"{widget_prefixes[field]}_{preset_name}")
                 selectors.extend((f".st-key-{css_key} [data-baseweb='input']", f".st-key-{css_key} [data-testid='stSlider']"))
             st.markdown("<style>" + ",".join(selectors) + "{outline:2px solid #F87171;border-radius:6px;}</style>", unsafe_allow_html=True)
-            advanced_fields = {
-                "historical_demand_7d", "historical_demand_30d",
-                "minimum_price_multiplier", "maximum_price_multiplier", "price_increment",
-            }
-            if advanced_fields.intersection(errors):
-                st.markdown(
-                    "<div class='ps-field-error'>Open Historical Demand &amp; Price Limits to correct the highlighted fields.</div>",
-                    unsafe_allow_html=True,
-                )
 
         submitted = st.button(
             "Analyze & Optimize",
