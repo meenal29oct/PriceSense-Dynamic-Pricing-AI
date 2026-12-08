@@ -1,4 +1,5 @@
 from datetime import date, timedelta
+from copy import deepcopy
 from html import escape
 import logging
 import math
@@ -400,6 +401,34 @@ def validate_request(stay, inputs, policy):
             "Increase the rate increment or narrow the discount/markup limits."
         )
     return None
+
+
+def same_analysis_value(left, right):
+    """Compare raw analysis values, including tables and missing values."""
+    if isinstance(left, pd.DataFrame) or isinstance(right, pd.DataFrame):
+        return isinstance(left, pd.DataFrame) and isinstance(right, pd.DataFrame) and left.equals(right)
+    if isinstance(left, pd.Series) or isinstance(right, pd.Series):
+        return isinstance(left, pd.Series) and isinstance(right, pd.Series) and left.equals(right)
+    if isinstance(left, dict) and isinstance(right, dict):
+        return left.keys() == right.keys() and all(same_analysis_value(left[key], right[key]) for key in left)
+    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
+        return len(left) == len(right) and all(same_analysis_value(a, b) for a, b in zip(left, right))
+    try:
+        if bool(pd.isna(left)) and bool(pd.isna(right)):
+            return True
+        return bool(left == right)
+    except (TypeError, ValueError):
+        return False
+
+
+def analysis_snapshot(request, result):
+    """Keep complete request and substantive outputs, not formatted history cells."""
+    return deepcopy((request, {
+        key: result.get(key) for key in (
+            "kpis", "recommendation", "warnings", "training_ranges",
+            "benchmark_comparison", "candidate_simulation",
+        )
+    }))
 
 
 def chart_points(candidates, kpis, elasticity):
@@ -923,27 +952,28 @@ business_assumptions = {
 }
 
 current_request = (preset_name, user_inputs, business_assumptions)
-previous_request = st.session_state.get("submitted_request")
-inputs_changed = previous_request is not None and previous_request != current_request
+# Keep the last completed analysis and history across ordinary UI reruns.
+for state_key, default in (
+    ("simple_result", None), ("simple_error", None),
+    ("simple_scenario", None), ("analysis_error_kind", None),
+    ("submitted_request", None), ("run_history", []),
+    ("last_history_snapshot", None),
+):
+    if state_key not in st.session_state:
+        st.session_state[state_key] = default
 
-if not submitted:
+if submitted:
+    # Invalid or failed submissions must not leave old recommendations on screen.
     st.session_state.simple_result = None
     st.session_state.simple_error = None
     st.session_state.simple_scenario = None
-    if not inputs_changed:
-        st.session_state.submitted_request = None
-        st.session_state.run_history = []
-else:
-    st.session_state.simple_result = None
-    st.session_state.simple_error = None
-    st.session_state.simple_scenario = None
-    st.session_state.submitted_request = current_request
-    if "run_history" not in st.session_state:
-        st.session_state.run_history = []
+    st.session_state.analysis_error_kind = None
+    st.session_state.submitted_request = deepcopy(current_request)
 
     validation_error = validate_request(stay_date, user_inputs, business_assumptions)
     if validation_error:
         st.session_state.simple_error = validation_error
+        st.session_state.analysis_error_kind = "validation"
     else:
         try:
             loader = st.empty()
@@ -1021,27 +1051,37 @@ else:
                 if res_kpis.get("actionable_recommendation")
                 else "No Price Recommendation"
             )
-            st.session_state.run_history.append(
-                {
-                    "Run #": len(st.session_state.run_history) + 1,
-                    "Stay Date": stay_date.isoformat(),
-                    "Rooms Booked": int(reservations),
-                    "Total sellable rooms": int(capacity),
-                    "Reference Rate": currency(adr),
-                    "7d / 30d Pace": f"{int(demand7)} / {int(demand30)}",
-                    "Elasticity": f"{float(elasticity):.2f}",
-                    "Retention": f"{int(retention)}%",
-                    "Price Band": f"{int(minimum)}%–{int(maximum)}%",
-                    "Recommended Price": rec_price,
-                }
-            )
+            snapshot = analysis_snapshot(current_request, st.session_state.simple_result)
+            if not st.session_state.run_history or not same_analysis_value(
+                snapshot, st.session_state.last_history_snapshot
+            ):
+                st.session_state.run_history.append(
+                    {
+                        "Run #": len(st.session_state.run_history) + 1,
+                        "Stay Date": stay_date.isoformat(),
+                        "Rooms Booked": int(reservations),
+                        "Total sellable rooms": int(capacity),
+                        "Reference Rate": currency(adr),
+                        "7d / 30d Pace": f"{int(demand7)} / {int(demand30)}",
+                        "Elasticity": f"{float(elasticity):.2f}",
+                        "Retention": f"{int(retention)}%",
+                        "Price Band": f"{int(minimum)}%–{int(maximum)}%",
+                        "Price Comparison Step": currency(increment),
+                        "Recommended Price": rec_price,
+                        "Forecast Demand": whole_rooms_floor(res_kpis.get("baseline_demand")),
+                        "Simulated Revenue Change": percent(res_kpis.get("simulated_revenue_change_pct")) if res_kpis.get("actionable_recommendation") else "N/A",
+                    }
+                )
+                st.session_state.last_history_snapshot = snapshot
         except (ValueError, TypeError) as error:
+            st.session_state.analysis_error_kind = "execution"
             st.session_state.simple_result = None
             st.session_state.simple_error = (
                 "Check the stay date and booking inputs. "
                 + friendly_warning(str(error))
             )
         except Exception:
+            st.session_state.analysis_error_kind = "execution"
             st.session_state.simple_result = None
             logging.exception("PriceSense analysis failed")
             st.session_state.simple_error = (
@@ -1050,19 +1090,34 @@ else:
             )
 
 
-if st.session_state.simple_error:
-    st.error(st.session_state.simple_error)
-elif inputs_changed and st.session_state.simple_result is None:
-    st.info(
-        "Inputs have changed since the last run. Click **Analyze & Optimize** to generate updated results."
-    )
-
+previous_request = st.session_state.submitted_request
+inputs_changed = previous_request is not None and not same_analysis_value(previous_request, current_request)
 result = st.session_state.simple_result
+
+if st.session_state.simple_error:
+    if st.session_state.analysis_error_kind == "validation":
+        st.error(
+            "**Analysis not updated — invalid inputs.** "
+            + st.session_state.simple_error
+            + " Correct the fields and click **Analyze & Optimize** again. "
+            "No new results were generated; previous results are hidden."
+        )
+    else:
+        st.error("**Analysis not completed.** " + st.session_state.simple_error +
+                 " Previous results are hidden.")
+elif inputs_changed:
+    st.warning(
+        "**Inputs have changed.** Click **Analyze & Optimize** to update the analysis. "
+        "Any displayed results are from the previous submitted inputs."
+    )
+elif result is not None:
+    if submitted:
+        st.success("Analysis completed successfully.")
+    st.caption("Results are based on the last submitted inputs. If you edit the form, click Analyze & Optimize to refresh them.")
 
 if result is not None:
     k = result["kpis"]
     rec = result["recommendation"]
-    st.caption("Results reflect the last successfully submitted inputs. Correct invalid fields and click Analyze & Optimize after editing settings.")
     analyzed_stay = st.session_state.get("display_result_stay", stay_date)
     decision_date = analyzed_stay - timedelta(days=30)
     st.caption(
@@ -1366,12 +1421,13 @@ if result is not None:
 
         
 
-        render_training_ranges(result, user_inputs)
+        render_training_ranges(result, st.session_state.submitted_request[1])
 
         if st.session_state.run_history:
-            st.markdown("**Session Input & Run History**")
-            history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
-            st.dataframe(history_df, hide_index=True, use_container_width=True)
+            with st.expander("**Session Input & Run History**", expanded=False):
+                st.caption("Consecutive identical analyses are recorded only once. History is limited to this session.")
+                history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
+                st.dataframe(history_df, hide_index=True, use_container_width=True)
 
     # Pricing insights remain available only for actionable recommendations.
     if actionable:
