@@ -421,13 +421,26 @@ def same_analysis_value(left, right):
 
 
 def analysis_snapshot(request, result):
-    """Compare complete inputs and substantive model outputs."""
-    return canonical_analysis_value((request, {
-        key: result.get(key) for key in (
-            "kpis", "recommendation", "warnings", "training_ranges",
-            "benchmark_comparison", "candidate_simulation",
-        )
-    }))
+    """Compare complete inputs and business-relevant results at stable precision."""
+    def stable_output(value):
+        value = canonical_analysis_value(value)
+        def normalize(item):
+            if isinstance(item, tuple):
+                return tuple(normalize(part) for part in item)
+            if isinstance(item, float):
+                return round(item, 6)
+            return item
+        return normalize(value)
+
+    return (
+        canonical_analysis_value(request),
+        stable_output({
+            key: result.get(key) for key in (
+                "kpis", "recommendation", "warnings", "training_ranges",
+                "benchmark_comparison", "candidate_simulation",
+            )
+        }),
+    )
 
 
 def chart_points(candidates, kpis, elasticity):
@@ -987,7 +1000,7 @@ for state_key, default in (
     ("simple_result", None), ("simple_error", None),
     ("simple_scenario", None), ("analysis_error_kind", None),
     ("submitted_request", None), ("run_history", []),
-    ("last_history_snapshot", None),
+    ("history_snapshots", set()),
 ):
     if state_key not in st.session_state:
         st.session_state[state_key] = default
@@ -1083,7 +1096,7 @@ if submitted:
                 else "No Price Recommendation"
             )
             snapshot = analysis_snapshot(current_request, st.session_state.simple_result)
-            if not st.session_state.run_history or snapshot != st.session_state.last_history_snapshot:
+            if snapshot not in st.session_state.history_snapshots:
                 st.session_state.run_history.append(
                     {
                         "Run #": len(st.session_state.run_history) + 1,
@@ -1101,7 +1114,7 @@ if submitted:
                         "Simulated Revenue Change": percent(res_kpis.get("simulated_revenue_change_pct")) if res_kpis.get("actionable_recommendation") else "N/A",
                     }
                 )
-                st.session_state.last_history_snapshot = snapshot
+                st.session_state.history_snapshots.add(snapshot)
         except (ValueError, TypeError) as error:
             st.session_state.analysis_error_kind = "execution"
             st.session_state.simple_result = None
@@ -1448,7 +1461,7 @@ if result is not None:
 
         if st.session_state.run_history:
             with st.expander("**Session Input & Run History**", expanded=False):
-                st.caption("Consecutive identical analyses are recorded only once. History is limited to this session.")
+                st.caption("Only unique analyses are recorded. History is limited to this session.")
                 history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
                 st.dataframe(history_df, hide_index=True, use_container_width=True)
 
