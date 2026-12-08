@@ -26,7 +26,7 @@ from components.ui import (
 )
 
 st.set_page_config(
-    page_title="PriceSense | Hotel Revenue Intelligence",
+    page_title="PriceSense | City Hotel Revenue Intelligence",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -766,7 +766,11 @@ with st.sidebar:
             "Stay Date",
             value=default_stay_date,
             key=f"date_{preset_name}",
-            help="Choose the stay date. The app predicts prices 30 days in advance.",
+            help=(
+                "Choose the intended stay date. PriceSense forecasts "
+                "additional room demand and recommends pricing using "
+                "booking information available 30 days before this date."
+            ),
         )
 
         reservations = st.number_input(
@@ -891,9 +895,9 @@ with st.sidebar:
 # ------------------------------------------------------------
 st.markdown(
     "<div class='ps-custom-header'>"
-    "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
+    "<div class='ps-custom-eyebrow'>City Hotel Revenue Intelligence</div>"
     "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
-    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>A ML-powered pricing support tool to help forecast smarter and price more confidently</p>"
+    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and pricing optimization for city hotels, 30 days before the selected stay date.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
@@ -1059,6 +1063,13 @@ if result is not None:
     k = result["kpis"]
     rec = result["recommendation"]
     st.caption("Results reflect the last successfully submitted inputs. Correct invalid fields and click Analyze & Optimize after editing settings.")
+    analyzed_stay = st.session_state.get("display_result_stay", stay_date)
+    decision_date = analyzed_stay - timedelta(days=30)
+    st.caption(
+        f"**Selected stay date:** {analyzed_stay:%B %d, %Y}  |  "
+        f"**Pricing decision date:** {decision_date:%B %d, %Y}  |  "
+        "**Forecast horizon:** 30 days"
+    )
     actionable = bool(k["actionable_recommendation"])
     analyzed_elasticity = st.session_state.get(
         "display_result_elasticity", float(elasticity)
@@ -1200,6 +1211,27 @@ if result is not None:
         risk_messages.append(
             f"**Unusual Price Sensitivity:** Your setting ({analyzed_elasticity:.2f}) is outside the tested range of −2.0 to −0.5. Treat the revenue estimates with extra caution."
         )
+    today = date.today()
+    if analyzed_stay < today:
+        risk_messages.append(
+            "**Historical Scenario:** The selected stay date "
+            "is in the past. Results are for retrospective "
+            "analysis and demonstration only."
+        )
+    elif decision_date < today:
+        risk_messages.append(
+            "**Forecast Timing:** The selected stay date is "
+            "less than 30 days away. Use booking information "
+            "from the original decision date for a valid "
+            "30-day forecast."
+        )
+    elif analyzed_stay > today + timedelta(days=365):
+        risk_messages.append(
+            "**Long-Term Scenario:** The selected stay date "
+            "is more than one year away. Results are hypothetical "
+            "and may not reflect future market conditions."
+        )
+
     if blocking_messages:
         st.error("\n\n".join(blocking_messages))
     if risk_messages:
@@ -1458,17 +1490,17 @@ with st.expander(
 ):
 
     st.markdown(
-        "**PriceSense** is a machine learning-powered hotel "
-        "revenue management prototype developed as a student "
-        "course project at **Carnegie Mellon University's "
-        "Tepper School of Business**. It combines demand "
-        "forecasting and pricing optimization to support "
-        "informed hotel pricing decisions."
+        "**PriceSense** is a machine learning-powered revenue "
+        "management prototype designed for city hotels. Developed "
+        "as a student course project at **Carnegie Mellon University's "
+        "Tepper School of Business**, it forecasts additional occupied "
+        "rooms and recommends nightly rates to maximize simulated "
+        "new-booking revenue within inventory and pricing constraints."
     )
 
     # Compact application scope
     st.caption(
-        "Hotel Data  |  30 days ahead  |  "
+        "City Hotel Data  |  30-day Forecast Horizon  |  "
         "One rate per stay date"
     )
 
@@ -1546,7 +1578,8 @@ with st.expander(
 
         st.markdown(
             "**Historical Data:** "
-            "Uses hotel data from 2015–2017. "
+            "The model was trained using City Hotel booking data from 2015–2017. "
+            "Performance has not been validated for resort hotels or other hotel categories. "
             "Live market conditions, competitor rates "
             "and local events are not included."
         )
