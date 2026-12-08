@@ -375,6 +375,17 @@ def validate_request(stay, inputs, policy):
                 else f"{low:g} to {high:g}"
             )
             return f"Set {friendly_label(key).lower()} to a number from {bounds}."
+    # Both demand averages are rounded to whole rooms per day in the UI.
+    # Allow up to 7 * 0.5 + 30 * 0.5 rooms of combined rounding error.
+    demand_7d = inputs["historical_demand_7d"]
+    demand_30d = inputs["historical_demand_30d"]
+    if 7 * demand_7d > 30 * demand_30d + 18.5:
+        return (
+            "Weekly and monthly average demand are inconsistent. "
+            "Total demand over the 7-day period cannot exceed "
+            "total demand over the 30-day period. "
+            "Please review your booking pace inputs."
+        )
     if policy["minimum_price_multiplier"] > policy["maximum_price_multiplier"]:
         return (
             "Minimum allowed rate cannot exceed maximum allowed rate. "
@@ -591,13 +602,22 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
 
     if round(rec_rate, 2) > round(ref_rate, 2):
         return (
-            f"<strong>Strong demand supports a rate increase:</strong> Projected demand "
-            f"(<strong>{whole_rooms_floor(demand)} rooms</strong>) is strong relative to your "
-            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong>, giving you pricing power to push rates. "
-            f"Raising the nightly rate from <strong>${number(ref_rate)}</strong> to <strong>${number(rec_rate)}</strong> "
-            f"({percent(k.get('price_change_pct'))}) shifts expected sales from "
-            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to <strong>{whole_rooms_floor(rec_sales)} rooms</strong> "
-            f"and lifts simulated revenue by <strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>."
+            f"<strong>Opportunity to increase room revenue:</strong> "
+            f"Given projected demand of "
+            f"<strong>{whole_rooms_floor(demand)} rooms</strong>, "
+            f"<strong>{whole_rooms_floor(inventory)} unsold rooms</strong>, "
+            f"and assumed price elasticity of "
+            f"<strong>{analyzed_elasticity:.2f}</strong>, "
+            f"the simulation favors a higher nightly rate. "
+            f"Raising the nightly rate from "
+            f"<strong>${number(ref_rate)}</strong> to "
+            f"<strong>${number(rec_rate)}</strong> "
+            f"({percent(k.get('price_change_pct'))}) "
+            f"changes expected sales from "
+            f"<strong>{whole_rooms_floor(ref_sales)}</strong> to "
+            f"<strong>{whole_rooms_floor(rec_sales)} rooms</strong> "
+            f"with a simulated revenue change of "
+            f"<strong>{percent(k.get('simulated_revenue_change_pct'))}</strong>."
         )
 
     if round(rec_rate, 2) < round(ref_rate, 2):
@@ -613,11 +633,15 @@ def build_recommendation_narrative(k, rec, actionable, analyzed_elasticity):
         )
 
     return (
-        f"<strong>Hold current rates:</strong> Keeping your nightly rate at <strong>${number(ref_rate)}</strong> "
-        f"strikes the best balance across your <strong>{whole_rooms_floor(inventory)} unsold rooms</strong> and "
-        f"<strong>{whole_rooms_floor(demand)} projected bookings</strong>. "
-        f"Under assumed elasticity ({analyzed_elasticity:.2f}), holding rate captures an estimated "
-        f"<strong>{whole_rooms_floor(ref_sales)} new bookings</strong> without eroding margin."
+        f"<strong>Hold current rates:</strong> "
+        f"The simulation recommends keeping your nightly rate at "
+        f"<strong>${number(ref_rate)}</strong> under the current "
+        f"demand forecast, available inventory and pricing limits. "
+        f"With assumed elasticity of "
+        f"<strong>{analyzed_elasticity:.2f}</strong>, "
+        f"holding the rate captures an estimated "
+        f"<strong>{whole_rooms_floor(ref_sales)} new bookings</strong> "
+        f"with no simulated revenue change relative to the reference rate."
     )
 
 
@@ -654,7 +678,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", "currency", 2, "", ""),
         ("Expected new room sales", "rooms", 0, " rooms", " rooms"),
-        ("Expected total occupancy", "float", 1, "%", "%"),
+        ("Expected total occupancy", "float", 1, "%", " pp"),
         ("Simulated revenue from new bookings", "currency", 2, "", ""),
     ]
 
@@ -1128,7 +1152,7 @@ if result is not None:
     c3.metric(
         "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-        f"Permitted range: {whole_rooms_floor(rec.get('minimum_permitted_price'))}–{whole_rooms_floor(rec.get('maximum_permitted_price'))} rooms",
+        f"Permitted rate: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}",
         delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
@@ -1152,7 +1176,15 @@ if result is not None:
             raw = friendly_warning(w.get("message", ""))
             features = raw.split(":", 1)[-1].split(". Additional", 1)[0].strip().rstrip(".")
             title = "Forecast Reliability"
-            message = f"The following inputs are outside the model's historical data range: {features}. Review the recommendation carefully."
+            message = (
+                f"The following inputs are outside the model's "
+                f"historical data range: {features}. "
+                + (
+                    "Review the recommendation carefully."
+                    if actionable
+                    else "Review the inputs carefully before proceeding."
+                )
+            )
         else:
             title, message = warning_copy.get(code, (
                 friendly_label(w.get("title") or code or "Advisory"),
