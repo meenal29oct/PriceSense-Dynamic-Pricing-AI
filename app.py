@@ -986,7 +986,7 @@ st.markdown(
     "<div class='ps-custom-header'>"
     "<div class='ps-custom-eyebrow'>City Hotel Revenue Intelligence</div>"
     "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
-    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and pricing optimization for city hotels, 30 days before the selected stay date.</p>"
+    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and room rate optimization, 30 days before the selected stay date.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
