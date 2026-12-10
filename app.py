@@ -992,7 +992,7 @@ st.markdown(
 )
 
 # ------------------------------------------------------------
-# Execution State (Clean Slate on Refresh & Input Change)
+# Execution State (Retain Results Until Next Submission)
 # ------------------------------------------------------------
 current_request = (preset_name, user_inputs, business_assumptions)
 # Keep the last completed analysis and history across ordinary UI reruns.
@@ -1137,15 +1137,18 @@ inputs_changed = previous_request is not None and not same_analysis_value(previo
 result = st.session_state.simple_result
 
 if validation_error:
-    st.error(
-        "Please correct the highlighted fields."
-    )
-    result = None
+    st.error("Please correct the highlighted fields.")
+    if result is not None:
+        st.warning(
+            "Inputs changed. Click **Analyze & Optimize** to update results."
+        )
+        st.caption("Showing the last completed analysis. Correct the highlighted fields before running a new analysis.")
 elif inputs_changed:
     st.warning(
         "Inputs changed. Click **Analyze & Optimize** to update results."
     )
-    result = None
+    if result is not None:
+        st.caption("Showing the last completed analysis, based on previously submitted inputs.")
 elif st.session_state.simple_error:
     st.error("**Analysis not completed.** " + st.session_state.simple_error
              + " Previous results are hidden.")
@@ -1157,8 +1160,8 @@ if result is not None:
     analyzed_stay = st.session_state.get("display_result_stay", stay_date)
     decision_date = analyzed_stay - timedelta(days=30)
     st.caption(
+	f"**Pricing decision date:** {decision_date:%B %d, %Y}  |  "
         f"**Selected stay date:** {analyzed_stay:%B %d, %Y}  |  "
-        f"**Pricing decision date:** {decision_date:%B %d, %Y}  |  "
         "**Forecast horizon:** 30 days"
     )
     actionable = bool(k["actionable_recommendation"])
