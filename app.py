@@ -1460,10 +1460,10 @@ if result is not None:
         render_training_ranges(result, st.session_state.submitted_request[1])
 
         if st.session_state.run_history:
-            with st.expander("**Session Input & Run History**", expanded=False):
-                st.caption("Only unique analyses are recorded. History is limited to this session.")
-                history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
-                st.dataframe(history_df, hide_index=True, use_container_width=True)
+            st.markdown("**Session Input & Run History**")
+            st.caption("Only unique analyses are recorded. History is limited to this session.")
+            history_df = pd.DataFrame(st.session_state.run_history).iloc[::-1]
+            st.dataframe(history_df, hide_index=True, use_container_width=True)
 
     # Pricing insights remain available only for actionable recommendations.
     if actionable:
