@@ -719,7 +719,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", "currency", 2, "", ""),
         ("Expected new room sales", "rooms", 0, " rooms", " rooms"),
-        ("Expected total occupancy", "float", 1, "%", " %"),
+        ("Expected total occupancy", "float", 1, "%", "%"),
         ("Simulated revenue from new bookings", "currency", 2, "", ""),
     ]
 
@@ -984,9 +984,9 @@ with st.sidebar:
 # ------------------------------------------------------------
 st.markdown(
     "<div class='ps-custom-header'>"
-    "<div class='ps-custom-eyebrow'>City Hotel Revenue Intelligence</div>"
+    "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
     "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
-    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and room rate optimization, 30 days before the selected stay date.</p>"
+    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and room rate optimization.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
