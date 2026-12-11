@@ -1147,7 +1147,7 @@ elif inputs_changed:
         "Inputs changed. Click **Analyze & Optimize** to update results."
     )
     if result is not None:
-        st.caption("Showing the last completed analysis, based on previously submitted inputs.")
+        #st.caption("Showing the last completed analysis, based on previously submitted inputs.")
 elif st.session_state.simple_error:
     st.error("**Analysis not completed.** " + st.session_state.simple_error
              + " Previous results are hidden.")
