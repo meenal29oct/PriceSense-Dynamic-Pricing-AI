@@ -1157,9 +1157,9 @@ if result is not None:
     analyzed_stay = st.session_state.get("display_result_stay", stay_date)
     decision_date = analyzed_stay - timedelta(days=30)
     st.caption(
-        f"**Pricing decision date:** {decision_date:%B %d, %Y}  |  "
-        f"**Selected stay date:** {analyzed_stay:%B %d, %Y}  |  "
-        "**Forecast horizon:** 30 days"
+        f"**Pricing Decision Date:** {decision_date:%B %d, %Y}  |  "
+        f"**Selected Stay Date:** {analyzed_stay:%B %d, %Y}  |  "
+        "**Forecast Horizon:** 30-Days"
     )
     actionable = bool(k["actionable_recommendation"])
     analyzed_elasticity = st.session_state.get(
