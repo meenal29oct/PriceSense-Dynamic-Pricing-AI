@@ -1142,7 +1142,6 @@ if validation_error:
         st.warning(
             "Inputs changed. Click **Analyze & Optimize** to update results."
         )
-        st.caption("Showing the last completed analysis. Correct the highlighted fields before running a new analysis.")
 elif inputs_changed:
     st.warning(
         "Inputs changed. Click **Analyze & Optimize** to update results."
