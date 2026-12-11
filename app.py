@@ -1157,8 +1157,8 @@ if result is not None:
     analyzed_stay = st.session_state.get("display_result_stay", stay_date)
     decision_date = analyzed_stay - timedelta(days=30)
     st.caption(
-        f"**Selected stay date:** {analyzed_stay:%B %d, %Y}  |  "
         f"**Pricing decision date:** {decision_date:%B %d, %Y}  |  "
+        f"**Selected stay date:** {analyzed_stay:%B %d, %Y}  |  "
         "**Forecast horizon:** 30 days"
     )
     actionable = bool(k["actionable_recommendation"])
@@ -1254,7 +1254,7 @@ if result is not None:
     c3.metric(
         "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-        f"Permitted range: {whole_rooms_floor(rec.get('minimum_permitted_price'))}–{whole_rooms_floor(rec.get('maximum_permitted_price'))} rooms",
+        f"Permitted Rate Range: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}",
         delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
@@ -1592,7 +1592,7 @@ with st.expander(
 
     # Compact application scope
     st.caption(
-        "City Hotel Data  |  30-day Forecast Horizon  |  "
+        "Hotel Data  |  30-day Forecast Horizon  |  "
         "One rate per stay date"
     )
 
