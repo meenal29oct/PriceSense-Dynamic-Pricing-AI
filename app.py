@@ -27,7 +27,7 @@ from components.ui import (
 )
 
 st.set_page_config(
-    page_title="PriceSense | City Hotel Revenue Intelligence",
+    page_title="PriceSense | Hotel Revenue Intelligence",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -719,7 +719,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", "currency", 2, "", ""),
         ("Expected new room sales", "rooms", 0, " rooms", " rooms"),
-        ("Expected total occupancy", "float", 1, "%", " pp"),
+        ("Expected total occupancy", "float", 1, "%", " %"),
         ("Simulated revenue from new bookings", "currency", 2, "", ""),
     ]
 
@@ -1254,7 +1254,7 @@ if result is not None:
     c3.metric(
         "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-        f"Permitted rate: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}",
+        f"Permitted range: {whole_rooms_floor(rec.get('minimum_permitted_price'))}–{whole_rooms_floor(rec.get('maximum_permitted_price'))}",
         delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
