@@ -27,7 +27,7 @@ from components.ui import (
 )
 
 st.set_page_config(
-    page_title="PriceSense | City Hotel Revenue Intelligence",
+    page_title="PriceSense | Hotel Revenue Intelligence",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -719,7 +719,7 @@ def render_before_after(kpis, actionable, analyzed_capacity):
     comparison = [
         ("Nightly room rate", "currency", 2, "", ""),
         ("Expected new room sales", "rooms", 0, " rooms", " rooms"),
-        ("Expected total occupancy", "float", 1, "%", " pp"),
+        ("Expected total occupancy", "float", 1, "%", "%"),
         ("Simulated revenue from new bookings", "currency", 2, "", ""),
     ]
 
@@ -984,9 +984,9 @@ with st.sidebar:
 # ------------------------------------------------------------
 st.markdown(
     "<div class='ps-custom-header'>"
-    "<div class='ps-custom-eyebrow'>City Hotel Revenue Intelligence</div>"
+    "<div class='ps-custom-eyebrow'>Hotel Revenue Intelligence</div>"
     "<h1 class='ps-custom-title' style='color: #FFFFFF;'>PriceSense</h1>"
-    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and room rate optimization, 30 days before the selected stay date.</p>"
+    "<p class='ps-custom-subtitle' style='color: #CBD5E1;'>ML-powered demand forecasting and room rate optimization.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
@@ -1157,9 +1157,9 @@ if result is not None:
     analyzed_stay = st.session_state.get("display_result_stay", stay_date)
     decision_date = analyzed_stay - timedelta(days=30)
     st.caption(
-        f"**Selected stay date:** {analyzed_stay:%B %d, %Y}  |  "
-        f"**Pricing decision date:** {decision_date:%B %d, %Y}  |  "
-        "**Forecast horizon:** 30 days"
+        f"**Pricing Decision Date:** {decision_date:%B %d, %Y}  |  "
+        f"**Selected Stay Date:** {analyzed_stay:%B %d, %Y}  |  "
+        "**Forecast Horizon:** 30-Days"
     )
     actionable = bool(k["actionable_recommendation"])
     analyzed_elasticity = st.session_state.get(
@@ -1254,7 +1254,7 @@ if result is not None:
     c3.metric(
         "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-        f"Permitted rate: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}",
+        f"Permitted Rate Range: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}",
         delta_color="off",
         help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
     )
@@ -1592,7 +1592,7 @@ with st.expander(
 
     # Compact application scope
     st.caption(
-        "City Hotel Data  |  30-day Forecast Horizon  |  "
+        "Hotel Data  |  30-day Forecast Horizon  |  "
         "One rate per stay date"
     )
 
