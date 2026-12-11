@@ -1,0 +1,5 @@
+Stage,Observations,Predictors,Target Observations,First Stay Date,Last Stay Date,Latest Outcome Availability
+Initial training,358,9,358,2015-12-25,2017-01-04,2017-01-17
+Validation selection,56,9,56,2017-02-28,2017-04-24,2017-05-01
+Final refit,468,9,468,2015-12-25,2017-04-24,2017-05-01
+Held-out test,93,9,93,2017-05-31,2017-08-31,2017-09-11

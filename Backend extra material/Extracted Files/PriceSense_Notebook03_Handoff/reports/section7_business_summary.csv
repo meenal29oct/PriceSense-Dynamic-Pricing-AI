@@ -1,0 +1,25 @@
+Business Metric,Result,Interpretation
+Initial training observations,358,Primary statistical diagnostic population
+Approved forecasting predictors,9,Original feature contract preserved
+Observations per predictor,39.7778,Descriptive sample adequacy indicator
+Missing training predictor values,0,Eligible modeling population
+Infinite training predictor values,0,Numerical quality assessment
+Constant predictors,0,Noninformative predictor screening
+Near-constant predictors,0,Limited variability screening
+High correlation pairs,5,Absolute Pearson correlation >= 0.80
+High VIF predictors,2,VIF >= 10 screening threshold
+Linear design matrix rank,10,Including intercept
+Expected full matrix rank,10,Nine predictors plus intercept
+Standardized condition number,39.2733,Numerical stability diagnostic
+Incomplete training observations,19,Historical predictor availability exclusions
+Validation selection observations,56,Mature eligible validation outcomes
+Validation excluded observations,36,Conservative temporal eligibility policy
+Validation selection coverage percentage,60.8696,Restricted model selection population
+Substantial validation feature differences,6,Absolute standardized mean difference >= 0.50
+Feature quality blockers,0,Mandatory numerical or implementation issues
+Feature quality review items,0,Require interpretation before final readiness
+Statistical cautions,5,Carry forward into model development
+Analytical validation,28/28,Feature quality consistency checks
+Controlled edge-case validation,17/17,Diagnostic function stress tests
+Features removed,0,No automatic feature elimination
+Final model readiness,False,Duplicate sensitivity and final leakage validation pending

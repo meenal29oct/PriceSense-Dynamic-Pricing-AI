@@ -1,0 +1,35 @@
+Check ID,Description,Result
+VERIFY-001,Section 11 completed,PASS
+VERIFY-002,Section 12.1 completed,PASS
+VERIFY-003,Exported model is fitted,PASS
+VERIFY-004,Exported model class preserved,PASS
+VERIFY-005,Exported model parameters preserved,PASS
+VERIFY-006,Approved feature ordering preserved,PASS
+VERIFY-007,All four runtime functions imported,PASS
+VERIFY-008,Standalone runtime feature schema preserved,PASS
+VERIFY-009,All 18 reference forecasts reproduced,PASS
+VERIFY-010,Reference raw predictions reproduced,PASS
+VERIFY-011,Reference review warnings reproduced,PASS
+VERIFY-012,Reference warning features reproduced,PASS
+VERIFY-013,Batch forecasts reproduced,PASS
+VERIFY-014,Batch raw forecasts reproduced,PASS
+VERIFY-015,All 34 exported negative tests passed,PASS
+VERIFY-016,Invalid exported inputs never reach inference,PASS
+VERIFY-017,Boolean weekend input consistent,PASS
+VERIFY-018,Boolean schema exception documented,PASS
+VERIFY-019,Nonnegative prediction policy preserved,PASS
+VERIFY-020,All four uncertainty scenarios reproduced,PASS
+VERIFY-021,All six invalid uncertainty cases rejected,PASS
+VERIFY-022,Uncertainty adjustments unchanged,PASS
+VERIFY-023,All 93 held-out raw predictions reproduced,PASS
+VERIFY-024,All 93 held-out operational forecasts reproduced,PASS
+VERIFY-025,Held-out MAE reproduced,PASS
+VERIFY-026,Predictor support policy unchanged,PASS
+VERIFY-027,Downstream forecasting contract preserved,PASS
+VERIFY-028,Software dependency versions match,PASS
+VERIFY-029,Python version matches,PASS
+VERIFY-030,All original export artifacts present,PASS
+VERIFY-031,Human pricing authority preserved,PASS
+VERIFY-032,Production readiness not overstated,PASS
+VERIFY-033,Primary model selection remains frozen,PASS
+VERIFY-034,Frozen primary artifacts unchanged,PASS

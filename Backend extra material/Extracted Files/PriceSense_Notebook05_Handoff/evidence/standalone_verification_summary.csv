@@ -1,0 +1,10 @@
+Category,Tests,Passed,Failed
+Artifact integrity,2,2,0
+Benchmark guardrails,5,5,0
+Forecasting,19,19,0
+Historical reconciliation,190,190,0
+Immutability,3,3,0
+Initialization,6,6,0
+Invalid request,42,42,0
+Positive and boundary scenarios,15,15,0
+Repeatability,8,8,0

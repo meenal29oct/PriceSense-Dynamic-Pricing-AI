@@ -1,0 +1,5 @@
+Analysis,Observations,Pearson_Correlation,Spearman_Correlation,Status,Total_Groups,Eligible_Groups,Excluded_Observations
+Primary scenario - Raw,736,0.7093232837805126,0.7310726078371238,Calculated,,,
+Deduplicated scenario - Raw,736,0.6776950112818118,0.6605917949746504,Calculated,,,
+Primary scenario - Calendar adjusted,731,0.24472869613556986,0.21970863749408845,Calculated,168.0,168.0,0.0
+Deduplicated scenario - Calendar adjusted,731,0.2622367341699478,0.2422932474737551,Calculated,168.0,168.0,0.0

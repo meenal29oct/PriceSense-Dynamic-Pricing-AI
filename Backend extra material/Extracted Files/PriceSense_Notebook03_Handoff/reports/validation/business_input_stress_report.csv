@@ -1,0 +1,32 @@
+Test ID,Scenario,Description,Result,Details
+FE-BUSINESS-POS-01,Retention estimator,Zero bookings,PASS,Expected: 0.0; Actual: 0.0
+FE-BUSINESS-POS-02,Retention estimator,Zero retention,PASS,Expected: 0.0; Actual: 0.0
+FE-BUSINESS-POS-03,Retention estimator,Full retention,PASS,Expected: 100.0; Actual: 100.0
+FE-BUSINESS-POS-04,Retention estimator,Typical retention,PASS,Expected: 85.0; Actual: 85.0
+FE-BUSINESS-POS-05,Retention estimator,Fractional expected rooms,PASS,Expected: 2.55; Actual: 2.55
+FE-BUSINESS-POS-06,Retention estimator,Large booking count,PASS,Expected: 950000.0; Actual: 950000.0
+FE-BUSINESS-POS-07,Retention estimator,Missing retention remains unavailable,PASS,Expected: nan; Actual: nan
+FE-BUSINESS-NEG-01,Retention estimator,Negative bookings,PASS,Rooms on books must be a finite nonnegative integer.
+FE-BUSINESS-NEG-02,Retention estimator,Fractional booking count,PASS,Rooms on books must be a finite nonnegative integer.
+FE-BUSINESS-NEG-03,Retention estimator,Infinite booking count,PASS,Rooms on books must be a finite nonnegative integer.
+FE-BUSINESS-NEG-04,Retention estimator,Missing booking count,PASS,Rooms on books must be a finite nonnegative integer.
+FE-BUSINESS-NEG-05,Retention estimator,Boolean booking count,PASS,Rooms on books must be a nonnegative integer.
+FE-BUSINESS-NEG-06,Retention estimator,Nonnumeric booking count,PASS,Rooms on books must be numeric.
+FE-BUSINESS-NEG-07,Retention estimator,Negative retention rate,PASS,Retention rate must be between 0 and 1.
+FE-BUSINESS-NEG-08,Retention estimator,Retention rate above one,PASS,Retention rate must be between 0 and 1.
+FE-BUSINESS-NEG-09,Retention estimator,Infinite retention rate,PASS,Retention rate must be between 0 and 1.
+FE-BUSINESS-NEG-10,Retention estimator,Boolean retention rate,PASS,Retention rate must be a numeric proportion.
+FE-BUSINESS-NEG-11,Retention estimator,Nonnumeric retention rate,PASS,Retention rate must be numeric.
+FE-CANDIDATE-NEG-01,Feature construction,Missing required rooms-on-books column,PASS,Required candidate feature columns are missing.
+FE-CANDIDATE-NEG-02,Feature construction,Empty candidate population,PASS,Candidate feature population must not be empty.
+FE-CANDIDATE-NEG-03,Feature construction,Duplicate candidate stay dates,PASS,Candidate stay dates must be unique.
+FE-CANDIDATE-NEG-04,Feature construction,Missing stay date,PASS,Candidate dates must not be missing.
+FE-CANDIDATE-NEG-05,Feature construction,Incorrect forecasting horizon,PASS,Candidate decision horizon is inconsistent.
+FE-CANDIDATE-NEG-06,Feature construction,Negative rooms on books,PASS,Rooms on books must be finite nonnegative integers.
+FE-CANDIDATE-NEG-07,Feature construction,Fractional rooms on books,PASS,Rooms on books must be finite nonnegative integers.
+FE-CANDIDATE-NEG-08,Feature construction,Infinite rooms on books,PASS,Rooms on books must be finite nonnegative integers.
+FE-CANDIDATE-NEG-09,Feature construction,Missing rooms on books,PASS,Rooms on books must be finite nonnegative integers.
+FE-CANDIDATE-NEG-10,Feature construction,Nonnumeric rooms on books,PASS,"Unable to parse string ""invalid"" at position 0"
+FE-CALENDAR-01,Calendar construction,Leap-year day-of-year calculation is correct,PASS,
+FE-CALENDAR-02,Calendar construction,Weekend classification is correct,PASS,
+FE-CALENDAR-03,Calendar construction,Year-end month transition is correct,PASS,

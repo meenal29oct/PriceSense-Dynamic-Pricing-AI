@@ -1,0 +1,24 @@
+Test ID,Description,Result
+FE-TEMP-EDGE-001,Training outcome matures exactly at initial cutoff,PASS
+FE-TEMP-EDGE-002,Training outcome matures one day after initial cutoff,PASS
+FE-TEMP-EDGE-003,Previously purged training outcome recovered for refit,PASS
+FE-TEMP-EDGE-004,Validation outcome matures exactly at selection cutoff,PASS
+FE-TEMP-EDGE-005,Validation outcome matures after selection cutoff,PASS
+FE-TEMP-EDGE-006,Immature validation outcome excluded from final refit,PASS
+FE-TEMP-EDGE-007,Incomplete predictors exclude otherwise mature training row,PASS
+FE-TEMP-EDGE-008,Invalid target excludes otherwise complete training row,PASS
+FE-TEMP-EDGE-009,Missing maturity date excludes training row,PASS
+FE-TEMP-EDGE-010,Test observation is never eligible for final refit,PASS
+FE-TEMP-EDGE-011,Valid test outcome is eligible for retrospective evaluation,PASS
+FE-TEMP-EDGE-012,Validation prediction remains eligible without mature label,PASS
+FE-TEMP-EDGE-013,Test prediction remains eligible without observed target,PASS
+FE-TEMP-EDGE-014,Missing test target prevents retrospective evaluation,PASS
+FE-TEMP-EDGE-015,Reject invalid input: Invalid partition label,PASS
+FE-TEMP-EDGE-016,Reject invalid input: Outcome availability before stay date,PASS
+FE-TEMP-EDGE-017,Reject invalid input: Inconsistent forecasting horizon,PASS
+FE-TEMP-EDGE-018,Reject invalid input: Duplicate stay dates,PASS
+FE-TEMP-EDGE-019,Reject invalid input: Missing required temporal column,PASS
+FE-TEMP-EDGE-020,Reject invalid input: Empty temporal population,PASS
+FE-TEMP-EDGE-021,Reject invalid input: Invalid Boolean eligibility indicator,PASS
+FE-TEMP-EDGE-022,Reject invalid input: Partition inconsistent with decision date,PASS
+FE-TEMP-EDGE-023,Reject reversed model fitting cutoffs,PASS

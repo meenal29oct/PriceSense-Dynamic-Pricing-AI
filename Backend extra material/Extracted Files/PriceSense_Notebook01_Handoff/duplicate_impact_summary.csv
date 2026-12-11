@@ -1,0 +1,3 @@
+hotel,primary_reservations,alternative_reservations,duplicate_group_members,exact_duplicates_beyond_first,primary_demand_reservations,alternative_demand_reservations,primary_room_nights,alternative_room_nights,Reservation Reduction (%),Room-Night Reduction (%)
+City Hotel,79330,53428,31748,25902,45920,37108,135153,111829,32.651,17.2575
+Resort Hotel,40060,33968,8417,6092,28566,25641,119887,109181,15.2072,8.9301

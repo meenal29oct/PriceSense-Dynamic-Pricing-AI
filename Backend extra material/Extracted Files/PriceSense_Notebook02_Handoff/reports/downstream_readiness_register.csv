@@ -1,0 +1,17 @@
+Deliverable,Responsible Stage,Status,Explanation
+Primary cleaned reservations,Notebook 01,READY,Validated source dataset available
+Daily realized room-night reconstruction,Notebook 02,READY,Primary and deduplicated scenarios reconciled
+Candidate stay-date calendar,Notebook 02,READY,616 candidate dates established
+Reconstructed booking snapshots,Notebook 02,READY WITH LIMITATIONS,Approximate historical snapshots
+Incremental realized demand target,Notebook 02,READY,Daily target reconciled with realized demand
+Historical retention baseline,Notebook 02,PRELIMINARY,Requires final historical coverage validation
+Historical forecasting benchmarks,Notebook 02,PRELIMINARY,Requires common final evaluation populations
+Approved feature contract,Notebook 02,READY,Nine candidate predictors defined
+Decision-time feature matrix,Notebook 03,PENDING,Construct and validate historical predictors
+Final temporal eligibility,Notebook 03,PENDING,Apply feature coverage and outcome maturity rules
+Final training and evaluation populations,Notebooks 03 and 04,PENDING,Establish temporally eligible observations
+Linear Regression and Random Forest,Notebook 04,PENDING,Train and compare candidate models
+Price elasticity scenarios,Notebook 05,PENDING,Apply explicit price sensitivity assumptions
+Capacity-constrained pricing optimization,Notebook 05,PENDING,Evaluate candidate prices and revenue
+Application input validation and stress testing,Application development,PENDING,Test user inputs and pricing edge cases
+Manager approval workflow,Application development,PENDING,Maintain human control of pricing decisions

@@ -1,0 +1,15 @@
+Recommendation ID,Recommendation,Business Rationale,Responsible Stage,Priority
+REC-01,Forecast incremental demand separately,Existing and future reservations respond differently to new pricing decisions,Notebooks 03 and 04,High
+REC-02,Use decision-time calendar and historical features,Seasonality and booking patterns provide predictive information,Notebook 03,High
+REC-03,Enforce historical outcome availability,Future outcomes must not influence earlier predictions,Notebooks 03 and 04,High
+REC-04,Compare ML models against simple benchmarks,Model complexity must demonstrate measurable predictive value,Notebook 04,High
+REC-05,Estimate retained reservations separately,Not all existing bookings will become occupied rooms,Notebooks 03 and 04,High
+REC-06,Preserve duplicate sensitivity scenarios,Reservation identity uncertainty materially affects demand,Notebooks 03 and 04,High
+REC-07,Require manager-provided room capacity,Observed historical demand maxima do not establish inventory,Notebook 05 and application,High
+REC-08,Evaluate multiple price elasticity assumptions,Observed ADR associations do not establish causal price response,Notebook 05,High
+REC-09,Separate committed and incremental revenue,New prices should not be applied to previously committed bookings,Notebook 05,High
+REC-10,"Display occupancy, revenue and recommendation sensitivity",Managers need to understand trade-offs and uncertainty,Application,High
+REC-11,"Validate positive, negative and boundary user inputs",Invalid inputs could generate misleading recommendations,Application,High
+REC-12,Require manager review before implementing recommendations,PriceSense supports rather than replaces human decisions,Application,High
+REC-13,Disclose historical data age and limitations,Historical booking patterns may not generalize to current markets,Application and final report,High
+REC-14,Consider alternative decision horizons in future work,A 14-day horizon may offer different forecasting and pricing trade-offs,Future enhancement,Medium

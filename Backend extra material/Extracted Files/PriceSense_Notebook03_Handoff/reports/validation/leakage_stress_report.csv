@@ -1,0 +1,25 @@
+Scenario,Stay Date,Decision Date,Stress Test,Modified Records or Fields,All Predictors Unchanged,Changed Predictor Count,Changed Predictors,Availability Unchanged,Result
+Primary,2016-06-25,2016-05-26,Unavailable historical outcomes,477,True,0,,True,PASS
+Primary,2016-06-25,2016-05-26,Unavailable historical ADR,29960,True,0,,True,PASS
+Primary,2016-06-25,2016-05-26,Injected retrospective labels,3,True,0,,True,PASS
+Primary,2016-06-25,2016-05-26,Combined future-information perturbation,30440,True,0,,True,PASS
+Primary,2016-12-25,2016-11-25,Unavailable historical outcomes,300,True,0,,True,PASS
+Primary,2016-12-25,2016-11-25,Unavailable historical ADR,17314,True,0,,True,PASS
+Primary,2016-12-25,2016-11-25,Injected retrospective labels,3,True,0,,True,PASS
+Primary,2016-12-25,2016-11-25,Combined future-information perturbation,17617,True,0,,True,PASS
+Primary,2017-02-15,2017-01-16,Unavailable historical outcomes,241,True,0,,True,PASS
+Primary,2017-02-15,2017-01-16,Unavailable historical ADR,14996,True,0,,True,PASS
+Primary,2017-02-15,2017-01-16,Injected retrospective labels,3,True,0,,True,PASS
+Primary,2017-02-15,2017-01-16,Combined future-information perturbation,15240,True,0,,True,PASS
+Deduplicated,2016-06-25,2016-05-26,Unavailable historical outcomes,477,True,0,,True,PASS
+Deduplicated,2016-06-25,2016-05-26,Unavailable historical ADR,24909,True,0,,True,PASS
+Deduplicated,2016-06-25,2016-05-26,Injected retrospective labels,3,True,0,,True,PASS
+Deduplicated,2016-06-25,2016-05-26,Combined future-information perturbation,25389,True,0,,True,PASS
+Deduplicated,2016-12-25,2016-11-25,Unavailable historical outcomes,300,True,0,,True,PASS
+Deduplicated,2016-12-25,2016-11-25,Unavailable historical ADR,14566,True,0,,True,PASS
+Deduplicated,2016-12-25,2016-11-25,Injected retrospective labels,3,True,0,,True,PASS
+Deduplicated,2016-12-25,2016-11-25,Combined future-information perturbation,14869,True,0,,True,PASS
+Deduplicated,2017-02-15,2017-01-16,Unavailable historical outcomes,241,True,0,,True,PASS
+Deduplicated,2017-02-15,2017-01-16,Unavailable historical ADR,12549,True,0,,True,PASS
+Deduplicated,2017-02-15,2017-01-16,Injected retrospective labels,3,True,0,,True,PASS
+Deduplicated,2017-02-15,2017-01-16,Combined future-information perturbation,12793,True,0,,True,PASS

@@ -1,0 +1,27 @@
+{
+  "policy_version": "1.0",
+  "selection_population": "Provisional training decision dates only",
+  "policy_development_cutoff": "2017-01-28",
+  "forecast_horizon_days": 30,
+  "demand_reporting_lag_days": 45,
+  "demand_window_lengths_days": [
+    7,
+    30
+  ],
+  "require_complete_demand_windows": true,
+  "minimum_joint_availability_pct": 95.0,
+  "demand_sensitivity_lags": [
+    30,
+    60
+  ],
+  "adr_lookback_days": 30,
+  "retention_lookback_days": 90,
+  "minimum_retention_dates": 14,
+  "minimum_historical_booked_rooms": 100,
+  "outcome_maturity_required": true,
+  "missing_information_as_zero": false,
+  "selected_available_training_dates": 412,
+  "selected_joint_availability_pct": 95.59164733178655,
+  "temporal_purging_required": true,
+  "predictive_performance_validated": false
+}

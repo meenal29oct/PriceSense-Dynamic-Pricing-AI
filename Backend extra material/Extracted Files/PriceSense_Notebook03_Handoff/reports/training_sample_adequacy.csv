@@ -1,0 +1,9 @@
+Diagnostic,Value
+Initial training observations,358.0
+Approved predictors,9.0
+Observations per predictor,39.77777777777778
+Observations per linear coefficient including intercept,35.8
+Training calendar span in days,377.0
+Training calendar coverage percentage,94.9602122015915
+Validation selection observations,56.0
+Final refit observations,468.0

@@ -1,0 +1,8 @@
+lag_days,Training_Decision_Dates,Seven_Day_Complete,Thirty_Day_Complete,Both_Windows_Complete,Joint_Availability_Pct,Most_Recent_History_Age_Days,Oldest_30_Day_History_Age_Days
+0,431,0,0,0,0.0,0,29
+7,431,11,11,11,2.5522041763341066,7,36
+14,431,117,117,117,27.1461716937355,14,43
+21,431,219,219,219,50.81206496519721,21,50
+30,431,360,360,360,83.52668213457076,30,59
+45,431,412,412,412,95.59164733178655,45,74
+60,431,431,431,431,100.0,60,89

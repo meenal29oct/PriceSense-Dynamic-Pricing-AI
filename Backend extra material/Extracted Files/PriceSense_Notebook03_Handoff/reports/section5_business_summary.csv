@@ -1,0 +1,17 @@
+Business Metric,Result,Interpretation
+Candidate supervised observations,616,All candidate stay dates preserved
+Approved forecasting predictors,9,Strict predictor allowlist
+Forecasting target,actual_new_occupied_rooms,Incremental realized room nights
+Valid target observations,616,Before temporal purging
+Actual incremental occupied rooms,31840,Retrospective target total
+Actual retained rooms,83170,Retrospective outcome
+Actual total realized rooms,115010,Retained plus incremental realized demand
+Available retention estimates,616,Decision-time retention estimates
+Mature training retention evaluation dates,377,Training diagnostics only
+Training retention MAE,10.5996,Preliminary retention diagnostic
+Training retention RMSE,13.6874,Preliminary retention diagnostic
+Preliminary model-eligible observations,597,Feature and target validity only
+Analytical validation,24/24,Target and retention consistency
+Controlled edge-case validation,16/16,Positive and negative retention scenarios
+Temporal purging completed,False,Required in Section 6
+Model readiness,False,Additional eligibility checks remain mandatory

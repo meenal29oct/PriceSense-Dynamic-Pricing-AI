@@ -1,0 +1,2 @@
+Benchmark,Evaluation_Window,Prediction_Coverage,Evaluation_Dates,MAE,RMSE,WAPE,Mean_Bias,Mean_Actual,Mean_Predicted
+Historical weighted retention,Provisional training only,0.8654292343387471,373,10.520534926866851,13.893826308877058,0.08005221394780367,0.9955930441276304,131.42091152815013,132.41650457227777

@@ -1,0 +1,7 @@
+Reconciliation,Stay_Dates_Checked,Matching_Dates,Mismatched_Dates,Maximum_Absolute_Difference,Result
+primary_demand_difference,616,616,0,0,PASS
+deduplicated_demand_difference,616,616,0,0,PASS
+demand_composition_difference,616,616,0,0,PASS
+benchmark_target_difference,616,616,0,0,PASS
+retention_target_difference,616,616,0,0,PASS
+rooms_on_books_difference,616,616,0,0,PASS

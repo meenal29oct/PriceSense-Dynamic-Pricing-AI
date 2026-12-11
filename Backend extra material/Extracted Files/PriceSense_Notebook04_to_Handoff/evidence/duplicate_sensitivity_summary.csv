@@ -1,0 +1,11 @@
+Metric,Value
+Common held-out dates,93.0
+Primary refit observations,468.0
+Alternative refit observations,468.0
+Primary mean forecast,39.497569920895806
+Alternative mean forecast,40.671764150941215
+Mean forecast change (%),2.9728265115981536
+Mean absolute forecast difference,8.668246505613672
+Maximum absolute forecast difference,27.62911098365454
+Primary test MAE,8.153292350039845
+Alternative test MAE,12.689492606880652

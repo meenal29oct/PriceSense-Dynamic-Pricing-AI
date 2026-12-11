@@ -1,0 +1,4 @@
+Analysis,Observations,Pearson_Correlation,Spearman_Correlation,Status,Total_Groups,Eligible_Groups,Excluded_Observations
+Within calendar year-month,736,0.2520799289151092,0.2235650352058379,Calculated,25,25,0
+Within year-month and weekday,731,0.24472869613556986,0.21970863749408845,Calculated,173,168,5
+Training - Within year-month and weekday,421,0.3239904733461722,0.26580725594279564,Calculated,105,97,10

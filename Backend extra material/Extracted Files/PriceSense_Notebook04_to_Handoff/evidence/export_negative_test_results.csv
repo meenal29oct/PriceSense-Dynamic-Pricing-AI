@@ -1,0 +1,35 @@
+Test ID,Test,Category,Input Rejected,Expected Message Matched,Observed Message,Model Prediction Called,Result
+EXPORT-NEG-001,Non-DataFrame input,Input structure,True,True,Forecasting inputs must be a pandas DataFrame.,False,PASS
+EXPORT-NEG-002,Empty forecasting population,Input structure,True,True,At least one forecasting observation is required.,False,PASS
+EXPORT-NEG-003,Missing required predictor,Input structure,True,True,Missing predictors: ['rooms_on_books'],False,PASS
+EXPORT-NEG-004,Unexpected predictor,Input structure,True,True,Unexpected predictors: ['unexpected_feature'],False,PASS
+EXPORT-NEG-005,Realized target supplied as predictor,Leakage protection,True,True,Unexpected predictors: ['actual_new_occupied_rooms'],False,PASS
+EXPORT-NEG-006,Duplicate predictor name,Input structure,True,True,Duplicate predictor names are not allowed.,False,PASS
+EXPORT-NEG-007,Missing booking value,Data quality,True,True,Missing forecasting values are not allowed.,False,PASS
+EXPORT-NEG-008,Positive infinity,Data quality,True,True,Forecasting inputs must be finite.,False,PASS
+EXPORT-NEG-009,Negative infinity,Data quality,True,True,Forecasting inputs must be finite.,False,PASS
+EXPORT-NEG-010,Nonnumeric booking value,Data quality,True,True,rooms_on_books must contain numeric values.,False,PASS
+EXPORT-NEG-011,Numeric string supplied as booking count,Data quality,True,True,rooms_on_books must contain numeric values.,False,PASS
+EXPORT-NEG-012,Boolean booking count,Data quality,True,True,rooms_on_books cannot contain Boolean values.,False,PASS
+EXPORT-NEG-013,Complex historical demand,Data quality,True,True,historical_demand_7d must contain real numeric values.,False,PASS
+EXPORT-NEG-014,Negative booking count,Business domain,True,True,rooms_on_books cannot be negative.,False,PASS
+EXPORT-NEG-015,Fractional booking count,Business domain,True,True,Rooms on books must be a whole number.,False,PASS
+EXPORT-NEG-016,Negative seven-day historical demand,Business domain,True,True,historical_demand_7d cannot be negative.,False,PASS
+EXPORT-NEG-017,Negative thirty-day historical demand,Business domain,True,True,historical_demand_30d cannot be negative.,False,PASS
+EXPORT-NEG-018,Zero historical ADR,Business domain,True,True,Historical ADR must be greater than zero.,False,PASS
+EXPORT-NEG-019,Negative historical ADR,Business domain,True,True,Historical ADR must be greater than zero.,False,PASS
+EXPORT-NEG-020,Retention below zero,Business domain,True,True,Historical retention rate must be between 0 and 1.,False,PASS
+EXPORT-NEG-021,Retention above one,Business domain,True,True,Historical retention rate must be between 0 and 1.,False,PASS
+EXPORT-NEG-022,Invalid lower weekday boundary,Calendar domain,True,True,day_of_week must be between 0 and 6.,False,PASS
+EXPORT-NEG-023,Invalid upper weekday boundary,Calendar domain,True,True,day_of_week must be between 0 and 6.,False,PASS
+EXPORT-NEG-024,Fractional weekday,Calendar domain,True,True,day_of_week must contain integer values.,False,PASS
+EXPORT-NEG-025,Invalid lower month boundary,Calendar domain,True,True,month must be between 1 and 12.,False,PASS
+EXPORT-NEG-026,Invalid upper month boundary,Calendar domain,True,True,month must be between 1 and 12.,False,PASS
+EXPORT-NEG-027,Fractional month,Calendar domain,True,True,month must contain integer values.,False,PASS
+EXPORT-NEG-028,Invalid weekend indicator,Calendar domain,True,True,is_weekend must be between 0 and 1.,False,PASS
+EXPORT-NEG-029,Fractional weekend indicator,Calendar domain,True,True,is_weekend must contain integer values.,False,PASS
+EXPORT-NEG-030,Inconsistent weekend indicator,Calendar consistency,True,True,Weekend indicator is inconsistent with day_of_week.,False,PASS
+EXPORT-NEG-031,Invalid lower day-of-year boundary,Calendar domain,True,True,day_of_year must be between 1 and 366.,False,PASS
+EXPORT-NEG-032,Invalid upper day-of-year boundary,Calendar domain,True,True,day_of_year must be between 1 and 366.,False,PASS
+EXPORT-NEG-033,Fractional day of year,Calendar domain,True,True,day_of_year must contain integer values.,False,PASS
+EXPORT-NEG-034,Batch containing one invalid observation,Batch validation,True,True,rooms_on_books cannot be negative.,False,PASS

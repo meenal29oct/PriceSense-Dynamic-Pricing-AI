@@ -1,0 +1,21 @@
+{
+  "primary_policy": "Preserve potential duplicate reservations",
+  "alternative_policy": "Exclude duplicate_beyond_first_flag records",
+  "ground_truth_duplicate_identity_available": false,
+  "alternative_treated_as_ground_truth": false,
+  "forecast_horizon_days": 30,
+  "demand_reporting_lag_days": 45,
+  "scenario_specific_lag_optimization": false,
+  "historical_outcomes_reconstructed": true,
+  "historical_maturity_recalculated": true,
+  "historical_predictors_recalculated": true,
+  "forecasting_targets_recalculated": true,
+  "retention_estimates_recalculated": true,
+  "temporal_eligibility_recalculated": true,
+  "chronological_boundaries_preserved": true,
+  "primary_scenario_preserved": true,
+  "comparison_population": "Common eligible final refit development dates",
+  "held_out_test_outcomes_used_for_statistical_comparison": false,
+  "model_performance_sensitivity_completed": false,
+  "pricing_recommendation_sensitivity_completed": false
+}

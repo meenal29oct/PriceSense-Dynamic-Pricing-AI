@@ -1,0 +1,25 @@
+Test ID,Description,Result
+FE-TGT-001,All candidate dates preserved,PASS
+FE-TGT-002,Candidate stay dates are unique,PASS
+FE-TGT-003,Target source reconciles with Notebook 02,PASS
+FE-TGT-004,Actual count quantities are finite,PASS
+FE-TGT-005,Actual count quantities are nonnegative,PASS
+FE-TGT-006,Actual count quantities are integers,PASS
+FE-TGT-007,Existing reservation accounting identity holds,PASS
+FE-TGT-008,Realized demand accounting identity holds,PASS
+FE-TGT-009,Actual retained rooms do not exceed rooms on books,PASS
+FE-TGT-010,All target availability dates are present,PASS
+FE-TGT-011,Target availability is not before stay date,PASS
+FE-TGT-012,Target availability follows decision date,PASS
+FE-TGT-013,Estimated retained rooms are nonnegative,PASS
+FE-TGT-014,Estimated retained rooms do not exceed rooms on books,PASS
+FE-TGT-015,Estimated retention accounting identity holds,PASS
+FE-TGT-016,Actual future outcomes do not affect retention formula,PASS
+FE-TGT-017,All nine approved predictors remain unchanged,PASS
+FE-TGT-018,Forecasting target is excluded from model predictors,PASS
+FE-TGT-019,Actual retention outcomes excluded from model predictors,PASS
+FE-TGT-020,Target availability metadata excluded from predictors,PASS
+FE-TGT-021,All candidate targets satisfy validity requirements,PASS
+FE-TGT-022,Preliminary eligibility reconciles with feature completeness,PASS
+FE-TGT-023,Retention diagnostics use training dates only,PASS
+FE-TGT-024,Retention diagnostics exclude immature outcomes,PASS

@@ -1,0 +1,8 @@
+Quality Check,Affected Records,Percentage (%)
+Invalid arrival dates,37,0.102
+Invalid booking outcomes,0,0.0
+Invalid lead times,0,0.0
+Invalid room prices,0,0.0
+Zero room prices,545,1.5024
+Duplicate booking identifiers,0,0.0
+Missing booking identifiers,0,0.0

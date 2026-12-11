@@ -1,0 +1,14 @@
+Dataset,Rows,Columns,Purpose,Model_Ready
+city_hotel_cleaned_reservations,79330,105,Validated reservation-level source,False
+realized_room_nights_primary,135153,9,Full primary realized room-night history,False
+realized_room_nights_deduplicated,111829,9,Alternative duplicate sensitivity history,False
+full_booking_snapshots,236256,21,Full reconstructed booking cohorts and outcome dates,False
+daily_realized_demand,799,28,Full retrospective daily demand calendar,False
+daily_eda_population,736,28,Coverage-restricted exploratory population,False
+daily_candidate_population,616,28,Provisional modeling calendar and retrospective demand,False
+daily_primary_snapshot_summary,616,21,Primary candidate booking snapshot outcomes,False
+daily_deduplicated_snapshot_summary,616,8,Alternative candidate booking snapshot outcomes,False
+preliminary_benchmark_source,616,10,Historical benchmark reference observations,False
+preliminary_benchmark_predictions,616,12,Preliminary incremental demand predictions,False
+preliminary_retention_predictions,616,10,Preliminary retained-room predictions,False
+daily_cross_section_reconciliation,616,25,Date-level analytical consistency audit,False

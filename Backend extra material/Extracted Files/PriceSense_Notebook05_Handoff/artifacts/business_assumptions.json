@@ -1,0 +1,75 @@
+{
+  "project": "PriceSense - Dynamic Pricing AI",
+  "schema_version": "1.0.0",
+  "hotel_scope": "City Hotel",
+  "forecast_horizon_days": 30,
+  "reporting_lag_days": 45,
+  "default_assumptions": {
+    "hotel_capacity": 250,
+    "price_elasticity": -1.5,
+    "minimum_price_multiplier": 0.8,
+    "maximum_price_multiplier": 1.2,
+    "price_increment": 1.0
+  },
+  "reference_price_policy": "date_specific_historical_adr_30d",
+  "retention_policy": "date_specific_historical_retention_rate",
+  "optimization_objective": "maximize_expected_incremental_room_revenue",
+  "currency_label": "Source currency units",
+  "elasticity_sensitivity_values": [
+    -0.5,
+    -1.0,
+    -1.5,
+    -2.0
+  ],
+  "capacity_sensitivity_values": [
+    230,
+    250,
+    275,
+    300
+  ],
+  "max_candidate_prices": 10001,
+  "historical_reference_observations": 468,
+  "historical_reference_evidence": {
+    "median_rooms_on_books": 168.5,
+    "p95_rooms_on_books": 219.64999999999998,
+    "maximum_rooms_on_books": 230.0,
+    "median_historical_adr": 88.4,
+    "median_historical_retention": 0.8048188645426473
+  },
+  "actual_hotel_capacity_verified": false,
+  "causal_price_elasticity_estimated": false,
+  "reference_price_is_observed_current_offer": false,
+  "existing_reservations_repriced": false,
+  "profit_optimization_claimed": false,
+  "realized_revenue_impact_claimed": false,
+  "automatic_price_execution_authorized": false,
+  "human_pricing_review_required": true,
+  "held_out_outcomes_used_for_configuration": false,
+  "configuration_status": "validated_and_frozen_for_pricing_evaluation",
+  "business_assumption_stress_testing_complete": true,
+  "default_configuration_frozen": true,
+  "user_scenario_configuration_permitted": true,
+  "held_out_parameter_tuning_permitted": false,
+  "candidate_grid_size_policy": "Conservative upper-bound validation before candidate generation.",
+  "stress_testing_summary": {
+    "positive_boundary_tests": 18,
+    "negative_assumption_tests": 26,
+    "numerical_safety_tests": 12,
+    "combined_sensitivity_configurations": 16,
+    "total_test_scenarios": 72,
+    "total_passed_scenarios": 72,
+    "final_validation_checks": 25
+  },
+  "remaining_pricing_engine_requirements": [
+    "Reference price and baseline demand generation",
+    "Expected retained reservations",
+    "Available inventory calculation",
+    "Capacity conflict handling",
+    "Numerically safe elasticity calculations",
+    "Candidate price generation",
+    "Capacity-constrained revenue optimization",
+    "Recommendation interpretation",
+    "Sensitivity and uncertainty analysis",
+    "End-to-end application testing"
+  ]
+}

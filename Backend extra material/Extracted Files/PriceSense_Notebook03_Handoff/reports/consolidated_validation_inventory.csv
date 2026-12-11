@@ -1,0 +1,18 @@
+Validation Report,Passed,Total
+setup_validation_report,21,21
+maturity_validation_report,19,19
+maturity_edge_validation_report,14,14
+feature_construction_validation_report,27,27
+feature_edge_validation_report,13,13
+target_validation_report,24,24
+target_edge_validation_report,16,16
+temporal_validation_report,30,30
+temporal_edge_validation_report,23,23
+feature_quality_validation_report,28,28
+feature_quality_edge_validation_report,17,17
+duplicate_validation_report,33,33
+duplicate_edge_validation_report,13,13
+final_integrity_report,96,96
+leakage_stress_report,24,24
+boundary_control_report,14,14
+business_input_stress_report,31,31

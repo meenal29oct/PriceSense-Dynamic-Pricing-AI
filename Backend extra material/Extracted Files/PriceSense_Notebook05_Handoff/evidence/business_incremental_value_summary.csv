@@ -1,0 +1,7 @@
+Population,Demand Scenario,Best Rule-Based Strategy,Best Rule-Based Revenue,PriceSense Revenue,Incremental Optimization Value,Incremental Optimization Value (%),Interpretation
+Development,lower,Uniform 20% discount,331838.8190024944,331838.8190024944,0.0,0.0,PriceSense matches the strongest rule-based pricing strategy.
+Development,baseline,Uniform 20% discount,454393.5974269171,454393.5974269171,0.0,0.0,PriceSense matches the strongest rule-based pricing strategy.
+Development,upper,Uniform 20% discount,629445.1209174155,629445.1209174155,0.0,0.0,PriceSense matches the strongest rule-based pricing strategy.
+Evaluation,lower,Uniform 20% discount,340628.8287279125,340628.8287279125,0.0,0.0,PriceSense matches the strongest rule-based pricing strategy.
+Evaluation,baseline,Uniform 20% discount,509284.19949951326,509284.19949951326,0.0,0.0,PriceSense matches the strongest rule-based pricing strategy.
+Evaluation,upper,Uniform 10% discount,707973.9544811137,694012.5115393454,-13961.442941768328,-1.9720277636485806,The strongest rule-based strategy produces higher revenue in this demand scenario.

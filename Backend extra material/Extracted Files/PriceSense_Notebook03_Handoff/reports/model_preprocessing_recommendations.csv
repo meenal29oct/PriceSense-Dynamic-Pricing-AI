@@ -1,0 +1,11 @@
+Area,Recommendation,Implementation Requirement
+Missing predictors,Exclude using approved eligibility policy,Do not impute unavailable historical information without a separately justified policy
+Numerical scaling,Optional for ordinary Linear Regression; not required for Random Forest,Any selected scaler must be fitted on the appropriate training population only
+Correlated predictors,Preserve approved feature contract pending review,Interpret coefficients and feature importance cautiously
+Unusual feature observations,Preserve valid observations,No automatic clipping or winsorization
+Calendar features,Preserve approved numerical representation,Acknowledge ordinal and cyclical encoding limitations
+Linear Regression,Evaluate as an interpretable forecasting baseline,"Inspect residuals, numerical stability and negative prediction frequency"
+Random Forest,Evaluate constrained model complexity,Limit tree depth and require reasonable leaf sizes; avoid broad hyperparameter searches
+Forecast nonnegativity,Evaluate a common nonnegative prediction policy,Report raw negative prediction frequency and apply the same documented policy during validation and test
+Model selection,Compare models and historical benchmarks,Use the same eligible validation dates and consistent evaluation metrics
+Test evaluation,Freeze model and preprocessing before test evaluation,Do not revise model selection after inspecting test results

@@ -1,0 +1,5 @@
+Stage,Fitting or Selection Cutoff,Candidate Dates,Preliminary Eligible,Feature or Target Exclusions,Temporal Exclusions,Final Eligible,Eligibility Pct
+Initial training,2017-01-29,431,412,19,54,358,83.06264501160094
+Validation selection,2017-05-01,92,92,0,36,56,60.86956521739131
+Final refit,2017-05-01,523,504,19,36,468,89.48374760994264
+Held-out test evaluation,,93,93,0,0,93,100.0

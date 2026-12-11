@@ -1,0 +1,21 @@
+{
+  "user_inputs": {
+    "stay_date": "2017-05-31",
+    "rooms_on_books": 200,
+    "historical_demand_7d": 206.85714285714286,
+    "historical_demand_30d": 197.13333333333333,
+    "historical_adr_30d": 117.0,
+    "historical_retention_rate": 0.8437854603222634
+  },
+  "business_assumptions": {
+    "hotel_capacity": 250,
+    "price_elasticity": -1.5,
+    "minimum_price_multiplier": 0.8,
+    "maximum_price_multiplier": 1.2,
+    "price_increment": 1.0
+  },
+  "expected_decision_status": "Conditional recommendation with warnings",
+  "expected_recommended_action": "Decrease price",
+  "expected_reference_price": 117.0,
+  "expected_recommended_price": 93.60000000000001
+}

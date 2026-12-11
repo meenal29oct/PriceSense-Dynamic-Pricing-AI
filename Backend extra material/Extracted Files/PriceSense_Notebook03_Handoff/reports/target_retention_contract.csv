@@ -1,0 +1,8 @@
+Field,Business Role,Definition,Information Classification,Approved ML Predictor
+actual_new_occupied_rooms,Forecasting target,Realized room-night proxy from reservations made after decision cutoff,Retrospective outcome,False
+rooms_on_books,Forecasting predictor,Reservations active at the pricing decision cutoff,Reconstructed decision-time information,True
+historical_retention_rate,Forecasting predictor,Weighted retention rate from eligible mature cohorts,Decision-time historical estimate,True
+estimated_retained_rooms,Pricing simulation input,Rooms on books multiplied by historical retention rate,Decision-time derived estimate,False
+actual_retained_rooms,Retrospective evaluation outcome,Reservations active at cutoff that subsequently complete,Retrospective outcome,False
+actual_total_realized_rooms,Retrospective evaluation outcome,Actual retained rooms plus incremental occupied rooms,Retrospective outcome,False
+target_outcome_available_date,Temporal eligibility metadata,Conservative cohort outcome availability date,Outcome maturity metadata,False

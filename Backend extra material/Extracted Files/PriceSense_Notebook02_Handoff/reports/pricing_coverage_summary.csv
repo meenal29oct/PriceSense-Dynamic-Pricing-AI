@@ -1,0 +1,8 @@
+Metric,Value
+Retrospective EDA dates,736.0
+Dates with valid historical ADR,736.0
+Excluded daily pricing observations,0.0
+Provisional training pricing dates,431.0
+Recorded room nights within EDA window,130858.0
+Room nights with eligible ADR,129324.0
+Room-night ADR coverage (%),98.82773693622094

@@ -1,0 +1,15 @@
+Test ID,Scenario,Description,Result,Details
+Primary-CONTROL-01,Primary,Eligible demand increase changes both historical means by 10,PASS,"[[10.0, 10.0]]"
+Primary-CONTROL-02,Primary,Eligible ADR increase changes historical median by 10,PASS,10.0
+Primary-CONTROL-03,Primary,Eligible retained-room changes affect retention estimate,PASS,
+Primary-CONTROL-04,Primary,Current rooms-on-books increase enters predictor matrix,PASS,
+Primary-BOUNDARY-01,Primary,Historical outcome available on cutoff date is included,PASS,
+Primary-BOUNDARY-02,Primary,Outcome available one day after cutoff is excluded,PASS,
+Primary-BOUNDARY-03,Primary,Incomplete historical windows identify unavailable predictors,PASS,
+Deduplicated-CONTROL-01,Deduplicated,Eligible demand increase changes both historical means by 10,PASS,"[[10.0, 10.0]]"
+Deduplicated-CONTROL-02,Deduplicated,Eligible ADR increase changes historical median by 10,PASS,10.0
+Deduplicated-CONTROL-03,Deduplicated,Eligible retained-room changes affect retention estimate,PASS,
+Deduplicated-CONTROL-04,Deduplicated,Current rooms-on-books increase enters predictor matrix,PASS,
+Deduplicated-BOUNDARY-01,Deduplicated,Historical outcome available on cutoff date is included,PASS,
+Deduplicated-BOUNDARY-02,Deduplicated,Outcome available one day after cutoff is excluded,PASS,
+Deduplicated-BOUNDARY-03,Deduplicated,Incomplete historical windows identify unavailable predictors,PASS,

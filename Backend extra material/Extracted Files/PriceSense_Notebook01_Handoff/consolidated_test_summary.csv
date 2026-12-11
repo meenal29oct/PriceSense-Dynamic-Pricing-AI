@@ -1,0 +1,11 @@
+Test Section,Total_Tests,Passed_Tests,Failed_Tests
+Section 10 - Cleaning eligibility,18,18,0
+Section 11 - Business impact,10,10,0
+Section 12 - Cutoff classification,10,10,0
+Section 12 - Feature validation,10,10,0
+Section 12 - Leakage and coverage,15,15,0
+Section 13 - Supplementary dataset,10,10,0
+Section 14 - Edge cases,36,36,0
+Section 14 - Stress testing,3,3,0
+Section 8 - Date reconstruction,7,7,0
+Section 9 - Data quality,8,8,0

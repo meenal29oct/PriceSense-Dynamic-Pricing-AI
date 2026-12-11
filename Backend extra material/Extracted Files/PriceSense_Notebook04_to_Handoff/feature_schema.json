@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "predictor_count": 9,
+  "predictor_order": [
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "day_of_year",
+    "rooms_on_books",
+    "historical_demand_7d",
+    "historical_demand_30d",
+    "historical_adr_30d",
+    "historical_retention_rate"
+  ],
+  "target_column": "actual_new_occupied_rooms",
+  "target_allowed_as_predictor": false,
+  "missing_values_allowed": false,
+  "infinite_values_allowed": false,
+  "boolean_values_allowed": false,
+  "complex_values_allowed": false,
+  "numeric_strings_allowed": false,
+  "unexpected_predictors_allowed": false,
+  "duplicate_predictor_names_allowed": false,
+  "calendar_features_derived_from_stay_date": true,
+  "predictors": {
+    "day_of_week": {
+      "description": "Day of week of the intended stay date.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "source": "Stay date",
+      "available_at_decision": true
+    },
+    "month": {
+      "description": "Calendar month of the intended stay date.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "source": "Stay date",
+      "available_at_decision": true
+    },
+    "is_weekend": {
+      "description": "Weekend indicator derived from stay weekday.",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "source": "Stay date",
+      "available_at_decision": true,
+      "boolean_values_allowed": true
+    },
+    "day_of_year": {
+      "description": "Calendar day number of the intended stay date.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 366,
+      "source": "Stay date",
+      "available_at_decision": true
+    },
+    "rooms_on_books": {
+      "description": "Existing rooms booked at the decision cutoff.",
+      "type": "integer",
+      "minimum": 0,
+      "source": "Decision-time reservation snapshot",
+      "available_at_decision": true
+    },
+    "historical_demand_7d": {
+      "description": "Seven-day historical occupied-room demand indicator.",
+      "type": "number",
+      "minimum": 0,
+      "source": "Maturity-eligible historical observations",
+      "available_at_decision": true
+    },
+    "historical_demand_30d": {
+      "description": "Thirty-day historical occupied-room demand indicator.",
+      "type": "number",
+      "minimum": 0,
+      "source": "Maturity-eligible historical observations",
+      "available_at_decision": true
+    },
+    "historical_adr_30d": {
+      "description": "Thirty-day historical average daily rate.",
+      "type": "number",
+      "exclusive_minimum": 0,
+      "source": "Maturity-eligible historical observations",
+      "available_at_decision": true,
+      "represents_proposed_future_price": false
+    },
+    "historical_retention_rate": {
+      "description": "Historical reservation retention indicator.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "source": "Maturity-eligible historical observations",
+      "available_at_decision": true
+    }
+  },
+  "boolean_allowed_features": [
+    "is_weekend"
+  ],
+  "boolean_validation_rule": "Boolean values are rejected for all predictors except is_weekend, where they must remain consistent with day_of_week."
+}

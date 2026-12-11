@@ -1,0 +1,24 @@
+File,Artifact Type,Records,Columns,Size (MB),SHA256
+primary_cleaned_reservations.parquet,Reservation dataset,119390.0,105.0,3.2132,3f85f4889277690366dbad3b7e2e0a9ad12a2a78bef9097c5cc034df023d0fa6
+city_hotel_cleaned_reservations.parquet,Reservation dataset,79330.0,105.0,2.0136,b03a93fd6377df749bda4b7240641123301d146b4a523e052d7d65ba38956390
+supplementary_reservations.parquet,Supplementary dataset,36275.0,30.0,0.7737,adaa3ab44cee6953965a23aa6fac4ca0040011a49a1e910243b4691df4adf633
+primary_data_dictionary.csv,Documentation or audit report,105.0,8.0,0.0143,0f3b299f3ed548d5181225bc997d95a3b5f11f889d40b7911c6fdbb46037d4ca
+cleaning_decision_register.csv,Documentation or audit report,16.0,3.0,0.0014,a6f42a86980d9591cd78a8a424fea8627ec0b42a788ea06ce28fd58029495bca
+business_risk_register.csv,Documentation or audit report,10.0,7.0,0.0024,38e65359e3257d0a216f2c27c369b3bf8c6f6577b2a24372c708847cd6fceb00
+business_impact_summary.csv,Documentation or audit report,5.0,7.0,0.0006,cf1d650097eada9c4e98c69b6ac8462c2499bcf7f650507ddab2604f2e91b1f1
+city_eligibility_summary.csv,Documentation or audit report,10.0,5.0,0.0006,fb64aa52dec84adfcebc46a07577ccda5d01e62d576bc8d94f6b8da78fe0a239
+duplicate_impact_summary.csv,Documentation or audit report,2.0,11.0,0.0004,90bcb5bd4e20023df0887190ecba9a47d2a17fbb815ff9099c6e062503376e88
+checkout_impact_summary.csv,Documentation or audit report,2.0,6.0,0.0002,9dde4ea5a759e625cbbce9354e62969d727f961873edd25554ed11e23517fd82
+leakage_assessment.csv,Documentation or audit report,32.0,3.0,0.0029,83ee1dcfd2380e2897147aab832bcedd073e31d2373bd17f76f77523d404b509
+forecast_feature_contract.csv,Documentation or audit report,9.0,4.0,0.0014,9c5c8fede8d4f2fd699fe6256bac27dfba8cdca82fe2b101103cd5cf0865362d
+historical_coverage_summary.csv,Documentation or audit report,5.0,4.0,0.0002,e40c3aa1f892bc6ded2b7f92a6bb336c44f7cfd6955ea3d3dd9e01647c800528
+chronological_split_summary.csv,Documentation or audit report,3.0,5.0,0.0002,bf1ece31bf3942618cca2d09fbe194e0d475dbcdfa2656cb09a991012f7ad2f2
+dataset_comparison.csv,Documentation or audit report,14.0,3.0,0.0008,ed1beecd8676cee6ee3699525eda08ecda8d0e9f2be12d7afc7b123337df3d5d
+secondary_quality_summary.csv,Documentation or audit report,7.0,3.0,0.0002,84a49409bf621a64f91d01a3bd87ae62b9d9cdec33aa5df1bb4eb82e6c409154
+secondary_cancellation_summary.csv,Documentation or audit report,6.0,2.0,0.0002,9686e29f840b0bc7d8bbecc817873e3d3712d5e1a81ff755ece498b899e53c24
+secondary_lead_time_summary.csv,Documentation or audit report,6.0,4.0,0.0003,ea4297347dd7387ffe2ffae623f1d392217ad9b3abe4b75179c2397b41e649d5
+consolidated_test_report.csv,Testing evidence,127.0,20.0,0.0154,13ffc5f9a3442158e27eeb38d8f31c301b0ac20701fadf854a5f3947d5241e93
+consolidated_test_summary.csv,Testing summary,10.0,4.0,0.0004,7a093e40ec6441b3dd5fd1a4744818a65419595ed7eafc930b2ae8e7ac8b7268
+stress_test_report.csv,Performance testing,3.0,11.0,0.0005,0939411dfb1a3a0652e42a3d329137c7176fdd48c14f13b65302d1b2a30240a9
+project_configuration.json,Project configuration,,,0.0042,d24a42b2e26ecddf7e0b507b591971d5e06f19742cad6c2166dbeb207b7cb732
+export_validation_report.csv,Export testing evidence,16.0,4.0,0.0009,02425d5ce21be2ddbe6d3a3d4159748142b46c43791c80f4ea62bbc181bb46fe

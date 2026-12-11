@@ -1,0 +1,36 @@
+Check ID,Description,Result
+EXPORT-001,Section 12 complete,PASS
+EXPORT-002,All integrated stress tests passed,PASS
+EXPORT-003,All final integrated validations passed,PASS
+EXPORT-004,All forecasting artifacts copied,PASS
+EXPORT-005,Forecasting artifact checksums match,PASS
+EXPORT-006,Standalone pricing module exists,PASS
+EXPORT-007,Standalone Python syntax validated,PASS
+EXPORT-008,Frozen model bytes preserved,PASS
+EXPORT-009,Frozen business configuration preserved,PASS
+EXPORT-010,Approved runtime functions extracted,PASS
+EXPORT-011,Corrected benchmark policy preserved,PASS
+EXPORT-012,Application input schema exported,PASS
+EXPORT-013,Six required user inputs preserved,PASS
+EXPORT-014,Eleven application input fields preserved,PASS
+EXPORT-015,Pinned runtime requirements exported,PASS
+EXPORT-016,Python runtime version recorded,PASS
+EXPORT-017,185 historical verification fixtures exported,PASS
+EXPORT-018,92 development verification fixtures,PASS
+EXPORT-019,93 evaluation verification fixtures,PASS
+EXPORT-020,Realized target excluded from fixtures,PASS
+EXPORT-021,Representative application request exported,PASS
+EXPORT-022,Original forecasting reference fixture preserved,PASS
+EXPORT-023,All application evidence reports exported,PASS
+EXPORT-024,Backend documentation exported,PASS
+EXPORT-025,Runtime integrity manifest exported,PASS
+EXPORT-026,All runtime artifact integrity checks passed,PASS
+EXPORT-027,Fresh-process standalone import passed,PASS
+EXPORT-028,Standalone representative pricing decision passed,PASS
+EXPORT-029,Runtime does not use notebook execution history,PASS
+EXPORT-030,Runtime does not reference Colab paths,PASS
+EXPORT-031,Human pricing review remains mandatory,PASS
+EXPORT-032,Automatic price execution remains unauthorized,PASS
+EXPORT-033,Original forecasting model unchanged,PASS
+EXPORT-034,Original business configuration verified,PASS
+EXPORT-035,Original forecasting artifacts verified,PASS

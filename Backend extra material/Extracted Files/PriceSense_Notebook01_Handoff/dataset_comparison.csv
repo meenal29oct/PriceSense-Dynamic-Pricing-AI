@@ -1,0 +1,15 @@
+Requirement,Primary Dataset,Supplementary Dataset
+Reservation records,119390,36275
+Hotel identifiers,Available,Not available
+Unique booking identifier,Not available,Booking_ID
+Arrival dates,Available,Available with invalid dates
+Booking lead time,Available,Available
+Scheduled stay duration,Available,Available
+Final reservation outcome,Available,Available
+Reservation status event dates,Available,Not available
+Historical room price,ADR,Average price per room
+Actual hotel room capacity,Not available,Not available
+Complete historical booking snapshots,Not available,Not available
+Approximate 30-day snapshot reconstruction,Possible with limitations,Insufficient event information
+Causal price elasticity,Not established,Not established
+PriceSense project role,Core forecasting dataset,Descriptive cancellation analysis

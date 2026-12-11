@@ -1,0 +1,7 @@
+provisional_partition,partition_eligibility_status,Affected Dates
+Test,Eligible,93
+Training,Eligible,358
+Training,Incomplete predictors,19
+Training,Outcome unavailable at initial fitting cutoff,54
+Validation,Eligible,56
+Validation,Outcome unavailable at model selection cutoff,36

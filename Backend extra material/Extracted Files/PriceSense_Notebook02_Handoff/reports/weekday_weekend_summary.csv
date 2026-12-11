@@ -1,0 +1,3 @@
+Day_Type,Observed_Days,Mean_Daily_Demand,Median_Daily_Demand,Demand_Std,Minimum_Demand,Maximum_Demand,Mean_Deduplicated_Demand
+Weekday,526,178.56273764258555,202.0,53.4204781433344,21,226,149.97908745247148
+Weekend,210,175.8761904761905,194.0,51.56641005252517,30,226,143.32380952380953

@@ -1,0 +1,106 @@
+Column,Origin,Data Type,Definition,Permitted Use,Missing Records,Missing (%),Approved Direct ML Predictor
+hotel,Original source,object,Hotel identity is known at the decision date.,Known context,0,0.0,False
+is_canceled,Original source,int64,Final cancellation outcome is not known in advance.,Outcome only,0,0.0,False
+lead_time,Original source,int64,Used to approximate booking creation date.,Reconstruction only,0,0.0,False
+arrival_date_year,Original source,int64,Calendar information is known in advance.,Calendar feature,0,0.0,False
+arrival_date_month,Original source,object,Calendar information is known in advance.,Calendar feature,0,0.0,False
+arrival_date_week_number,Original source,int64,Calendar information is known in advance.,Calendar feature,0,0.0,False
+arrival_date_day_of_month,Original source,int64,Calendar information is known in advance.,Calendar feature,0,0.0,False
+stays_in_weekend_nights,Original source,int64,Final scheduled duration may reflect modifications.,Reconstruction only,0,0.0,False
+stays_in_week_nights,Original source,int64,Final scheduled duration may reflect modifications.,Reconstruction only,0,0.0,False
+adults,Original source,int64,Historical as-of guest counts cannot be verified.,Excluded from predictors,0,0.0,False
+children,Original source,float64,Historical as-of guest counts cannot be verified.,Excluded from predictors,4,0.0034,False
+babies,Original source,int64,Historical as-of guest counts cannot be verified.,Excluded from predictors,0,0.0,False
+meal,Original source,object,Availability at historical cutoff is not verified.,Excluded from predictors,0,0.0,False
+country,Original source,object,Not required for initial aggregate demand forecasting.,Excluded from predictors,488,0.4087,False
+market_segment,Original source,object,Final reservation-level values may not be known for future bookings.,Excluded from predictors,0,0.0,False
+distribution_channel,Original source,object,Future reservation channel is not known at cutoff.,Excluded from predictors,0,0.0,False
+is_repeated_guest,Original source,int64,Future guest identity is not known at cutoff.,Excluded from predictors,0,0.0,False
+previous_cancellations,Original source,int64,Future reservation-level guest information is unavailable at cutoff.,Excluded from predictors,0,0.0,False
+previous_bookings_not_canceled,Original source,int64,Future reservation-level guest information is unavailable at cutoff.,Excluded from predictors,0,0.0,False
+reserved_room_type,Original source,object,Future room selections are unknown and historical modifications cannot be reconstructed.,Excluded from predictors,0,0.0,False
+assigned_room_type,Original source,object,Final room assignment may occur after cutoff.,Excluded from predictors,0,0.0,False
+booking_changes,Original source,int64,Includes modifications that may occur after cutoff.,Excluded from predictors,0,0.0,False
+deposit_type,Original source,object,Historical as-of deposit information is not verified.,Excluded from predictors,0,0.0,False
+agent,Original source,float64,Future booking agent is not known at cutoff.,Excluded from predictors,16340,13.6862,False
+company,Original source,float64,Future booking company is not known at cutoff.,Excluded from predictors,112593,94.3069,False
+days_in_waiting_list,Original source,int64,Final waiting duration may include future information.,Excluded from predictors,0,0.0,False
+customer_type,Original source,object,Future customer composition is unknown at cutoff.,Excluded from predictors,0,0.0,False
+adr,Original source,float64,Use eligible historical ADR from completed reservations available by cutoff.,Historical aggregate only,0,0.0,False
+required_car_parking_spaces,Original source,int64,Future reservation requests are unknown at cutoff.,Excluded from predictors,0,0.0,False
+total_of_special_requests,Original source,int64,Requests may be recorded or modified after cutoff.,Excluded from predictors,0,0.0,False
+reservation_status,Original source,object,Final outcome is prohibited as a predictor; historically recorded events may support reconstruction.,Outcome and event reconstruction,0,0.0,False
+reservation_status_date,Original source,object,Use only events recorded by the relevant cutoff when constructing historical features.,Event reconstruction only,0,0.0,False
+source_row_id,Derived,int64,Unique sequential identifier for source row traceability.,Intermediate preparation or retrospective analysis,0,0.0,False
+duplicate_candidate,Derived,bool,Record belongs to a group of identical source rows.,Intermediate preparation or retrospective analysis,0,0.0,False
+arrival_date,Derived,datetime64[ns],Reconstructed reservation arrival date.,Intermediate preparation or retrospective analysis,0,0.0,False
+invalid_arrival_date,Derived,bool,Data quality indicator: invalid arrival date.,Data quality and audit only,0,0.0,False
+invalid_lead_time,Derived,bool,Data quality indicator: invalid lead time.,Data quality and audit only,0,0.0,False
+invalid_stay_duration,Derived,bool,Data quality indicator: invalid stay duration.,Data quality and audit only,0,0.0,False
+total_nights,Derived,int64,Total scheduled weekday and weekend stay nights.,Intermediate preparation or retrospective analysis,0,0.0,False
+zero_night_stay,Derived,bool,Data quality indicator: zero night stay.,Data quality and audit only,0,0.0,False
+long_stay_flag,Derived,bool,Data quality indicator: long stay flag.,Data quality and audit only,0,0.0,False
+extreme_lead_time_flag,Derived,bool,Data quality indicator: extreme lead time flag.,Data quality and audit only,0,0.0,False
+extreme_stay_duration_flag,Derived,bool,Data quality indicator: extreme stay duration flag.,Data quality and audit only,0,0.0,False
+booking_date,Derived,datetime64[ns],Approximate booking creation date derived from lead time.,Intermediate preparation or retrospective analysis,0,0.0,False
+checkout_date,Derived,datetime64[ns],Scheduled checkout date derived from arrival and stay duration.,Intermediate preparation or retrospective analysis,0,0.0,False
+arrival_decision_date,Derived,datetime64[ns],Arrival date minus forecast horizon; not the final daily cutoff.,Intermediate preparation or retrospective analysis,0,0.0,False
+status_date,Derived,datetime64[ns],Parsed final reservation status event date.,Intermediate preparation or retrospective analysis,0,0.0,False
+invalid_status_date,Derived,bool,Data quality indicator: invalid status date.,Data quality and audit only,0,0.0,False
+invalid_booking_date,Derived,bool,Data quality indicator: invalid booking date.,Data quality and audit only,0,0.0,False
+invalid_checkout_date,Derived,bool,Data quality indicator: invalid checkout date.,Data quality and audit only,0,0.0,False
+missing_adr_flag,Derived,bool,Data quality indicator: missing adr flag.,Data quality and audit only,0,0.0,False
+invalid_adr_flag,Derived,bool,Data quality indicator: invalid adr flag.,Data quality and audit only,0,0.0,False
+negative_adr_flag,Derived,bool,Data quality indicator: negative adr flag.,Data quality and audit only,0,0.0,False
+zero_adr_flag,Derived,bool,Data quality indicator: zero adr flag.,Data quality and audit only,0,0.0,False
+high_adr_flag,Derived,bool,Data quality indicator: high adr flag.,Data quality and audit only,0,0.0,False
+missing_guest_count_flag,Derived,bool,Data quality indicator: missing guest count flag.,Data quality and audit only,0,0.0,False
+invalid_guest_count_flag,Derived,bool,Data quality indicator: invalid guest count flag.,Data quality and audit only,0,0.0,False
+total_guests,Derived,float64,"Combined number of adults, children and babies.",Intermediate preparation or retrospective analysis,4,0.0034,False
+zero_guest_flag,Derived,bool,Data quality indicator: zero guest flag.,Data quality and audit only,0,0.0,False
+large_party_flag,Derived,bool,Data quality indicator: large party flag.,Data quality and audit only,0,0.0,False
+long_lead_time_flag,Derived,bool,Data quality indicator: long lead time flag.,Data quality and audit only,0,0.0,False
+same_day_booking_flag,Derived,bool,Data quality indicator: same day booking flag.,Data quality and audit only,0,0.0,False
+status_before_booking_flag,Derived,bool,Data quality indicator: status before booking flag.,Data quality and audit only,0,0.0,False
+cancellation_before_booking_flag,Derived,boolean,Data quality indicator: cancellation before booking flag.,Data quality and audit only,0,0.0,False
+cancellation_after_arrival_flag,Derived,boolean,Data quality indicator: cancellation after arrival flag.,Data quality and audit only,0,0.0,False
+checkout_before_arrival_flag,Derived,boolean,Data quality indicator: checkout before arrival flag.,Data quality and audit only,0,0.0,False
+checkout_date_mismatch_flag,Derived,boolean,Data quality indicator: checkout date mismatch flag.,Data quality and audit only,0,0.0,False
+no_show_before_arrival_flag,Derived,boolean,Data quality indicator: no show before arrival flag.,Data quality and audit only,0,0.0,False
+checkout_difference_days,Derived,float64,Difference between status date and scheduled checkout date.,Intermediate preparation or retrospective analysis,44224,37.0416,False
+invalid_cancellation_indicator_flag,Derived,bool,Data quality indicator: invalid cancellation indicator flag.,Data quality and audit only,0,0.0,False
+invalid_reservation_status_flag,Derived,bool,Data quality indicator: invalid reservation status flag.,Data quality and audit only,0,0.0,False
+outcome_mismatch_flag,Derived,bool,Data quality indicator: outcome mismatch flag.,Data quality and audit only,0,0.0,False
+has_data_validity_issue,Derived,bool,Indicates at least one identified data validity issue.,Intermediate preparation or retrospective analysis,0,0.0,False
+requires_business_review,Derived,boolean,Indicates at least one business review condition.,Intermediate preparation or retrospective analysis,0,0.0,False
+has_informational_flag,Derived,bool,Indicates at least one informational quality flag.,Intermediate preparation or retrospective analysis,0,0.0,False
+quality_classification,Derived,object,Consolidated reservation data quality classification.,Intermediate preparation or retrospective analysis,0,0.0,False
+invalid_hotel_flag,Derived,bool,Data quality indicator: invalid hotel flag.,Data quality and audit only,0,0.0,False
+has_critical_timeline_issue,Derived,bool,Indicates a critical date or duration validation issue.,Intermediate preparation or retrospective analysis,0,0.0,False
+has_critical_outcome_issue,Derived,bool,Indicates an invalid or inconsistent reservation outcome.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_overnight_reservation,Derived,bool,Reservation satisfies base overnight eligibility requirements.,Intermediate preparation or retrospective analysis,0,0.0,False
+is_completed_stay,Derived,boolean,Final reservation outcome indicates completed stay.,Intermediate preparation or retrospective analysis,0,0.0,False
+is_canceled_reservation,Derived,boolean,Final reservation outcome indicates cancellation.,Intermediate preparation or retrospective analysis,0,0.0,False
+is_no_show_reservation,Derived,boolean,Final reservation outcome indicates no-show.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_realized_demand,Derived,boolean,Completed reservation eligible for realized demand analysis.,Intermediate preparation or retrospective analysis,0,0.0,False
+realized_room_nights_proxy,Derived,int64,Eligible completed scheduled nights assuming one room per reservation.,Intermediate preparation or retrospective analysis,0,0.0,False
+status_based_stay_nights,Derived,float64,Alternative stay duration calculated from final status date.,Intermediate preparation or retrospective analysis,44224,37.0416,False
+realized_room_nights_status_scenario,Derived,int64,Alternative realized room-night proxy using status-based duration.,Intermediate preparation or retrospective analysis,0,0.0,False
+checkout_sensitivity_night_difference,Derived,int64,Difference between alternative and primary room-night proxies.,Intermediate preparation or retrospective analysis,0,0.0,False
+has_snapshot_timeline_issue,Derived,boolean,Indicates a timeline issue affecting retrospective snapshot eligibility.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_booking_snapshot,Derived,boolean,Retrospective snapshot eligibility; not an unrestricted as-of filter.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_retention_analysis,Derived,boolean,Reservation eligible for retrospective retention analysis.,Intermediate preparation or retrospective analysis,0,0.0,False
+retention_outcome,Derived,Int64,Final completion indicator for eligible retention records.,Intermediate preparation or retrospective analysis,716,0.5997,False
+non_completion_event_date,Derived,datetime64[ns],Recorded cancellation or no-show event date.,Intermediate preparation or retrospective analysis,75166,62.9584,False
+eligible_reference_adr_including_high,Derived,boolean,Alternative ADR eligibility including high positive rates.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_reference_adr,Derived,boolean,Completed reservation with eligible positive ADR excluding high-rate flags.,Intermediate preparation or retrospective analysis,0,0.0,False
+reference_adr_value,Derived,float64,Eligible historical ADR excluding high-rate observations.,Intermediate preparation or retrospective analysis,45973,38.5066,False
+reference_adr_value_including_high,Derived,float64,Alternative eligible historical ADR including high rates.,Intermediate preparation or retrospective analysis,45971,38.5049,False
+duplicate_beyond_first_flag,Derived,bool,Exact duplicate occurring after the first matching row.,Intermediate preparation or retrospective analysis,0,0.0,False
+retain_primary_scenario,Derived,bool,Indicates preservation of the record in the primary scenario.,Intermediate preparation or retrospective analysis,0,0.0,False
+retain_deduplicated_scenario,Derived,bool,Indicates preservation of the record in the deduplicated scenario.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_realized_demand_deduplicated,Derived,boolean,Realized demand eligibility under exact deduplication scenario.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_booking_snapshot_deduplicated,Derived,boolean,Snapshot eligibility under exact deduplication scenario.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_retention_deduplicated,Derived,boolean,Retention eligibility under exact deduplication scenario.,Intermediate preparation or retrospective analysis,0,0.0,False
+eligible_reference_adr_deduplicated,Derived,boolean,Reference ADR eligibility under exact deduplication scenario.,Intermediate preparation or retrospective analysis,0,0.0,False
+realized_room_nights_deduplicated,Derived,int64,Realized room-night proxy under exact deduplication.,Intermediate preparation or retrospective analysis,0,0.0,False

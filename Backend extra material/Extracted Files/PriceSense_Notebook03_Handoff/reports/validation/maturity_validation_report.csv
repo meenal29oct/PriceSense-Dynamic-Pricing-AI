@@ -1,0 +1,20 @@
+Test ID,Description,Result
+FE-MAT-001,Historical calendar dates are unique,PASS
+FE-MAT-002,Historical calendar covers the approved window,PASS
+FE-MAT-003,Observed cohorts have outcome availability dates,PASS
+FE-MAT-004,Observed outcome maturity delays are nonnegative,PASS
+FE-MAT-005,Historical realized demand reconciles,PASS
+FE-MAT-006,Historical retained and incremental demand reconcile,PASS
+FE-MAT-007,Policy diagnostics use provisional training dates only,PASS
+FE-MAT-008,Maturity summary excludes outcomes after policy cutoff,PASS
+FE-MAT-009,Historical window evaluations reconcile,PASS
+FE-MAT-010,Historical windows never end after decision date,PASS
+FE-MAT-011,Historical windows preserve calendar duration,PASS
+FE-MAT-012,Mature day counts do not exceed observed day counts,PASS
+FE-MAT-013,Complete windows contain every required mature day,PASS
+FE-MAT-014,Incomplete windows do not produce complete means,PASS
+FE-MAT-015,Maturity coverage remains within valid bounds,PASS
+FE-MAT-016,Available retention estimates are bounded,PASS
+FE-MAT-017,Available historical ADR values are positive,PASS
+FE-MAT-018,Joint availability cannot exceed training population,PASS
+FE-MAT-019,Original reservation source remains unchanged,PASS

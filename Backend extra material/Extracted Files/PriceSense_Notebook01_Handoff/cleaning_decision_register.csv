@@ -1,0 +1,17 @@
+Issue,Primary Decision,Reason
+Invalid hotel identifier,Exclude from task eligibility,Unsupported hotel population
+Invalid reservation timeline,Exclude from overnight eligibility,Cannot reliably reconstruct stay dates
+Invalid reservation outcome,Exclude from outcome-based analysis,Historical outcome cannot be trusted
+Zero-night reservation,Exclude from overnight calculations,No scheduled overnight room demand
+Canceled or no-show reservation,Exclude from realized demand,No completed overnight stay
+Negative or invalid ADR,Exclude from reference-rate analysis,Unsuitable positive historical rate
+Zero ADR,Exclude from positive reference ADR,May represent complimentary accommodation
+High ADR,Exclude from primary reference ADR,Provisional outlier treatment
+Missing or invalid guest information,Retain for eligible room-night analysis,Guest counts do not establish room counts
+Zero guests,Flag and retain provisionally,Insufficient evidence to invalidate stay
+Large party,Flag and retain provisionally,Potential group booking
+Long booking lead time,Flag and retain,Potentially legitimate advance booking
+Extended stay,Flag and retain,Potentially legitimate extended stay
+Checkout date mismatch,Use scheduled duration as proxy,Actual departure cannot be independently verified
+Unreliable non-completion timeline,Exclude from snapshot eligibility,Active reservation status cannot be reconstructed reliably
+Exact duplicate candidate,Retain in primary scenario,No unique reservation identifier available

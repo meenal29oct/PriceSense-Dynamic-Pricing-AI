@@ -1,0 +1,28 @@
+Test ID,Description,Result
+FE-CON-001,All candidate dates preserved,PASS
+FE-CON-002,Candidate stay dates are unique,PASS
+FE-CON-003,Candidate calendar matches approved population,PASS
+FE-CON-004,All decision dates preserve the forecast horizon,PASS
+FE-CON-005,Exactly nine approved predictors are constructed,PASS
+FE-CON-006,Predictor order matches approved contract,PASS
+FE-CON-007,Target excluded from feature dataset,PASS
+FE-CON-008,Prohibited direct predictors excluded,PASS
+FE-CON-009,Rooms on books reconcile with upstream observations,PASS
+FE-CON-010,Rooms on books are nonnegative integers,PASS
+FE-CON-011,Calendar day-of-week values are valid,PASS
+FE-CON-012,Calendar month values are valid,PASS
+FE-CON-013,Weekend indicator matches selected stay date,PASS
+FE-CON-014,Calendar day-of-year matches selected stay date,PASS
+FE-CON-015,Seven-day demand window duration is correct,PASS
+FE-CON-016,30-day demand window duration is correct,PASS
+FE-CON-017,Both demand windows preserve selected reporting lag,PASS
+FE-CON-018,Available seven-day demand requires seven mature dates,PASS
+FE-CON-019,Available 30-day demand requires 30 mature dates,PASS
+FE-CON-020,Available historical ADR values are positive,PASS
+FE-CON-021,Available historical retention rates are bounded,PASS
+FE-CON-022,Complete feature rows contain nine finite predictors,PASS
+FE-CON-023,Incomplete rows contain explicit exclusion reasons,PASS
+FE-CON-024,Complete and incomplete populations reconcile,PASS
+FE-CON-025,Training feature availability matches Section 3,PASS
+FE-CON-026,Historical feature values reconcile with Section 3,PASS
+FE-CON-027,Original reservation source remains unchanged,PASS

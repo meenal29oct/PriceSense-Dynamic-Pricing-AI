@@ -1,0 +1,5 @@
+provisional_partition,Availability Transition,Candidate Dates
+Test,Complete in both scenarios,93
+Training,Complete in both scenarios,412
+Training,Incomplete in both scenarios,19
+Validation,Complete in both scenarios,92

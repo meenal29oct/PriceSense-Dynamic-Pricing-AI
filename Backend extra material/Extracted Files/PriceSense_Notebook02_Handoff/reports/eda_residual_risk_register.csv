@@ -1,0 +1,13 @@
+Risk ID,Risk,Qualitative Priority,Potential Business Impact,Mitigation,Responsible Stage,Status
+EDA-RISK-01,Duplicate reservation uncertainty,High,Historical demand may be overstated or understated,Preserve primary and deduplicated scenarios,Notebooks 03 and 04,Open - mitigation required
+EDA-RISK-02,Unknown physical room capacity,High,Historical observed maxima may be misinterpreted,Require manager-provided capacity,Notebook 05 and application,Open - mitigation required
+EDA-RISK-03,Unobserved unconstrained demand,High,Realized demand may omit rejected booking requests,Describe forecasts as realized demand estimates,All downstream stages,Open - mitigation required
+EDA-RISK-04,Approximate booking snapshots,High,Final reservation details may differ from cutoff details,Disclose missing modification histories,Notebooks 03 and 04,Open - mitigation required
+EDA-RISK-05,Assumed price elasticity,High,Recommended rates depend on price sensitivity assumptions,Provide sensitivity analysis across multiple elasticities,Notebook 05 and application,Open - mitigation required
+EDA-RISK-06,Historical outcome availability,High,Unavailable outcomes could introduce temporal leakage,Enforce maturity checks and temporal purging,Notebooks 03 and 04,Open - mitigation required
+EDA-RISK-07,Limited historical coverage,Medium,Early dates may lack sufficient historical predictors,Distinguish unavailable information from zero demand,Notebook 03,Open - mitigation required
+EDA-RISK-08,Historical ADR measurement,Medium,Realized ADR does not represent all offered prices,Use only eligible historical ADR and avoid causal claims,Notebooks 03 and 05,Open - mitigation required
+EDA-RISK-09,Historical demand shifts,Medium,Past booking behavior may not generalize to current markets,Use historical demonstrations and disclose dataset age,Notebook 04 and application,Open - mitigation required
+EDA-RISK-10,Retention baseline uncertainty,Medium,Historical retention may not represent future cohorts,Evaluate retention errors on eligible observations,Notebook 04,Open - mitigation required
+EDA-RISK-11,One-room-per-reservation assumption,Medium,Room-night proxy may differ from actual room inventory,Disclose the reservation-to-room assumption,All downstream stages,Open - mitigation required
+EDA-RISK-12,Manager input and pricing errors,High,Invalid assumptions could produce misleading recommendations,Validate inputs and require human review,Notebook 05 and application,Open - mitigation required

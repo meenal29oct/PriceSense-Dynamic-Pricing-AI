@@ -1,0 +1,6 @@
+Date Field,Earliest Date,Latest Date,Missing Dates
+booking_date,2014-10-17,2017-08-30,0
+arrival_date,2015-07-01,2017-08-31,0
+checkout_date,2015-07-03,2017-09-11,0
+status_date,2014-10-17,2017-09-07,0
+arrival_decision_date,2015-06-01,2017-08-01,0

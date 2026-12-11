@@ -1,0 +1,27 @@
+Business Metric,Result,Interpretation
+Business objective,Decision support for hotel room pricing,Manager retains final pricing authority
+Hotel population,City Hotel,Historical hotel-specific demonstration
+Forecasting horizon,30,Pricing decision made 30 calendar days before stay date
+Forecasting target,actual_new_occupied_rooms,Additional realized rooms from bookings made after cutoff
+Historical demand reporting lag,45,Conservative historical outcome availability policy
+Candidate stay dates,616,Original candidate calendar preserved
+Approved forecasting predictors,9,Explicit predictor allowlist
+Complete primary feature dates,597,All nine predictors available
+Incomplete primary feature dates,19,Unavailable historical information not imputed
+Initial training observations,358,Mature outcomes available at initial fitting cutoff
+Validation selection observations,56,Mature outcomes available at model selection cutoff
+Final refit observations,468,Eligible training and validation observations
+Held-out test observations,93,Reserved for final retrospective performance evaluation
+Duplicate sensitivity comparison dates,468,Matched eligible development observations
+Incremental demand sensitivity pct,-6.8319,Alternative duplicate-handling assumption
+Rooms-on-books sensitivity pct,-18.5663,Existing reservation volume sensitivity
+Estimated retained-room sensitivity pct,-17.0501,Retention estimate sensitivity
+Price elasticity,Assumption-based,Causal customer price responses are not identified
+Hotel capacity,Manager-provided,Actual room inventory unavailable in historical dataset
+Reference rate,Manager-provided,Baseline demand alignment is a simulation assumption
+Reported technical validation checks,443,Includes overlapping implementation consistency checks
+Documented risks and limitations,17,Unresolved risks carried into downstream notebooks
+Feature engineering technical readiness,True,Final technical readiness gate passed
+Predictive model performance,Not evaluated,Notebook 04 responsibility
+Pricing recommendation performance,Not evaluated,Notebook 05 responsibility
+Application readiness,Not established,Requires implementation and user-facing testing

@@ -1,0 +1,10 @@
+Feature,Type,Availability,Definition
+day_of_week,Calendar,Known in advance,Weekday of the requested stay date
+month,Calendar,Known in advance,Calendar month of the stay date
+is_weekend,Calendar,Known in advance,Saturday or Sunday indicator
+day_of_year,Calendar,Known in advance,Calendar day number within the year
+rooms_on_books,Booking snapshot,Decision cutoff,Active scheduled room nights at the cutoff
+historical_demand_7d,Historical demand,Mature outcomes only,Mean realized demand across the preceding 7-calendar-day window ending at cutoff
+historical_demand_30d,Historical demand,Mature outcomes only,Mean realized demand across the preceding 30-calendar-day window ending at cutoff
+historical_adr_30d,Historical pricing,Mature outcomes only,Median eligible completed-stay ADR within the historical checkout-date window
+historical_retention_rate,Historical retention,Mature outcomes only,Weighted retention of comparable mature historical 30-day booking cohorts within a 90-calendar-day window

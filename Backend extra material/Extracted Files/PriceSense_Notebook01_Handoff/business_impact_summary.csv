@@ -1,0 +1,6 @@
+Hotel,Scenario,Metric,Primary,Alternative,Absolute Change,Change (%)
+City Hotel,Exact deduplication,Reservation count,79330.0,53428.0,-25902.0,-32.65095172066053
+City Hotel,Exact deduplication,Realized room-night proxy,135153.0,111829.0,-23324.0,-17.257478561334192
+City Hotel,Status-based checkout duration,Realized room-night proxy,135153.0,135136.0,-17.0,-0.012578337143829586
+City Hotel,Include high ADR observations,Mean historical ADR,108.26423540356163,108.27313340273318,0.008897999171551874,0.008218779856878897
+City Hotel,Include high ADR observations,Median historical ADR,100.18,100.2,0.01999999999999602,0.0199640646835656

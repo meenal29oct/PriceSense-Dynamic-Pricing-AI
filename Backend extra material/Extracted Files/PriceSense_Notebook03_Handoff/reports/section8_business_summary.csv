@@ -1,0 +1,22 @@
+Business Metric,Result,Interpretation
+Primary duplicate-handling policy,Preserve potential duplicates,Original reservation identity cannot be verified
+Alternative duplicate-handling policy,Exclude duplicates beyond first occurrence,"Sensitivity assumption, not verified ground truth"
+Primary expanded booking snapshots,236256,Original analytical source
+Deduplicated expanded booking snapshots,168117,Alternative analytical source
+Expanded snapshot records removed,68139,"Reservation-stay-date records, not unique reservations"
+Candidate stay dates,616,Original calendar preserved
+Deduplicated complete feature dates,597,Availability recalculated under alternative assumptions
+Deduplicated initial training observations,358,Original fitting cutoff preserved
+Deduplicated validation observations,56,Original model selection cutoff preserved
+Deduplicated final refit observations,468,Alternative mature development population
+Deduplicated held-out test observations,93,Eligibility only; no performance assessment
+Common eligible development dates,468,Matched comparison population
+Mean rooms-on-books change,-27.8098,Deduplicated minus primary rooms per date
+Mean incremental demand change,-3.7628,Deduplicated minus primary rooms per date
+Incremental demand relative mean change pct,-6.8319,Common eligible development dates
+Mean estimated retained-room change,-20.827,Alternative decision-time retention estimates
+Historical retention change percentage points,2.2783,Difference between scenario mean retention rates
+Analytical validation,33/33,Pipeline reconciliation and consistency checks
+Controlled edge-case validation,13/13,"Positive, negative and boundary input tests"
+Primary scenario modified,False,Primary scenario preserved for downstream modeling
+Model training completed,False,Model performance sensitivity deferred to Notebook 04

@@ -1,0 +1,139 @@
+{
+  "project": "PriceSense - Dynamic Pricing AI",
+  "schema_version": "1.0.0",
+  "checksum_algorithm": "SHA-256",
+  "manifest_self_checksum_included": false,
+  "artifact_count": 26,
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 1840,
+      "sha256": "9314e20802d803b40007667fecbd71470a0d9231b25a42ddc38721e70e660b6a"
+    },
+    {
+      "path": "downstream_forecasting_contract.json",
+      "size_bytes": 2303,
+      "sha256": "4893df2a5d1832a9e8a8ab6b236b9118c6873c1bbaa7c8821d5ace3d63cf4127"
+    },
+    {
+      "path": "environment_metadata.json",
+      "size_bytes": 418,
+      "sha256": "dea8e477e573e8d51b59c85587ba6ab523ff1d6284895173d7a3faba26708268"
+    },
+    {
+      "path": "evidence/business_readiness_limitations.csv",
+      "size_bytes": 2862,
+      "sha256": "ace32f3db23f7028723837265fc1934fbaa42298c49061b533d6aba929652a29"
+    },
+    {
+      "path": "evidence/consolidated_stress_test_summary.csv",
+      "size_bytes": 369,
+      "sha256": "d7ce1ffa8396f49ef4211ad3c67ebb5430b99535291f930e2b9e13e9ce8f5fbb"
+    },
+    {
+      "path": "evidence/duplicate_sensitivity_metrics.csv",
+      "size_bytes": 635,
+      "sha256": "a6b18fb7c6395ef8777a0bcd59e83525ead419361bacd76ac87773346550b405"
+    },
+    {
+      "path": "evidence/duplicate_sensitivity_summary.csv",
+      "size_bytes": 422,
+      "sha256": "168bc276683d282ec61fbb60581cc751e49921f1acdaa0e0de59a9c5eeef2586"
+    },
+    {
+      "path": "evidence/export_negative_test_results.csv",
+      "size_bytes": 4202,
+      "sha256": "da0ee4972520f8e2f95f68d6f793f4fb810c625ff01059af498705f4f07eafec"
+    },
+    {
+      "path": "evidence/export_prediction_verification.csv",
+      "size_bytes": 1549,
+      "sha256": "8ecb43872dbdc68a44a60a293456faaf7204e9d2cd9abbaf66b25d5c9e59d091"
+    },
+    {
+      "path": "evidence/export_uncertainty_negative_results.csv",
+      "size_bytes": 580,
+      "sha256": "9b1265f7042d0f4f5c4292e4514716429ea88bf6a15c441969c5044f21b95311"
+    },
+    {
+      "path": "evidence/export_uncertainty_verification.csv",
+      "size_bytes": 377,
+      "sha256": "4a0948c0bab8260255f1c6289d49d5d11a32a2e327054f963856b940614359ce"
+    },
+    {
+      "path": "evidence/final_feature_importance.csv",
+      "size_bytes": 1092,
+      "sha256": "a02662083e4a0ca335dda5a2e24f9b91f0989ae2bea7c0d5c5035d48da91e60b"
+    },
+    {
+      "path": "evidence/frozen_model_selection.json",
+      "size_bytes": 3146,
+      "sha256": "a49987f143af8e97e357689b8898153038126efea47b8549fdc8190c2843f051"
+    },
+    {
+      "path": "evidence/operational_acceptance_report.csv",
+      "size_bytes": 1017,
+      "sha256": "cff0f7113e6e4ba7ad09ee9ba345c65227a75e58719b89846b95740e47503ea4"
+    },
+    {
+      "path": "evidence/section11_final_validation_report.csv",
+      "size_bytes": 1299,
+      "sha256": "3ba30fa887e2ad2d9b5d6ca8ff0e5d2dc0a9f6820910df616955d6c16be8924d"
+    },
+    {
+      "path": "evidence/section12_final_validation_report.csv",
+      "size_bytes": 1777,
+      "sha256": "b32e269806f7a2fb09eb7e43582b428ce2b53e1d10c886d48cc5d064b42ad5b2"
+    },
+    {
+      "path": "evidence/training_feature_ranges.csv",
+      "size_bytes": 656,
+      "sha256": "1114247321c63f78256c96300e5a06a2097781c64440d9b32c0c8fe631b4e7dd"
+    },
+    {
+      "path": "feature_schema.json",
+      "size_bytes": 3191,
+      "sha256": "86685da9f503f396ca6ee7b4120f793ab606faa5566cf8335447e64a9c1b41ce"
+    },
+    {
+      "path": "forecast_uncertainty_policy.json",
+      "size_bytes": 538,
+      "sha256": "87c2d073fe59b0043710d2fefafcff79a5fa339981e0e70172d1a04c762cc241"
+    },
+    {
+      "path": "forecasting_policies.py",
+      "size_bytes": 8518,
+      "sha256": "a3a472b3bd70832a3113d5da361d429883675b17232a5ee3bedcc7fa4975f807"
+    },
+    {
+      "path": "model_metadata.json",
+      "size_bytes": 2597,
+      "sha256": "9e3e79e22f401918512896e36d8eab2918bc543044fe5e40b2d4e6fe17c93c04"
+    },
+    {
+      "path": "notebook05_handoff.json",
+      "size_bytes": 1870,
+      "sha256": "cb72c5eeb6cb40d29044d594924e2a831c2bab588def0e9648693bec6824aa14"
+    },
+    {
+      "path": "prediction_reference_fixture.csv",
+      "size_bytes": 2698,
+      "sha256": "8e684a049cbc20dd1777e9fc9372ea7e039314d6e1a2656e2e73372515dbe286"
+    },
+    {
+      "path": "predictor_support_policy.json",
+      "size_bytes": 2219,
+      "sha256": "30802f5a0a079748cc64428506e87399724acef7b829c283e216906b67b3ee22"
+    },
+    {
+      "path": "pricesense_demand_model.joblib",
+      "size_bytes": 222586,
+      "sha256": "b1f083a9fb5a298303387b09490a5bfbe5611b074abb675fdfdb4443af302a1b"
+    },
+    {
+      "path": "requirements_forecasting.txt",
+      "size_bytes": 91,
+      "sha256": "2ef37efa33b5cdbd96093f34b072f2c5b68b75325c6561dab539142f8548d885"
+    }
+  ]
+}

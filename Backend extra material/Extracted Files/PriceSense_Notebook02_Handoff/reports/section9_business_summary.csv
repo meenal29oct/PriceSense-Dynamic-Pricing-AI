@@ -1,0 +1,19 @@
+Business Metric,Result
+Previous validation reports,12
+Previous reported checks,213
+Candidate dates reconciled,616
+Fully reconciled dates,616
+Daily reconciliation discrepancies,0
+Primary candidate room nights,115010
+Deduplicated candidate room nights,97971
+Actual retained room nights,83170
+Actual incremental room nights,31840
+Future-information perturbation,9/9
+Cross-section validation,24/24
+Cumulative reported validation,246/246
+Failed validation checks,0
+Original reservation data preserved,True
+Outstanding documented risks,12
+Ready for feature engineering,True
+Model-ready dataset,False
+Application deployment ready,False

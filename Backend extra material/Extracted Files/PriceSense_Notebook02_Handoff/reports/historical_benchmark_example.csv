@@ -1,0 +1,11 @@
+Information,Value,Information Type
+Stay date,2016-12-25,Known in advance
+Decision date,2016-11-25,Known in advance
+Rooms on books,130,Reconstructed at cutoff
+Historical retention estimate,0.8342831433713257,Estimated at cutoff
+Estimated retained rooms,108.45680863827234,Estimated at cutoff
+Estimated incremental rooms,49.2,Estimated at cutoff
+Estimated total realized rooms,157.65680863827234,Estimated at cutoff
+Actual retained rooms,105,Observed subsequently
+Actual incremental rooms,35,Observed subsequently
+Actual total realized rooms,140,Observed subsequently

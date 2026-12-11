@@ -1,0 +1,11 @@
+Assessment,Status,Evidence,Required Action
+Numerical feature validity,PASS,"Missing, nonfinite and business-domain checks",Preserve validated feature contract
+Constant predictors,PASS,0 constant predictors,No constant predictor detected
+Near-constant predictors,PASS,0 near-constant predictors,Assess stability without automatic feature removal
+Pairwise correlation,CAUTION,5 high-correlation pairs,Avoid interpreting correlated predictors independently
+Linear Regression multicollinearity,CAUTION,2 predictors with VIF >= 10,Evaluate coefficient stability and forecasting performance
+Linear design matrix rank,PASS,Rank 10 of 10,Full column rank observed
+Training sample adequacy,CAUTION,358 observations and 9 predictors,Limit model complexity and evaluate against benchmarks
+Validation representativeness,CAUTION,56 of 92 validation dates eligible; 6 substantial descriptive feature differences,Disclose restricted coverage and limit tuning
+Temporal dependence,CAUTION,Daily forecasting observations and overlapping historical feature windows,Preserve chronological evaluation; avoid random CV
+Test isolation,PASS,Test observations excluded from feature diagnostics and model selection populations,Maintain isolation throughout Notebook 04

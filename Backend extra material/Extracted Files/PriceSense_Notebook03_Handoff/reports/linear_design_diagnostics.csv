@@ -1,0 +1,2 @@
+Training Observations,Predictors,Design Columns Including Intercept,Observed Matrix Rank,Full Column Rank,Standardized Condition Number,High VIF Features,High Correlation Pairs
+358,9,10,10,True,39.27330724652969,2,5

@@ -1,0 +1,28 @@
+Test ID,Validation,Result
+EDA-CEIL-001,Retrospective EDA population reconciles,PASS
+EDA-CEIL-002,Candidate population reconciles,PASS
+EDA-CEIL-003,Training population contains only training dates,PASS
+EDA-CEIL-004,Deduplicated demand never exceeds primary,PASS
+EDA-CEIL-005,Duplicate reduction rates are valid,PASS
+EDA-CEIL-006,Daily duplicate differences reconcile,PASS
+EDA-CEIL-007,Candidate primary demand reconciles with Section 6,PASS
+EDA-CEIL-008,Candidate deduplicated demand reconciles with Section 6,PASS
+EDA-CEIL-009,Monthly primary demand reconciles,PASS
+EDA-CEIL-010,Monthly deduplicated demand reconciles,PASS
+EDA-CEIL-011,Observed maximum is calculated from data,PASS
+EDA-CEIL-012,Deduplicated maximum does not exceed primary,PASS
+EDA-CEIL-013,Near-peak threshold is calculated correctly,PASS
+EDA-CEIL-014,Exact maximum dates are also near-peak dates,PASS
+EDA-CEIL-015,Deduplicated common-threshold dates are a subset,PASS
+EDA-CEIL-016,Demand frequency counts reconcile,PASS
+EDA-CEIL-017,Calendar groups cover all candidate dates,PASS
+EDA-CEIL-018,Monthly near-peak rates are valid,PASS
+EDA-CEIL-019,Primary near-peak runs reconcile,PASS
+EDA-CEIL-020,Deduplicated near-peak runs reconcile,PASS
+EDA-CEIL-021,Primary run durations match calendar durations,PASS
+EDA-CEIL-022,Ceiling snapshot populations reconcile,PASS
+EDA-CEIL-023,Ceiling non-completion population reconciles,PASS
+EDA-CEIL-024,Ceiling non-completion rates are valid,PASS
+EDA-CEIL-025,Higher illustrative capacity cannot increase excess,PASS
+EDA-CEIL-026,Capacity assumptions are explicitly unverified,PASS
+EDA-CEIL-027,Original cleaned dataset remains unchanged,PASS

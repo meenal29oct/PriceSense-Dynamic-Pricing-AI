@@ -1,0 +1,7 @@
+Test ID,Arguments,Input Rejected,Observed Message,Result
+UNC-NEG-001,"(-1.0, -10.0, 10.0)",True,Baseline demand cannot be negative.,PASS
+UNC-NEG-002,"(10.0, 1.0, 10.0)",True,Lower adjustment must be zero or negative.,PASS
+UNC-NEG-003,"(10.0, -10.0, -1.0)",True,Upper adjustment must be zero or positive.,PASS
+UNC-NEG-004,"(nan, -10.0, 10.0)",True,Demand scenario inputs must be finite numbers.,PASS
+UNC-NEG-005,"(inf, -10.0, 10.0)",True,Demand scenario inputs must be finite numbers.,PASS
+UNC-NEG-006,"(True, -10.0, 10.0)",True,Demand scenario inputs must be finite numbers.,PASS

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "project": "PriceSense - Dynamic Pricing AI",
+  "hotel_scope": "City Hotel",
+  "forecast_horizon_days": 30,
+  "reporting_lag_days": 45,
+  "currency_label": "Source currency units",
+  "required_user_inputs": [
+    "stay_date",
+    "rooms_on_books",
+    "historical_demand_7d",
+    "historical_demand_30d",
+    "historical_adr_30d",
+    "historical_retention_rate"
+  ],
+  "derived_calendar_predictors": [
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "day_of_year"
+  ],
+  "input_fields": [
+    {
+      "Field": "stay_date",
+      "Label": "Stay date",
+      "Unit": "Calendar date",
+      "Validation": "Valid calendar date",
+      "Help": "Decision date is automatically calculated as 30 days before the stay date."
+    },
+    {
+      "Field": "rooms_on_books",
+      "Label": "Existing reservations",
+      "Unit": "Reservations",
+      "Validation": "Nonnegative whole number",
+      "Help": "Reservations already recorded for the stay date at the decision cutoff. One room per reservation is assumed."
+    },
+    {
+      "Field": "historical_demand_7d",
+      "Label": "Historical 7-day demand",
+      "Unit": "Occupied rooms per day",
+      "Validation": "Nonnegative finite number",
+      "Help": "Historical average demand calculated using the approved decision-time feature definition."
+    },
+    {
+      "Field": "historical_demand_30d",
+      "Label": "Historical 30-day demand",
+      "Unit": "Occupied rooms per day",
+      "Validation": "Nonnegative finite number",
+      "Help": "Historical average demand using the approved 30-day feature definition."
+    },
+    {
+      "Field": "historical_adr_30d",
+      "Label": "Historical 30-day ADR",
+      "Unit": "Source currency units",
+      "Validation": "Positive finite number",
+      "Help": "Historical average daily rate used as a reference price proxy."
+    },
+    {
+      "Field": "historical_retention_rate",
+      "Label": "Historical retention rate",
+      "Unit": "Percentage in UI; proportion internally",
+      "Validation": "0% to 100%",
+      "Help": "Expected proportion of existing reservations that will remain occupied. Convert UI percentage to a proportion before calling the engine."
+    },
+    {
+      "Field": "hotel_capacity",
+      "Label": "Assumed hotel capacity",
+      "Unit": "Rooms",
+      "Validation": "Positive whole number",
+      "Help": "Hypothetical physical room capacity, not verified operational hotel capacity."
+    },
+    {
+      "Field": "price_elasticity",
+      "Label": "Assumed price elasticity",
+      "Unit": "Dimensionless",
+      "Validation": "Finite number less than or equal to zero",
+      "Help": "Assumed responsiveness of additional demand to price. Not causally estimated by the model."
+    },
+    {
+      "Field": "minimum_price_multiplier",
+      "Label": "Minimum permitted price",
+      "Unit": "Multiple of reference price",
+      "Validation": "Greater than zero and no greater than 1",
+      "Help": "For example, 0.80 permits a maximum 20% discount."
+    },
+    {
+      "Field": "maximum_price_multiplier",
+      "Label": "Maximum permitted price",
+      "Unit": "Multiple of reference price",
+      "Validation": "At least 1",
+      "Help": "For example, 1.20 permits a maximum 20% premium."
+    },
+    {
+      "Field": "price_increment",
+      "Label": "Candidate price increment",
+      "Unit": "Source currency units",
+      "Validation": "Positive finite number; candidate limit applies",
+      "Help": "Spacing between regular candidate prices. Reference price and exact permitted boundaries are also included."
+    }
+  ],
+  "default_business_assumptions": {
+    "hotel_capacity": 250,
+    "price_elasticity": -1.5,
+    "minimum_price_multiplier": 0.8,
+    "maximum_price_multiplier": 1.2,
+    "price_increment": 1.0
+  },
+  "retention_rate_display_unit": "Percent",
+  "retention_rate_internal_unit": "Proportion",
+  "retention_rate_conversion": "Divide the displayed percentage by 100.",
+  "historical_support_policy": "Valid inputs outside historical training ranges generate review warnings rather than automatic input rejection.",
+  "capacity_is_user_assumption": true,
+  "elasticity_is_user_assumption": true,
+  "human_pricing_review_required": true,
+  "automatic_price_execution_authorized": false
+}

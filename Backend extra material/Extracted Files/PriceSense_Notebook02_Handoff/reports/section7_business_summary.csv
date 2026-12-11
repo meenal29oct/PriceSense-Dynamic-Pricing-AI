@@ -1,0 +1,21 @@
+Business Metric,Result
+Candidate stay dates,616
+Primary candidate room nights,115010
+Deduplicated candidate room nights,97971
+Candidate duplicate reduction,14.82%
+Dates with material duplicate impact,360
+Material duplicate impact date share,58.44%
+Primary observed maximum,226
+Deduplicated observed maximum,218
+Primary exact maximum dates,8
+Common near-peak threshold,215
+Primary near-peak dates,227
+Primary near-peak date share,36.85%
+Deduplicated dates at common threshold,6
+Deduplicated own near-peak threshold,208
+Deduplicated own near-peak dates,27
+Longest primary near-peak period,20
+Verified historical capacity,Unavailable
+Application capacity policy,Manager-provided capacity
+Analytical validation,27/27
+Edge-case validation,12/12

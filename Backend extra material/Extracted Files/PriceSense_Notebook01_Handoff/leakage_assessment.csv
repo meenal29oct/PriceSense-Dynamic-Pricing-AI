@@ -1,0 +1,33 @@
+Source Column,Permitted Use,Reason
+hotel,Known context,Hotel identity is known at the decision date.
+is_canceled,Outcome only,Final cancellation outcome is not known in advance.
+lead_time,Reconstruction only,Used to approximate booking creation date.
+arrival_date_year,Calendar feature,Calendar information is known in advance.
+arrival_date_month,Calendar feature,Calendar information is known in advance.
+arrival_date_week_number,Calendar feature,Calendar information is known in advance.
+arrival_date_day_of_month,Calendar feature,Calendar information is known in advance.
+stays_in_weekend_nights,Reconstruction only,Final scheduled duration may reflect modifications.
+stays_in_week_nights,Reconstruction only,Final scheduled duration may reflect modifications.
+adults,Excluded from predictors,Historical as-of guest counts cannot be verified.
+children,Excluded from predictors,Historical as-of guest counts cannot be verified.
+babies,Excluded from predictors,Historical as-of guest counts cannot be verified.
+meal,Excluded from predictors,Availability at historical cutoff is not verified.
+country,Excluded from predictors,Not required for initial aggregate demand forecasting.
+market_segment,Excluded from predictors,Final reservation-level values may not be known for future bookings.
+distribution_channel,Excluded from predictors,Future reservation channel is not known at cutoff.
+is_repeated_guest,Excluded from predictors,Future guest identity is not known at cutoff.
+previous_cancellations,Excluded from predictors,Future reservation-level guest information is unavailable at cutoff.
+previous_bookings_not_canceled,Excluded from predictors,Future reservation-level guest information is unavailable at cutoff.
+reserved_room_type,Excluded from predictors,Future room selections are unknown and historical modifications cannot be reconstructed.
+assigned_room_type,Excluded from predictors,Final room assignment may occur after cutoff.
+booking_changes,Excluded from predictors,Includes modifications that may occur after cutoff.
+deposit_type,Excluded from predictors,Historical as-of deposit information is not verified.
+agent,Excluded from predictors,Future booking agent is not known at cutoff.
+company,Excluded from predictors,Future booking company is not known at cutoff.
+days_in_waiting_list,Excluded from predictors,Final waiting duration may include future information.
+customer_type,Excluded from predictors,Future customer composition is unknown at cutoff.
+adr,Historical aggregate only,Use eligible historical ADR from completed reservations available by cutoff.
+required_car_parking_spaces,Excluded from predictors,Future reservation requests are unknown at cutoff.
+total_of_special_requests,Excluded from predictors,Requests may be recorded or modified after cutoff.
+reservation_status,Outcome and event reconstruction,Final outcome is prohibited as a predictor; historically recorded events may support reconstruction.
+reservation_status_date,Event reconstruction only,Use only events recorded by the relevant cutoff when constructing historical features.

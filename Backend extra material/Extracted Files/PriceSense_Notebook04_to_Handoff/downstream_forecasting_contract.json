@@ -1,0 +1,65 @@
+{
+  "project": "PriceSense - Dynamic Pricing AI",
+  "hotel_scope": "City Hotel",
+  "selected_model_name": "Random Forest D",
+  "forecast_horizon_days": 30,
+  "target_column": "actual_new_occupied_rooms",
+  "forecast_unit": "Additional occupied rooms",
+  "predictor_columns": [
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "day_of_year",
+    "rooms_on_books",
+    "historical_demand_7d",
+    "historical_demand_30d",
+    "historical_adr_30d",
+    "historical_retention_rate"
+  ],
+  "predictor_count": 9,
+  "invalid_input_policy": "Reject before model inference",
+  "negative_prediction_policy": "Clip negative raw predictions to zero",
+  "historical_support_policy": "Warn and require manager review for predictors outside historical reference ranges",
+  "within_range_guarantees_reliability": false,
+  "forecast_uncertainty": {
+    "lower_demand_adjustment": -13.077024395250675,
+    "upper_demand_adjustment": 18.803688757829438,
+    "empirical_held_out_coverage_pct": 78.49462365591397,
+    "guaranteed_future_coverage": false
+  },
+  "held_out_mae": 8.153292350039845,
+  "duplicate_treatment_sensitivity": {
+    "primary_mae": 8.153292350039845,
+    "alternative_mae": 12.689492606880652,
+    "mean_forecast_change_pct": 2.9728265115981536,
+    "realized_targets_may_differ": true
+  },
+  "pricing_elasticity_estimated_by_model": false,
+  "capacity_constraints_applied_by_model": false,
+  "automatic_price_execution_authorized": false,
+  "human_review_required_for_pricing": true,
+  "model_retraining_during_stress_testing": false,
+  "model_selection_frozen": true,
+  "production_deployment_ready": false,
+  "remaining_requirements": [
+    "Final model and policy export",
+    "Artifact reload and integrity verification",
+    "Date-aware feature construction",
+    "Pricing elasticity assumptions",
+    "Retained booking estimation",
+    "Hotel capacity constraints",
+    "Revenue optimization",
+    "Pricing sensitivity analysis",
+    "Application-level validation"
+  ],
+  "operational_stress_testing_complete": true,
+  "ready_for_model_export": true,
+  "stress_testing_summary": {
+    "recorded_test_and_validation_checks": 120,
+    "passed": 120,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "operational_acceptance_criteria": 12,
+    "independent_statistical_experiments": false
+  }
+}

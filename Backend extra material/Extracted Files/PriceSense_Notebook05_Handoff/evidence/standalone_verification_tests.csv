@@ -1,0 +1,291 @@
+Test ID,Category,Description,Detail,Result
+APP-0001,Initialization,Runtime artifact manifest verified,,PASS
+APP-0002,Initialization,Frozen default assumptions preserved,,PASS
+APP-0003,Initialization,Nine approved forecasting predictors,,PASS
+APP-0004,Initialization,Forecast horizon remains 30 days,,PASS
+APP-0005,Initialization,Reporting lag remains 45 days,,PASS
+APP-0006,Initialization,Representative pricing decision verified,,PASS
+APP-0007,Forecasting,Original forecasting reference contains 18 scenarios,,PASS
+APP-0008,Forecasting,Forecast reference: STRESS-001,,PASS
+APP-0009,Forecasting,Forecast reference: STRESS-002,,PASS
+APP-0010,Forecasting,Forecast reference: STRESS-003,,PASS
+APP-0011,Forecasting,Forecast reference: STRESS-004,,PASS
+APP-0012,Forecasting,Forecast reference: STRESS-005,,PASS
+APP-0013,Forecasting,Forecast reference: STRESS-006,,PASS
+APP-0014,Forecasting,Forecast reference: STRESS-007,,PASS
+APP-0015,Forecasting,Forecast reference: STRESS-008,,PASS
+APP-0016,Forecasting,Forecast reference: STRESS-009,,PASS
+APP-0017,Forecasting,Forecast reference: STRESS-010,,PASS
+APP-0018,Forecasting,Forecast reference: STRESS-011,,PASS
+APP-0019,Forecasting,Forecast reference: STRESS-012,,PASS
+APP-0020,Forecasting,Forecast reference: STRESS-013,,PASS
+APP-0021,Forecasting,Forecast reference: STRESS-014,,PASS
+APP-0022,Forecasting,Forecast reference: STRESS-015,,PASS
+APP-0023,Forecasting,Forecast reference: STRESS-016,,PASS
+APP-0024,Forecasting,Forecast reference: STRESS-017,,PASS
+APP-0025,Forecasting,Forecast reference: STRESS-018,,PASS
+APP-0026,Historical reconciliation,185 historical pricing fixtures available,,PASS
+APP-0027,Historical reconciliation,92 development and 93 evaluation dates,,PASS
+APP-0028,Historical reconciliation,Unique historical stay dates,,PASS
+APP-0029,Historical reconciliation,Realized demand target excluded,,PASS
+APP-0030,Historical reconciliation,Expected numerical comparison fields available,,PASS
+APP-0031,Historical reconciliation,Pricing decision: 2017-02-28,,PASS
+APP-0032,Historical reconciliation,Pricing decision: 2017-03-01,,PASS
+APP-0033,Historical reconciliation,Pricing decision: 2017-03-02,,PASS
+APP-0034,Historical reconciliation,Pricing decision: 2017-03-03,,PASS
+APP-0035,Historical reconciliation,Pricing decision: 2017-03-04,,PASS
+APP-0036,Historical reconciliation,Pricing decision: 2017-03-05,,PASS
+APP-0037,Historical reconciliation,Pricing decision: 2017-03-06,,PASS
+APP-0038,Historical reconciliation,Pricing decision: 2017-03-07,,PASS
+APP-0039,Historical reconciliation,Pricing decision: 2017-03-08,,PASS
+APP-0040,Historical reconciliation,Pricing decision: 2017-03-09,,PASS
+APP-0041,Historical reconciliation,Pricing decision: 2017-03-10,,PASS
+APP-0042,Historical reconciliation,Pricing decision: 2017-03-11,,PASS
+APP-0043,Historical reconciliation,Pricing decision: 2017-03-12,,PASS
+APP-0044,Historical reconciliation,Pricing decision: 2017-03-13,,PASS
+APP-0045,Historical reconciliation,Pricing decision: 2017-03-14,,PASS
+APP-0046,Historical reconciliation,Pricing decision: 2017-03-15,,PASS
+APP-0047,Historical reconciliation,Pricing decision: 2017-03-16,,PASS
+APP-0048,Historical reconciliation,Pricing decision: 2017-03-17,,PASS
+APP-0049,Historical reconciliation,Pricing decision: 2017-03-18,,PASS
+APP-0050,Historical reconciliation,Pricing decision: 2017-03-19,,PASS
+APP-0051,Historical reconciliation,Pricing decision: 2017-03-20,,PASS
+APP-0052,Historical reconciliation,Pricing decision: 2017-03-21,,PASS
+APP-0053,Historical reconciliation,Pricing decision: 2017-03-22,,PASS
+APP-0054,Historical reconciliation,Pricing decision: 2017-03-23,,PASS
+APP-0055,Historical reconciliation,Pricing decision: 2017-03-24,,PASS
+APP-0056,Historical reconciliation,Pricing decision: 2017-03-25,,PASS
+APP-0057,Historical reconciliation,Pricing decision: 2017-03-26,,PASS
+APP-0058,Historical reconciliation,Pricing decision: 2017-03-27,,PASS
+APP-0059,Historical reconciliation,Pricing decision: 2017-03-28,,PASS
+APP-0060,Historical reconciliation,Pricing decision: 2017-03-29,,PASS
+APP-0061,Historical reconciliation,Pricing decision: 2017-03-30,,PASS
+APP-0062,Historical reconciliation,Pricing decision: 2017-03-31,,PASS
+APP-0063,Historical reconciliation,Pricing decision: 2017-04-01,,PASS
+APP-0064,Historical reconciliation,Pricing decision: 2017-04-02,,PASS
+APP-0065,Historical reconciliation,Pricing decision: 2017-04-03,,PASS
+APP-0066,Historical reconciliation,Pricing decision: 2017-04-04,,PASS
+APP-0067,Historical reconciliation,Pricing decision: 2017-04-05,,PASS
+APP-0068,Historical reconciliation,Pricing decision: 2017-04-06,,PASS
+APP-0069,Historical reconciliation,Pricing decision: 2017-04-07,,PASS
+APP-0070,Historical reconciliation,Pricing decision: 2017-04-08,,PASS
+APP-0071,Historical reconciliation,Pricing decision: 2017-04-09,,PASS
+APP-0072,Historical reconciliation,Pricing decision: 2017-04-10,,PASS
+APP-0073,Historical reconciliation,Pricing decision: 2017-04-11,,PASS
+APP-0074,Historical reconciliation,Pricing decision: 2017-04-12,,PASS
+APP-0075,Historical reconciliation,Pricing decision: 2017-04-13,,PASS
+APP-0076,Historical reconciliation,Pricing decision: 2017-04-14,,PASS
+APP-0077,Historical reconciliation,Pricing decision: 2017-04-15,,PASS
+APP-0078,Historical reconciliation,Pricing decision: 2017-04-16,,PASS
+APP-0079,Historical reconciliation,Pricing decision: 2017-04-17,,PASS
+APP-0080,Historical reconciliation,Pricing decision: 2017-04-18,,PASS
+APP-0081,Historical reconciliation,Pricing decision: 2017-04-19,,PASS
+APP-0082,Historical reconciliation,Pricing decision: 2017-04-20,,PASS
+APP-0083,Historical reconciliation,Pricing decision: 2017-04-21,,PASS
+APP-0084,Historical reconciliation,Pricing decision: 2017-04-22,,PASS
+APP-0085,Historical reconciliation,Pricing decision: 2017-04-23,,PASS
+APP-0086,Historical reconciliation,Pricing decision: 2017-04-24,,PASS
+APP-0087,Historical reconciliation,Pricing decision: 2017-04-25,,PASS
+APP-0088,Historical reconciliation,Pricing decision: 2017-04-26,,PASS
+APP-0089,Historical reconciliation,Pricing decision: 2017-04-27,,PASS
+APP-0090,Historical reconciliation,Pricing decision: 2017-04-28,,PASS
+APP-0091,Historical reconciliation,Pricing decision: 2017-04-29,,PASS
+APP-0092,Historical reconciliation,Pricing decision: 2017-04-30,,PASS
+APP-0093,Historical reconciliation,Pricing decision: 2017-05-01,,PASS
+APP-0094,Historical reconciliation,Pricing decision: 2017-05-02,,PASS
+APP-0095,Historical reconciliation,Pricing decision: 2017-05-03,,PASS
+APP-0096,Historical reconciliation,Pricing decision: 2017-05-04,,PASS
+APP-0097,Historical reconciliation,Pricing decision: 2017-05-05,,PASS
+APP-0098,Historical reconciliation,Pricing decision: 2017-05-06,,PASS
+APP-0099,Historical reconciliation,Pricing decision: 2017-05-07,,PASS
+APP-0100,Historical reconciliation,Pricing decision: 2017-05-08,,PASS
+APP-0101,Historical reconciliation,Pricing decision: 2017-05-09,,PASS
+APP-0102,Historical reconciliation,Pricing decision: 2017-05-10,,PASS
+APP-0103,Historical reconciliation,Pricing decision: 2017-05-11,,PASS
+APP-0104,Historical reconciliation,Pricing decision: 2017-05-12,,PASS
+APP-0105,Historical reconciliation,Pricing decision: 2017-05-13,,PASS
+APP-0106,Historical reconciliation,Pricing decision: 2017-05-14,,PASS
+APP-0107,Historical reconciliation,Pricing decision: 2017-05-15,,PASS
+APP-0108,Historical reconciliation,Pricing decision: 2017-05-16,,PASS
+APP-0109,Historical reconciliation,Pricing decision: 2017-05-17,,PASS
+APP-0110,Historical reconciliation,Pricing decision: 2017-05-18,,PASS
+APP-0111,Historical reconciliation,Pricing decision: 2017-05-19,,PASS
+APP-0112,Historical reconciliation,Pricing decision: 2017-05-20,,PASS
+APP-0113,Historical reconciliation,Pricing decision: 2017-05-21,,PASS
+APP-0114,Historical reconciliation,Pricing decision: 2017-05-22,,PASS
+APP-0115,Historical reconciliation,Pricing decision: 2017-05-23,,PASS
+APP-0116,Historical reconciliation,Pricing decision: 2017-05-24,,PASS
+APP-0117,Historical reconciliation,Pricing decision: 2017-05-25,,PASS
+APP-0118,Historical reconciliation,Pricing decision: 2017-05-26,,PASS
+APP-0119,Historical reconciliation,Pricing decision: 2017-05-27,,PASS
+APP-0120,Historical reconciliation,Pricing decision: 2017-05-28,,PASS
+APP-0121,Historical reconciliation,Pricing decision: 2017-05-29,,PASS
+APP-0122,Historical reconciliation,Pricing decision: 2017-05-30,,PASS
+APP-0123,Historical reconciliation,Pricing decision: 2017-05-31,,PASS
+APP-0124,Historical reconciliation,Pricing decision: 2017-06-01,,PASS
+APP-0125,Historical reconciliation,Pricing decision: 2017-06-02,,PASS
+APP-0126,Historical reconciliation,Pricing decision: 2017-06-03,,PASS
+APP-0127,Historical reconciliation,Pricing decision: 2017-06-04,,PASS
+APP-0128,Historical reconciliation,Pricing decision: 2017-06-05,,PASS
+APP-0129,Historical reconciliation,Pricing decision: 2017-06-06,,PASS
+APP-0130,Historical reconciliation,Pricing decision: 2017-06-07,,PASS
+APP-0131,Historical reconciliation,Pricing decision: 2017-06-08,,PASS
+APP-0132,Historical reconciliation,Pricing decision: 2017-06-09,,PASS
+APP-0133,Historical reconciliation,Pricing decision: 2017-06-10,,PASS
+APP-0134,Historical reconciliation,Pricing decision: 2017-06-11,,PASS
+APP-0135,Historical reconciliation,Pricing decision: 2017-06-12,,PASS
+APP-0136,Historical reconciliation,Pricing decision: 2017-06-13,,PASS
+APP-0137,Historical reconciliation,Pricing decision: 2017-06-14,,PASS
+APP-0138,Historical reconciliation,Pricing decision: 2017-06-15,,PASS
+APP-0139,Historical reconciliation,Pricing decision: 2017-06-16,,PASS
+APP-0140,Historical reconciliation,Pricing decision: 2017-06-17,,PASS
+APP-0141,Historical reconciliation,Pricing decision: 2017-06-18,,PASS
+APP-0142,Historical reconciliation,Pricing decision: 2017-06-19,,PASS
+APP-0143,Historical reconciliation,Pricing decision: 2017-06-20,,PASS
+APP-0144,Historical reconciliation,Pricing decision: 2017-06-21,,PASS
+APP-0145,Historical reconciliation,Pricing decision: 2017-06-22,,PASS
+APP-0146,Historical reconciliation,Pricing decision: 2017-06-23,,PASS
+APP-0147,Historical reconciliation,Pricing decision: 2017-06-24,,PASS
+APP-0148,Historical reconciliation,Pricing decision: 2017-06-25,,PASS
+APP-0149,Historical reconciliation,Pricing decision: 2017-06-26,,PASS
+APP-0150,Historical reconciliation,Pricing decision: 2017-06-27,,PASS
+APP-0151,Historical reconciliation,Pricing decision: 2017-06-28,,PASS
+APP-0152,Historical reconciliation,Pricing decision: 2017-06-29,,PASS
+APP-0153,Historical reconciliation,Pricing decision: 2017-06-30,,PASS
+APP-0154,Historical reconciliation,Pricing decision: 2017-07-01,,PASS
+APP-0155,Historical reconciliation,Pricing decision: 2017-07-02,,PASS
+APP-0156,Historical reconciliation,Pricing decision: 2017-07-03,,PASS
+APP-0157,Historical reconciliation,Pricing decision: 2017-07-04,,PASS
+APP-0158,Historical reconciliation,Pricing decision: 2017-07-05,,PASS
+APP-0159,Historical reconciliation,Pricing decision: 2017-07-06,,PASS
+APP-0160,Historical reconciliation,Pricing decision: 2017-07-07,,PASS
+APP-0161,Historical reconciliation,Pricing decision: 2017-07-08,,PASS
+APP-0162,Historical reconciliation,Pricing decision: 2017-07-09,,PASS
+APP-0163,Historical reconciliation,Pricing decision: 2017-07-10,,PASS
+APP-0164,Historical reconciliation,Pricing decision: 2017-07-11,,PASS
+APP-0165,Historical reconciliation,Pricing decision: 2017-07-12,,PASS
+APP-0166,Historical reconciliation,Pricing decision: 2017-07-13,,PASS
+APP-0167,Historical reconciliation,Pricing decision: 2017-07-14,,PASS
+APP-0168,Historical reconciliation,Pricing decision: 2017-07-15,,PASS
+APP-0169,Historical reconciliation,Pricing decision: 2017-07-16,,PASS
+APP-0170,Historical reconciliation,Pricing decision: 2017-07-17,,PASS
+APP-0171,Historical reconciliation,Pricing decision: 2017-07-18,,PASS
+APP-0172,Historical reconciliation,Pricing decision: 2017-07-19,,PASS
+APP-0173,Historical reconciliation,Pricing decision: 2017-07-20,,PASS
+APP-0174,Historical reconciliation,Pricing decision: 2017-07-21,,PASS
+APP-0175,Historical reconciliation,Pricing decision: 2017-07-22,,PASS
+APP-0176,Historical reconciliation,Pricing decision: 2017-07-23,,PASS
+APP-0177,Historical reconciliation,Pricing decision: 2017-07-24,,PASS
+APP-0178,Historical reconciliation,Pricing decision: 2017-07-25,,PASS
+APP-0179,Historical reconciliation,Pricing decision: 2017-07-26,,PASS
+APP-0180,Historical reconciliation,Pricing decision: 2017-07-27,,PASS
+APP-0181,Historical reconciliation,Pricing decision: 2017-07-28,,PASS
+APP-0182,Historical reconciliation,Pricing decision: 2017-07-29,,PASS
+APP-0183,Historical reconciliation,Pricing decision: 2017-07-30,,PASS
+APP-0184,Historical reconciliation,Pricing decision: 2017-07-31,,PASS
+APP-0185,Historical reconciliation,Pricing decision: 2017-08-01,,PASS
+APP-0186,Historical reconciliation,Pricing decision: 2017-08-02,,PASS
+APP-0187,Historical reconciliation,Pricing decision: 2017-08-03,,PASS
+APP-0188,Historical reconciliation,Pricing decision: 2017-08-04,,PASS
+APP-0189,Historical reconciliation,Pricing decision: 2017-08-05,,PASS
+APP-0190,Historical reconciliation,Pricing decision: 2017-08-06,,PASS
+APP-0191,Historical reconciliation,Pricing decision: 2017-08-07,,PASS
+APP-0192,Historical reconciliation,Pricing decision: 2017-08-08,,PASS
+APP-0193,Historical reconciliation,Pricing decision: 2017-08-09,,PASS
+APP-0194,Historical reconciliation,Pricing decision: 2017-08-10,,PASS
+APP-0195,Historical reconciliation,Pricing decision: 2017-08-11,,PASS
+APP-0196,Historical reconciliation,Pricing decision: 2017-08-12,,PASS
+APP-0197,Historical reconciliation,Pricing decision: 2017-08-13,,PASS
+APP-0198,Historical reconciliation,Pricing decision: 2017-08-14,,PASS
+APP-0199,Historical reconciliation,Pricing decision: 2017-08-15,,PASS
+APP-0200,Historical reconciliation,Pricing decision: 2017-08-16,,PASS
+APP-0201,Historical reconciliation,Pricing decision: 2017-08-17,,PASS
+APP-0202,Historical reconciliation,Pricing decision: 2017-08-18,,PASS
+APP-0203,Historical reconciliation,Pricing decision: 2017-08-19,,PASS
+APP-0204,Historical reconciliation,Pricing decision: 2017-08-20,,PASS
+APP-0205,Historical reconciliation,Pricing decision: 2017-08-21,,PASS
+APP-0206,Historical reconciliation,Pricing decision: 2017-08-22,,PASS
+APP-0207,Historical reconciliation,Pricing decision: 2017-08-23,,PASS
+APP-0208,Historical reconciliation,Pricing decision: 2017-08-24,,PASS
+APP-0209,Historical reconciliation,Pricing decision: 2017-08-25,,PASS
+APP-0210,Historical reconciliation,Pricing decision: 2017-08-26,,PASS
+APP-0211,Historical reconciliation,Pricing decision: 2017-08-27,,PASS
+APP-0212,Historical reconciliation,Pricing decision: 2017-08-28,,PASS
+APP-0213,Historical reconciliation,Pricing decision: 2017-08-29,,PASS
+APP-0214,Historical reconciliation,Pricing decision: 2017-08-30,,PASS
+APP-0215,Historical reconciliation,Pricing decision: 2017-08-31,,PASS
+APP-0216,Invalid request,Malformed stay date,Enter the stay date in YYYY-MM-DD format.,PASS
+APP-0217,Invalid request,Impossible calendar date,Select a valid calendar stay date.,PASS
+APP-0218,Invalid request,Missing stay date value,Select a valid stay date.,PASS
+APP-0219,Invalid request,Negative bookings,Existing reservations must be a non-negative whole number.,PASS
+APP-0220,Invalid request,Fractional bookings,Existing reservations must be a non-negative whole number.,PASS
+APP-0221,Invalid request,Boolean bookings,Existing reservations must be a numeric value.,PASS
+APP-0222,Invalid request,Text bookings,Existing reservations must be a numeric value.,PASS
+APP-0223,Invalid request,Negative seven-day demand,Historical 7-day demand cannot be negative.,PASS
+APP-0224,Invalid request,Negative thirty-day demand,Historical 30-day demand cannot be negative.,PASS
+APP-0225,Invalid request,Missing demand value,Historical 7-day demand must be a numeric value.,PASS
+APP-0226,Invalid request,NaN historical demand,Historical 7-day demand must be a finite numeric value.,PASS
+APP-0227,Invalid request,Infinite historical demand,Historical 30-day demand must be a finite numeric value.,PASS
+APP-0228,Invalid request,Zero historical ADR,Historical 30-day ADR must be greater than zero.,PASS
+APP-0229,Invalid request,Negative historical ADR,Historical 30-day ADR must be greater than zero.,PASS
+APP-0230,Invalid request,Retention below zero,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,PASS
+APP-0231,Invalid request,Retention above one,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,PASS
+APP-0232,Invalid request,Retention supplied as percentage,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,PASS
+APP-0233,Invalid request,Combined invalid inputs,Existing reservations must be a non-negative whole number.,PASS
+APP-0234,Invalid request,Missing required input: stay_date,Missing required pricing inputs: stay_date,PASS
+APP-0235,Invalid request,Missing required input: rooms_on_books,Missing required pricing inputs: rooms_on_books,PASS
+APP-0236,Invalid request,Missing required input: historical_demand_7d,Missing required pricing inputs: historical_demand_7d,PASS
+APP-0237,Invalid request,Missing required input: historical_demand_30d,Missing required pricing inputs: historical_demand_30d,PASS
+APP-0238,Invalid request,Missing required input: historical_adr_30d,Missing required pricing inputs: historical_adr_30d,PASS
+APP-0239,Invalid request,Missing required input: historical_retention_rate,Missing required pricing inputs: historical_retention_rate,PASS
+APP-0240,Invalid request,Null request,Pricing inputs must be provided as a dictionary.,PASS
+APP-0241,Invalid request,List request,Pricing inputs must be provided as a dictionary.,PASS
+APP-0242,Invalid request,String request,Pricing inputs must be provided as a dictionary.,PASS
+APP-0243,Invalid request,Empty request,"Missing required pricing inputs: stay_date, rooms_on_books, historical_demand_7d, historical_demand_30d, historical_adr_30d, historical_retention_rate",PASS
+APP-0244,Invalid request,Unexpected input field,Unsupported pricing inputs: unexpected_field,PASS
+APP-0245,Invalid request,Zero hotel capacity,Hotel capacity must be a positive whole number.,PASS
+APP-0246,Invalid request,Negative hotel capacity,Hotel capacity must be a positive whole number.,PASS
+APP-0247,Invalid request,Fractional hotel capacity,Hotel capacity must be a positive whole number.,PASS
+APP-0248,Invalid request,Boolean hotel capacity,Hotel capacity must be a positive whole number.,PASS
+APP-0249,Invalid request,Positive price elasticity,Price elasticity must be zero or negative under the approved demand response framework.,PASS
+APP-0250,Invalid request,Nonfinite price elasticity,Price elasticity must be finite.,PASS
+APP-0251,Invalid request,Zero minimum multiplier,Minimum price multiplier must be greater than zero.,PASS
+APP-0252,Invalid request,Reversed price bounds,Minimum candidate price cannot exceed maximum candidate price.,PASS
+APP-0253,Invalid request,Reference price excluded,The candidate price range must include the reference price.,PASS
+APP-0254,Invalid request,Zero price increment,Price increment must be greater than zero.,PASS
+APP-0255,Invalid request,Negative price increment,Price increment must be greater than zero.,PASS
+APP-0256,Invalid request,Excessive candidate grid,Candidate price grid is too large. Increase the price increment or narrow the permitted price range.,PASS
+APP-0257,Invalid request,Dictionary instead of PricingAssumptions,Provide a valid PricingAssumptions configuration.,PASS
+APP-0258,Positive and boundary scenarios,Default pricing decision,,PASS
+APP-0259,Positive and boundary scenarios,Price-insensitive demand,,PASS
+APP-0260,Positive and boundary scenarios,Unit elasticity,,PASS
+APP-0261,Positive and boundary scenarios,More elastic demand,,PASS
+APP-0262,Positive and boundary scenarios,Fixed reference price,,PASS
+APP-0263,Positive and boundary scenarios,Zero existing bookings,,PASS
+APP-0264,Positive and boundary scenarios,Zero retention,,PASS
+APP-0265,Positive and boundary scenarios,Full retention,,PASS
+APP-0266,Positive and boundary scenarios,Exactly full hotel,,PASS
+APP-0267,Positive and boundary scenarios,Expected capacity conflict,,PASS
+APP-0268,Positive and boundary scenarios,Booking exposure without expected conflict,,PASS
+APP-0269,Positive and boundary scenarios,Historical ADR outside training support,,PASS
+APP-0270,Positive and boundary scenarios,Combined high bookings and limited capacity,,PASS
+APP-0271,Positive and boundary scenarios,Leap-year calendar input,,PASS
+APP-0272,Positive and boundary scenarios,Year-boundary calendar input,,PASS
+APP-0273,Benchmark guardrails,Default price bounds,,PASS
+APP-0274,Benchmark guardrails,Fixed reference price,,PASS
+APP-0275,Benchmark guardrails,Narrow price bounds,,PASS
+APP-0276,Benchmark guardrails,Discount-only price bounds,,PASS
+APP-0277,Benchmark guardrails,Premium-only price bounds,,PASS
+APP-0278,Repeatability,Repeated validated_input,,PASS
+APP-0279,Repeatability,Repeated candidate_simulation,,PASS
+APP-0280,Repeatability,Repeated scenario_evaluations,,PASS
+APP-0281,Repeatability,Repeated benchmark_comparison,,PASS
+APP-0282,Repeatability,Repeated validation,,PASS
+APP-0283,Repeatability,Repeated application KPIs,,PASS
+APP-0284,Repeatability,Repeated warning messages,,PASS
+APP-0285,Repeatability,Repeated business interpretation,,PASS
+APP-0286,Immutability,Returned results cannot alter later pricing decisions,,PASS
+APP-0287,Immutability,Original user inputs remain unchanged,,PASS
+APP-0288,Immutability,Original business assumptions remain unchanged,,PASS
+APP-0289,Artifact integrity,Runtime artifact checksums remain unchanged,,PASS
+APP-0290,Artifact integrity,Default business assumptions remain unchanged,,PASS

@@ -1,0 +1,10 @@
+Feature,Auxiliary R Squared,VIF,Assessment
+month,0.9934085283242945,151.71118821396792,High multicollinearity
+day_of_year,0.9931173530168704,145.29293779721118,High multicollinearity
+historical_demand_30d,0.8800984106864665,8.340173017932868,Below screening threshold
+historical_adr_30d,0.875175729404198,8.011262515109227,Below screening threshold
+historical_demand_7d,0.8608482157053021,7.186397250086167,Below screening threshold
+historical_retention_rate,0.8361334459663252,6.10252657045866,Below screening threshold
+day_of_week,0.6335744614019847,2.729067422063731,Below screening threshold
+is_weekend,0.6321406542150219,2.7184303225084343,Below screening threshold
+rooms_on_books,0.4773669908264915,1.9133885201422682,Below screening threshold

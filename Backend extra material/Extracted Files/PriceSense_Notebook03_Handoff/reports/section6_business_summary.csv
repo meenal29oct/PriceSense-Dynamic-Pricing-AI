@@ -1,0 +1,18 @@
+Business Metric,Result,Interpretation
+Original candidate observations,616,Original population preserved
+Preliminary eligible observations,597,Before temporal purging
+Initial fitting cutoff,2017-01-29,First validation decision date
+Model selection cutoff,2017-05-01,First test decision date
+Initial training observations,358,Complete and mature by initial fitting cutoff
+Validation selection observations,56,Complete and mature by selection cutoff
+Final refit observations,468,Eligible training and validation observations
+Held-out test observations,93,Reserved for final evaluation
+Recovered training observations,54,Previously immature outcomes available by final refit
+Initial training temporal exclusions,54,Unavailable labels at initial fitting cutoff
+Validation temporal exclusions,36,Unavailable labels at model selection cutoff
+Final refit temporal exclusions,36,Unavailable labels at final refitting cutoff
+Approved forecasting predictors,9,Strict predictor allowlist
+Analytical validation,30/30,Temporal consistency checks
+Controlled edge-case validation,23/23,Temporal boundary and invalid input tests
+Temporal eligibility completed,True,Observation-specific outcome maturity enforced
+Model readiness,False,Feature quality and additional validation pending

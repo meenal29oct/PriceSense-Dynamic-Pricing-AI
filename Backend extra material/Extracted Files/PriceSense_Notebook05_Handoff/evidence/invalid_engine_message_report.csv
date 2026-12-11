@@ -1,0 +1,69 @@
+Test ID,Category,Description,Observed Message,Inference Calls,Result
+E2E-0030,Invalid user input,Negative reservations,Existing reservations must be a non-negative whole number.,0.0,PASS
+E2E-0031,Invalid user input,Fractional reservations,Existing reservations must be a non-negative whole number.,0.0,PASS
+E2E-0032,Invalid user input,Boolean reservations,Existing reservations must be a numeric value.,0.0,PASS
+E2E-0033,Invalid user input,Text reservations,Existing reservations must be a numeric value.,0.0,PASS
+E2E-0034,Invalid user input,Missing reservation value,Existing reservations must be a numeric value.,0.0,PASS
+E2E-0035,Invalid user input,Infinite reservations,Existing reservations must be a finite numeric value.,0.0,PASS
+E2E-0036,Invalid user input,NaN reservations,Existing reservations must be a finite numeric value.,0.0,PASS
+E2E-0037,Invalid user input,Negative seven-day demand,Historical 7-day demand cannot be negative.,0.0,PASS
+E2E-0038,Invalid user input,Infinite seven-day demand,Historical 7-day demand must be a finite numeric value.,0.0,PASS
+E2E-0039,Invalid user input,Text seven-day demand,Historical 7-day demand must be a numeric value.,0.0,PASS
+E2E-0040,Invalid user input,Boolean seven-day demand,Historical 7-day demand must be a numeric value.,0.0,PASS
+E2E-0041,Invalid user input,Negative thirty-day demand,Historical 30-day demand cannot be negative.,0.0,PASS
+E2E-0042,Invalid user input,NaN thirty-day demand,Historical 30-day demand must be a finite numeric value.,0.0,PASS
+E2E-0043,Invalid user input,Complex thirty-day demand,Historical 30-day demand must be a numeric value.,0.0,PASS
+E2E-0044,Invalid user input,Zero historical ADR,Historical 30-day ADR must be greater than zero.,0.0,PASS
+E2E-0045,Invalid user input,Negative historical ADR,Historical 30-day ADR must be greater than zero.,0.0,PASS
+E2E-0046,Invalid user input,Infinite historical ADR,Historical 30-day ADR must be a finite numeric value.,0.0,PASS
+E2E-0047,Invalid user input,NaN historical ADR,Historical 30-day ADR must be a finite numeric value.,0.0,PASS
+E2E-0048,Invalid user input,Text historical ADR,Historical 30-day ADR must be a numeric value.,0.0,PASS
+E2E-0049,Invalid user input,Negative retention rate,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,0.0,PASS
+E2E-0050,Invalid user input,Retention rate above one,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,0.0,PASS
+E2E-0051,Invalid user input,Percentage supplied instead of proportion,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,0.0,PASS
+E2E-0052,Invalid user input,Infinite retention rate,Historical retention rate must be a finite numeric value.,0.0,PASS
+E2E-0053,Invalid user input,Boolean retention rate,Historical retention rate must be a numeric value.,0.0,PASS
+E2E-0054,Invalid user input,Missing retention value,Historical retention rate must be a numeric value.,0.0,PASS
+E2E-0055,Invalid user input,Impossible calendar date,Select a valid calendar stay date.,0.0,PASS
+E2E-0056,Invalid user input,Invalid date format,Enter the stay date in YYYY-MM-DD format.,0.0,PASS
+E2E-0057,Invalid user input,Invalid leap date,Select a valid calendar stay date.,0.0,PASS
+E2E-0058,Invalid user input,Empty stay date,Enter the stay date in YYYY-MM-DD format.,0.0,PASS
+E2E-0059,Invalid user input,Missing stay date value,Select a valid stay date.,0.0,PASS
+E2E-0060,Invalid user input,Numeric stay date,Select a valid stay date.,0.0,PASS
+E2E-0061,Invalid user input,Date with time component,Select a calendar date without a time component.,0.0,PASS
+E2E-0062,Invalid user input,Timezone-aware date,Stay date must not contain timezone information.,0.0,PASS
+E2E-0063,Missing input,Missing required field: stay_date,Missing required pricing inputs: stay_date,0.0,PASS
+E2E-0064,Missing input,Missing required field: rooms_on_books,Missing required pricing inputs: rooms_on_books,0.0,PASS
+E2E-0065,Missing input,Missing required field: historical_demand_7d,Missing required pricing inputs: historical_demand_7d,0.0,PASS
+E2E-0066,Missing input,Missing required field: historical_demand_30d,Missing required pricing inputs: historical_demand_30d,0.0,PASS
+E2E-0067,Missing input,Missing required field: historical_adr_30d,Missing required pricing inputs: historical_adr_30d,0.0,PASS
+E2E-0068,Missing input,Missing required field: historical_retention_rate,Missing required pricing inputs: historical_retention_rate,0.0,PASS
+E2E-0069,Malformed request,Empty request,"Missing required pricing inputs: stay_date, rooms_on_books, historical_demand_7d, historical_demand_30d, historical_adr_30d, historical_retention_rate",0.0,PASS
+E2E-0070,Malformed request,List instead of dictionary,Pricing inputs must be provided as a dictionary.,0.0,PASS
+E2E-0071,Malformed request,Null request,Pricing inputs must be provided as a dictionary.,0.0,PASS
+E2E-0072,Malformed request,Realized target supplied,Unsupported pricing inputs: actual_new_occupied_rooms,0.0,PASS
+E2E-0073,Malformed request,Manually supplied calendar predictor,Unsupported pricing inputs: day_of_week,0.0,PASS
+E2E-0074,Malformed request,Unexpected decision date,Unsupported pricing inputs: decision_date,0.0,PASS
+E2E-0075,Invalid business assumption,Zero hotel capacity,Hotel capacity must be a positive whole number.,0.0,PASS
+E2E-0076,Invalid business assumption,Negative hotel capacity,Hotel capacity must be a positive whole number.,0.0,PASS
+E2E-0077,Invalid business assumption,Fractional capacity,Hotel capacity must be a positive whole number.,0.0,PASS
+E2E-0078,Invalid business assumption,Boolean capacity,Hotel capacity must be a positive whole number.,0.0,PASS
+E2E-0079,Invalid business assumption,Text capacity,Hotel capacity must be a positive whole number.,0.0,PASS
+E2E-0080,Invalid business assumption,Positive elasticity,Price elasticity must be zero or negative under the approved demand response framework.,0.0,PASS
+E2E-0081,Invalid business assumption,Infinite elasticity,Price elasticity must be finite.,0.0,PASS
+E2E-0082,Invalid business assumption,NaN elasticity,Price elasticity must be finite.,0.0,PASS
+E2E-0083,Invalid business assumption,Boolean elasticity,Price elasticity must be numeric.,0.0,PASS
+E2E-0084,Invalid business assumption,Zero minimum multiplier,Minimum price multiplier must be greater than zero.,0.0,PASS
+E2E-0085,Invalid business assumption,Negative minimum multiplier,Minimum price multiplier must be greater than zero.,0.0,PASS
+E2E-0086,Invalid business assumption,Minimum multiplier above reference,The candidate price range must include the reference price.,0.0,PASS
+E2E-0087,Invalid business assumption,Maximum multiplier below reference,The candidate price range must include the reference price.,0.0,PASS
+E2E-0088,Invalid business assumption,Infinite maximum multiplier,Maximum price multiplier must be finite.,0.0,PASS
+E2E-0089,Invalid business assumption,Reversed price guardrails,Minimum candidate price cannot exceed maximum candidate price.,0.0,PASS
+E2E-0090,Invalid business assumption,Zero price increment,Price increment must be greater than zero.,0.0,PASS
+E2E-0091,Invalid business assumption,Negative price increment,Price increment must be greater than zero.,0.0,PASS
+E2E-0092,Invalid business assumption,NaN price increment,Price increment must be finite.,0.0,PASS
+E2E-0093,Invalid business assumption,Excessive candidate count,Candidate price grid is too large. Increase the price increment or narrow the permitted price range.,0.0,PASS
+E2E-0094,Invalid business assumption,Numerically unsupported elasticity,The selected elasticity and price boundaries produce an unsupported numerical demand response. Use less extreme business assumptions.,0.0,PASS
+E2E-0095,Invalid business assumption,Overflowing price boundaries,Calculated price boundaries must be finite. Reduce the reference price or price multipliers.,0.0,PASS
+E2E-0096,Invalid business assumption,Dictionary instead of PricingAssumptions,Provide a valid PricingAssumptions configuration.,0.0,PASS
+E2E-0105,Combined invalid,Multiple invalid predictors and assumptions,Hotel capacity must be a positive whole number.,0.0,PASS

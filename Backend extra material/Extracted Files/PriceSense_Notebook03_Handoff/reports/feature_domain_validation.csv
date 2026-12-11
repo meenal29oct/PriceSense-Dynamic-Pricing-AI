@@ -1,0 +1,10 @@
+Feature,Valid Observations,Invalid Observations,Result
+day_of_week,358,0,PASS
+month,358,0,PASS
+is_weekend,358,0,PASS
+day_of_year,358,0,PASS
+rooms_on_books,358,0,PASS
+historical_demand_7d,358,0,PASS
+historical_demand_30d,358,0,PASS
+historical_adr_30d,358,0,PASS
+historical_retention_rate,358,0,PASS

@@ -1,0 +1,15 @@
+Section,Test Type,Total_Checks,Passed_Checks,Failed_Checks,Pass_Rate_Pct
+2,Analytical,14,14,0,100.0
+3,Analytical,16,16,0,100.0
+3,Edge case,19,19,0,100.0
+4,Analytical,13,13,0,100.0
+5,Analytical,15,15,0,100.0
+5,Edge case,7,7,0,100.0
+6,Analytical,25,25,0,100.0
+6,Edge case,20,20,0,100.0
+7,Analytical,27,27,0,100.0
+7,Edge case,12,12,0,100.0
+8,Analytical,23,23,0,100.0
+8,Edge case,22,22,0,100.0
+9,Analytical,24,24,0,100.0
+9,Edge case,9,9,0,100.0

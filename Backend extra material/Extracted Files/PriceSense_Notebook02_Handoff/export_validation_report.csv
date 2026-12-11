@@ -1,0 +1,74 @@
+Test ID,Description,Result
+EDA-EXPORT-DATA-001,Parquet round-trip equality: city_hotel_cleaned_reservations,PASS
+EDA-EXPORT-DATA-002,Parquet round-trip equality: realized_room_nights_primary,PASS
+EDA-EXPORT-DATA-003,Parquet round-trip equality: realized_room_nights_deduplicated,PASS
+EDA-EXPORT-DATA-004,Parquet round-trip equality: full_booking_snapshots,PASS
+EDA-EXPORT-DATA-005,Parquet round-trip equality: daily_realized_demand,PASS
+EDA-EXPORT-DATA-006,Parquet round-trip equality: daily_eda_population,PASS
+EDA-EXPORT-DATA-007,Parquet round-trip equality: daily_candidate_population,PASS
+EDA-EXPORT-DATA-008,Parquet round-trip equality: daily_primary_snapshot_summary,PASS
+EDA-EXPORT-DATA-009,Parquet round-trip equality: daily_deduplicated_snapshot_summary,PASS
+EDA-EXPORT-DATA-010,Parquet round-trip equality: preliminary_benchmark_source,PASS
+EDA-EXPORT-DATA-011,Parquet round-trip equality: preliminary_benchmark_predictions,PASS
+EDA-EXPORT-DATA-012,Parquet round-trip equality: preliminary_retention_predictions,PASS
+EDA-EXPORT-DATA-013,Parquet round-trip equality: daily_cross_section_reconciliation,PASS
+EDA-EXPORT-REPORT-001,CSV report structure: executive_findings,PASS
+EDA-EXPORT-REPORT-002,CSV report structure: business_recommendations,PASS
+EDA-EXPORT-REPORT-003,CSV report structure: core_data_inventory,PASS
+EDA-EXPORT-REPORT-004,CSV report structure: primary_data_dictionary,PASS
+EDA-EXPORT-REPORT-005,CSV report structure: historical_coverage_summary,PASS
+EDA-EXPORT-REPORT-006,CSV report structure: chronological_split_summary,PASS
+EDA-EXPORT-REPORT-007,CSV report structure: daily_demand_summary,PASS
+EDA-EXPORT-REPORT-008,CSV report structure: analytical_window_summary,PASS
+EDA-EXPORT-REPORT-009,CSV report structure: monthly_demand_summary,PASS
+EDA-EXPORT-REPORT-010,CSV report structure: monthly_seasonality_summary,PASS
+EDA-EXPORT-REPORT-011,CSV report structure: weekday_demand_summary,PASS
+EDA-EXPORT-REPORT-012,CSV report structure: weekday_weekend_summary,PASS
+EDA-EXPORT-REPORT-013,CSV report structure: training_monthly_summary,PASS
+EDA-EXPORT-REPORT-014,CSV report structure: training_weekday_summary,PASS
+EDA-EXPORT-REPORT-015,CSV report structure: demand_band_summary,PASS
+EDA-EXPORT-REPORT-016,CSV report structure: pricing_coverage_summary,PASS
+EDA-EXPORT-REPORT-017,CSV report structure: adr_distribution_summary,PASS
+EDA-EXPORT-REPORT-018,CSV report structure: monthly_pricing_summary,PASS
+EDA-EXPORT-REPORT-019,CSV report structure: overall_correlation_summary,PASS
+EDA-EXPORT-REPORT-020,CSV report structure: adjusted_correlation_summary,PASS
+EDA-EXPORT-REPORT-021,CSV report structure: pricing_duplicate_sensitivity_summary,PASS
+EDA-EXPORT-REPORT-022,CSV report structure: reservation_outcome_summary,PASS
+EDA-EXPORT-REPORT-023,CSV report structure: lead_time_outcome_summary,PASS
+EDA-EXPORT-REPORT-024,CSV report structure: retention_cohort_summary,PASS
+EDA-EXPORT-REPORT-025,CSV report structure: monthly_retention_summary,PASS
+EDA-EXPORT-REPORT-026,CSV report structure: retention_by_demand_band,PASS
+EDA-EXPORT-REPORT-027,CSV report structure: snapshot_duplicate_sensitivity_summary,PASS
+EDA-EXPORT-REPORT-028,CSV report structure: forecast_feature_contract,PASS
+EDA-EXPORT-REPORT-029,CSV report structure: approved_feature_definitions,PASS
+EDA-EXPORT-REPORT-030,CSV report structure: modeling_implications,PASS
+EDA-EXPORT-REPORT-031,CSV report structure: benchmark_performance_summary,PASS
+EDA-EXPORT-REPORT-032,CSV report structure: retention_baseline_performance,PASS
+EDA-EXPORT-REPORT-033,CSV report structure: historical_benchmark_example,PASS
+EDA-EXPORT-REPORT-034,CSV report structure: preliminary_temporal_eligibility,PASS
+EDA-EXPORT-REPORT-035,CSV report structure: cross_section_reconciliation_summary,PASS
+EDA-EXPORT-REPORT-036,CSV report structure: temporal_perturbation_report,PASS
+EDA-EXPORT-REPORT-037,CSV report structure: final_eda_validation_report,PASS
+EDA-EXPORT-REPORT-038,CSV report structure: final_eda_validation_summary,PASS
+EDA-EXPORT-REPORT-039,CSV report structure: final_eda_validation_by_section,PASS
+EDA-EXPORT-REPORT-040,CSV report structure: downstream_readiness_register,PASS
+EDA-EXPORT-REPORT-041,CSV report structure: eda_residual_risk_register,PASS
+EDA-EXPORT-REPORT-042,CSV report structure: section9_business_summary,PASS
+EDA-EXPORT-REPORT-043,CSV report structure: section7_business_summary,PASS
+EDA-EXPORT-REPORT-044,CSV report structure: section7_edge_validation_report,PASS
+EDA-EXPORT-REPORT-045,CSV report structure: section7_validation_report,PASS
+EDA-EXPORT-001,Exported configuration matches original,PASS
+EDA-EXPORT-002,Forecast horizon remains unchanged,PASS
+EDA-EXPORT-003,Forecast target remains unchanged,PASS
+EDA-EXPORT-004,Approved feature contract remains unchanged,PASS
+EDA-EXPORT-005,Utility module checksum matches original,PASS
+EDA-EXPORT-006,All registered artifacts exist,PASS
+EDA-EXPORT-007,All registered artifact checksums match,PASS
+EDA-EXPORT-008,Registered artifact paths are unique,PASS
+EDA-EXPORT-009,Full historical snapshot data is preserved,PASS
+EDA-EXPORT-010,All previous EDA checks passed,PASS
+EDA-EXPORT-011,Feature engineering readiness is correctly reported,PASS
+EDA-EXPORT-012,Model readiness is not overstated,PASS
+EDA-EXPORT-013,Application readiness is not overstated,PASS
+EDA-EXPORT-014,Original cleaned reservation dataset remains unchanged,PASS
+EDA-EXPORT-015,Historical outcome purging remains mandatory,PASS

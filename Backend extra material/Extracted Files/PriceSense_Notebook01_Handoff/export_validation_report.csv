@@ -1,0 +1,17 @@
+Test ID,Validation,Passed,Result
+EXP-001,Primary export record count preserved,True,PASS
+EXP-002,Primary export column names preserved,True,PASS
+EXP-003,Primary export data types preserved,True,PASS
+EXP-004,Primary export values preserved,True,PASS
+EXP-005,City Hotel export record count preserved,True,PASS
+EXP-006,City Hotel export contains only selected hotel,True,PASS
+EXP-007,City Hotel export values preserved,True,PASS
+EXP-008,City Hotel source row IDs remain unique,True,PASS
+EXP-009,Primary data dictionary covers all exported columns,True,PASS
+EXP-010,Realized room-night proxy reconciles,True,PASS
+EXP-011,Supplementary export values preserved,True,PASS
+EXP-012,All registered export files exist,True,PASS
+EXP-013,All registered file checksums match,True,PASS
+EXP-014,Exported forecast horizon is correct,True,PASS
+EXP-015,Exported data is identified as not model-ready,True,PASS
+EXP-016,Exported configuration matches original,True,PASS

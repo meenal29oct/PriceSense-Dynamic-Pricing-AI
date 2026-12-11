@@ -1,0 +1,22 @@
+Test ID,Description,Result
+FE-SETUP-001,Approved handoff archive checksum matches,PASS
+FE-SETUP-002,All registered artifact integrity checks passed,PASS
+FE-SETUP-003,All required datasets loaded,PASS
+FE-SETUP-004,City Hotel source record count reconciles,PASS
+FE-SETUP-005,Source reservation identifiers are unique and nonmissing,PASS
+FE-SETUP-006,Only City Hotel reservations are present,PASS
+FE-SETUP-007,Full historical snapshot population preserved,PASS
+FE-SETUP-008,Candidate calendar contains all expected dates,PASS
+FE-SETUP-009,Candidate stay dates are unique,PASS
+FE-SETUP-010,Candidate decision horizon is correct,PASS
+FE-SETUP-011,Approved feature contract matches configuration,PASS
+FE-SETUP-012,No prohibited predictors in approved feature contract,PASS
+FE-SETUP-013,Prediction target excluded from approved predictors,PASS
+FE-SETUP-014,Previous EDA validation results reconcile,PASS
+FE-SETUP-015,Previous export validation results passed,PASS
+FE-SETUP-016,All business reconciliation metrics match,PASS
+FE-SETUP-017,Daily forecasting targets reconcile,PASS
+FE-SETUP-018,Shared utility functions are available,PASS
+FE-SETUP-019,Working reservation copy matches original source,PASS
+FE-SETUP-020,Temporal purging remains mandatory,PASS
+FE-SETUP-021,Model readiness is not overstated,PASS

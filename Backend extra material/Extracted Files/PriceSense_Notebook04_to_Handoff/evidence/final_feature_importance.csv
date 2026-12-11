@@ -1,0 +1,10 @@
+Feature,Impurity Importance,Permutation MAE Increase,Permutation Standard Deviation,Interpretation
+rooms_on_books,0.5534108976415053,6.916348882030084,0.7928126305301654,Predictive association; not causal
+day_of_week,0.03505192426994777,0.20960129666510213,0.08696840077396113,Predictive association; not causal
+is_weekend,0.004023112782385443,0.009763598982742571,0.01582962759104211,Predictive association; not causal
+historical_adr_30d,0.10697751694827733,0.0,9.729507111180987e-16,Predictive association; not causal
+historical_demand_7d,0.025692502495053077,-0.000542018679818046,0.012123306686051539,Predictive association; not causal
+month,0.035988871697806346,-0.0015039283728819797,0.005196902654036843,Predictive association; not causal
+day_of_year,0.18432219456238763,-0.09094092866371421,0.04149682763837358,Predictive association; not causal
+historical_demand_30d,0.02661460564145041,-0.11319941358804311,0.07093308445443648,Predictive association; not causal
+historical_retention_rate,0.02791837396118685,-0.126448829073803,0.04758306232003602,Predictive association; not causal

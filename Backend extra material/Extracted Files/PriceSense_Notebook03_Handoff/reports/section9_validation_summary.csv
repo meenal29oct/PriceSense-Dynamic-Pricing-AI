@@ -1,0 +1,5 @@
+Validation Area,Passed,Total,Failed,Result
+Final dataset integrity,96,96,0,PASS
+Future-information leakage stress testing,24,24,0,PASS
+Positive controls and cutoff boundaries,14,14,0,PASS
+Business input stress testing,31,31,0,PASS

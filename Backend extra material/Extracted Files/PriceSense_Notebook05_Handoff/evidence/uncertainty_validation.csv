@@ -1,0 +1,59 @@
+Check ID,Description,Result
+UNC-001,Section 10 complete,PASS
+UNC-002,Section 11.1 complete,PASS
+UNC-003,555 default scenario evaluations,PASS
+UNC-004,8880 sensitivity scenario evaluations,PASS
+UNC-005,185 default date-level robustness records,PASS
+UNC-006,2960 sensitivity robustness records,PASS
+UNC-007,93 evaluation robustness records,PASS
+UNC-008,Six default financial summary records,PASS
+UNC-009,96 sensitivity financial summary records,PASS
+UNC-010,32 sensitivity robustness summaries,PASS
+UNC-011,16 evaluation sensitivity summaries,PASS
+UNC-012,Default uncertainty evaluations unique,PASS
+UNC-013,Sensitivity uncertainty evaluations unique,PASS
+UNC-014,Default scenario ordering validated,PASS
+UNC-015,Sensitivity scenario ordering validated,PASS
+UNC-016,555 default reconciliation records,PASS
+UNC-017,Default uncertainty reconciliation passed,PASS
+UNC-018,Default baseline recommendation not below reference,PASS
+UNC-019,Sensitivity baseline recommendation not below reference,PASS
+UNC-020,Evaluation support warning dates preserved,PASS
+UNC-021,Sensitivity support warnings preserved,PASS
+UNC-022,Historical empirical coverage preserved,PASS
+UNC-023,Future coverage not guaranteed,PASS
+UNC-024,All evaluation interpretations generated,PASS
+UNC-025,Human pricing review mandatory,PASS
+UNC-026,Automatic price execution unauthorized,PASS
+UNC-027,Original recommendations unchanged,PASS
+UNC-028,Original sensitivity recommendations unchanged,PASS
+UNC-029,Realized target excluded,PASS
+UNC-030,Frozen business configuration verified,PASS
+UNC-031,Original forecasting model unchanged,PASS
+UNC-032,Forecasting artifacts verified,PASS
+UNC-033,Revenue uncertainty figure generated,PASS
+UNC-034,Date-level uncertainty figure generated,PASS
+UNC-035,Robustness heatmap generated,PASS
+UNC-036,Downside heatmap generated,PASS
+UNC-037,Default financial: Core financial outputs finite,PASS
+UNC-038,Default financial: Expected sales nonnegative,PASS
+UNC-039,Default financial: Expected sales respect inventory,PASS
+UNC-040,Default financial: Expected sales respect demand,PASS
+UNC-041,Default financial: Revenue equals price times expected sales,PASS
+UNC-042,Default financial: Opportunity costs nonnegative,PASS
+UNC-043,Default financial: Scenario maximum not below selected revenue,PASS
+UNC-044,Default financial: Opportunity cost reconciles,PASS
+UNC-045,Default financial: Blocked opportunity cost undefined,PASS
+UNC-046,Default financial: Revenue change reconciles,PASS
+UNC-047,Default financial: Downside flags reconcile,PASS
+UNC-048,Sensitivity financial: Core financial outputs finite,PASS
+UNC-049,Sensitivity financial: Expected sales nonnegative,PASS
+UNC-050,Sensitivity financial: Expected sales respect inventory,PASS
+UNC-051,Sensitivity financial: Expected sales respect demand,PASS
+UNC-052,Sensitivity financial: Revenue equals price times expected sales,PASS
+UNC-053,Sensitivity financial: Opportunity costs nonnegative,PASS
+UNC-054,Sensitivity financial: Scenario maximum not below selected revenue,PASS
+UNC-055,Sensitivity financial: Opportunity cost reconciles,PASS
+UNC-056,Sensitivity financial: Blocked opportunity cost undefined,PASS
+UNC-057,Sensitivity financial: Revenue change reconciles,PASS
+UNC-058,Sensitivity financial: Downside flags reconcile,PASS

@@ -1,0 +1,342 @@
+Test ID,Category,Description,Inference Calls,Execution Seconds,Observed Message,Result
+E2E-0001,Positive,Default historical pricing decision,1.0,0.48679311900014,Conditional recommendation with warnings,PASS
+E2E-0002,Positive,Less elastic demand,1.0,0.48314684300021327,Conditional recommendation,PASS
+E2E-0003,Positive,Unit elastic demand,1.0,0.4517617680003241,Conditional recommendation,PASS
+E2E-0004,Positive,Highly elastic demand,1.0,0.8185983769999439,Conditional recommendation with warnings,PASS
+E2E-0005,Positive,Perfectly inelastic demand,1.0,0.4106186369999705,Conditional recommendation,PASS
+E2E-0006,Positive,Alternative capacity: 230 rooms,1.0,0.4874090029998115,Conditional recommendation with warnings,PASS
+E2E-0007,Positive,Alternative capacity: 275 rooms,1.0,0.35427407099996344,Conditional recommendation,PASS
+E2E-0008,Positive,Alternative capacity: 300 rooms,1.0,0.35005306400034897,Conditional recommendation,PASS
+E2E-0009,Positive,Alternative price increment,1.0,0.3428771369999595,Conditional recommendation with warnings,PASS
+E2E-0010,Positive,Valid weekend stay date,1.0,0.45189041899993754,Conditional recommendation with warnings,PASS
+E2E-0011,Positive,Valid weekday stay date,1.0,0.43630889100040804,Conditional recommendation with warnings,PASS
+E2E-0012,Positive,Valid leap-year stay date,1.0,0.38992339600008563,Conditional recommendation with warnings,PASS
+E2E-0013,Boundary and operational,Zero existing reservations,1.0,0.430333790000077,Conditional recommendation with warnings,PASS
+E2E-0014,Boundary and operational,Zero historical seven-day demand,1.0,0.38792923700020765,Conditional recommendation with warnings,PASS
+E2E-0015,Boundary and operational,Zero historical thirty-day demand,1.0,0.36688885700004903,Conditional recommendation with warnings,PASS
+E2E-0016,Boundary and operational,Zero retention rate,1.0,0.47901778200048284,Conditional recommendation with warnings,PASS
+E2E-0017,Boundary and operational,Full retention rate,1.0,0.6120133240001451,Conditional recommendation with warnings,PASS
+E2E-0018,Boundary and operational,Exactly full hotel,1.0,0.7435543720002897,No actionable recommendation,PASS
+E2E-0019,Boundary and operational,Expected retained reservations exceed capacity,1.0,0.7176998969998749,No actionable recommendation,PASS
+E2E-0020,Boundary and operational,Gross bookings exceed capacity but retained bookings do not,1.0,0.734038350999981,Conditional recommendation with warnings,PASS
+E2E-0021,Boundary and operational,One remaining available room,1.0,0.8558737450002809,Conditional recommendation with warnings,PASS
+E2E-0022,Boundary and operational,Minimum positive hotel capacity,1.0,0.7638313979996383,Conditional recommendation with warnings,PASS
+E2E-0023,Boundary and operational,Fixed price guardrails,1.0,0.6619729680005548,Conditional recommendation,PASS
+E2E-0024,Boundary and operational,Narrow symmetric price guardrails,1.0,0.35548347900021326,Conditional recommendation,PASS
+E2E-0025,Boundary and operational,Discount-only guardrails,1.0,0.37782101099946885,Conditional recommendation with warnings,PASS
+E2E-0026,Boundary and operational,Premium-only guardrails,1.0,0.39903197700004966,Conditional recommendation,PASS
+E2E-0027,Boundary and operational,Increment larger than entire price range,1.0,0.36225894000017433,Conditional recommendation,PASS
+E2E-0028,Boundary and operational,Historical ADR above training range,1.0,0.38901145399995585,Conditional recommendation with warnings,PASS
+E2E-0029,Boundary and operational,Historical ADR below training range,1.0,0.3808349460005047,Conditional recommendation with warnings,PASS
+E2E-0030,Invalid user input,Negative reservations,0.0,0.0007341869995798334,Existing reservations must be a non-negative whole number.,PASS
+E2E-0031,Invalid user input,Fractional reservations,0.0,0.0004313200006436091,Existing reservations must be a non-negative whole number.,PASS
+E2E-0032,Invalid user input,Boolean reservations,0.0,0.00042402500002935994,Existing reservations must be a numeric value.,PASS
+E2E-0033,Invalid user input,Text reservations,0.0,0.00034987700018973555,Existing reservations must be a numeric value.,PASS
+E2E-0034,Invalid user input,Missing reservation value,0.0,0.00038094599949545227,Existing reservations must be a numeric value.,PASS
+E2E-0035,Invalid user input,Infinite reservations,0.0,0.0003450579997661407,Existing reservations must be a finite numeric value.,PASS
+E2E-0036,Invalid user input,NaN reservations,0.0,0.0003494709999358747,Existing reservations must be a finite numeric value.,PASS
+E2E-0037,Invalid user input,Negative seven-day demand,0.0,0.00040330799947696505,Historical 7-day demand cannot be negative.,PASS
+E2E-0038,Invalid user input,Infinite seven-day demand,0.0,0.00035277599999972153,Historical 7-day demand must be a finite numeric value.,PASS
+E2E-0039,Invalid user input,Text seven-day demand,0.0,0.0003600979998736875,Historical 7-day demand must be a numeric value.,PASS
+E2E-0040,Invalid user input,Boolean seven-day demand,0.0,0.0003886900003635674,Historical 7-day demand must be a numeric value.,PASS
+E2E-0041,Invalid user input,Negative thirty-day demand,0.0,0.0004087489996891236,Historical 30-day demand cannot be negative.,PASS
+E2E-0042,Invalid user input,NaN thirty-day demand,0.0,0.00046340500011865515,Historical 30-day demand must be a finite numeric value.,PASS
+E2E-0043,Invalid user input,Complex thirty-day demand,0.0,0.00038899100036360323,Historical 30-day demand must be a numeric value.,PASS
+E2E-0044,Invalid user input,Zero historical ADR,0.0,0.0007499510002162424,Historical 30-day ADR must be greater than zero.,PASS
+E2E-0045,Invalid user input,Negative historical ADR,0.0,0.00042647300051612547,Historical 30-day ADR must be greater than zero.,PASS
+E2E-0046,Invalid user input,Infinite historical ADR,0.0,0.00042782200034707785,Historical 30-day ADR must be a finite numeric value.,PASS
+E2E-0047,Invalid user input,NaN historical ADR,0.0,0.00036875800014968263,Historical 30-day ADR must be a finite numeric value.,PASS
+E2E-0048,Invalid user input,Text historical ADR,0.0,0.00047462000020459527,Historical 30-day ADR must be a numeric value.,PASS
+E2E-0049,Invalid user input,Negative retention rate,0.0,0.0003899769999406999,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,PASS
+E2E-0050,Invalid user input,Retention rate above one,0.0,0.0004020370006401208,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,PASS
+E2E-0051,Invalid user input,Percentage supplied instead of proportion,0.0,0.0004592339992086636,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,PASS
+E2E-0052,Invalid user input,Infinite retention rate,0.0,0.00038957499964453746,Historical retention rate must be a finite numeric value.,PASS
+E2E-0053,Invalid user input,Boolean retention rate,0.0,0.0012955830006831093,Historical retention rate must be a numeric value.,PASS
+E2E-0054,Invalid user input,Missing retention value,0.0,0.00037426499966386473,Historical retention rate must be a numeric value.,PASS
+E2E-0055,Invalid user input,Impossible calendar date,0.0,0.000626168999588117,Select a valid calendar stay date.,PASS
+E2E-0056,Invalid user input,Invalid date format,0.0,0.00030022899954929017,Enter the stay date in YYYY-MM-DD format.,PASS
+E2E-0057,Invalid user input,Invalid leap date,0.0,0.0005100940006741439,Select a valid calendar stay date.,PASS
+E2E-0058,Invalid user input,Empty stay date,0.0,0.000299729000289517,Enter the stay date in YYYY-MM-DD format.,PASS
+E2E-0059,Invalid user input,Missing stay date value,0.0,0.0002989589993376285,Select a valid stay date.,PASS
+E2E-0060,Invalid user input,Numeric stay date,0.0,0.0002576569995653699,Select a valid stay date.,PASS
+E2E-0061,Invalid user input,Date with time component,0.0,0.00033769199944799766,Select a calendar date without a time component.,PASS
+E2E-0062,Invalid user input,Timezone-aware date,0.0,0.0002810930000123335,Stay date must not contain timezone information.,PASS
+E2E-0063,Missing input,Missing required field: stay_date,0.0,0.00023374099964712514,Missing required pricing inputs: stay_date,PASS
+E2E-0064,Missing input,Missing required field: rooms_on_books,0.0,0.0002535700004955288,Missing required pricing inputs: rooms_on_books,PASS
+E2E-0065,Missing input,Missing required field: historical_demand_7d,0.0,0.00021396699958131649,Missing required pricing inputs: historical_demand_7d,PASS
+E2E-0066,Missing input,Missing required field: historical_demand_30d,0.0,0.00020160500025667716,Missing required pricing inputs: historical_demand_30d,PASS
+E2E-0067,Missing input,Missing required field: historical_adr_30d,0.0,0.00021237400051177246,Missing required pricing inputs: historical_adr_30d,PASS
+E2E-0068,Missing input,Missing required field: historical_retention_rate,0.0,0.00020649999987654155,Missing required pricing inputs: historical_retention_rate,PASS
+E2E-0069,Malformed request,Empty request,0.0,0.0002620980003484874,"Missing required pricing inputs: stay_date, rooms_on_books, historical_demand_7d, historical_demand_30d, historical_adr_30d, historical_retention_rate",PASS
+E2E-0070,Malformed request,List instead of dictionary,0.0,0.00021972700051264837,Pricing inputs must be provided as a dictionary.,PASS
+E2E-0071,Malformed request,Null request,0.0,0.00021884899979340844,Pricing inputs must be provided as a dictionary.,PASS
+E2E-0072,Malformed request,Realized target supplied,0.0,0.0002165260002584546,Unsupported pricing inputs: actual_new_occupied_rooms,PASS
+E2E-0073,Malformed request,Manually supplied calendar predictor,0.0,0.00025297699994553113,Unsupported pricing inputs: day_of_week,PASS
+E2E-0074,Malformed request,Unexpected decision date,0.0,0.00022282600002654362,Unsupported pricing inputs: decision_date,PASS
+E2E-0075,Invalid business assumption,Zero hotel capacity,0.0,0.0002511140000933665,Hotel capacity must be a positive whole number.,PASS
+E2E-0076,Invalid business assumption,Negative hotel capacity,0.0,0.0010164859995711595,Hotel capacity must be a positive whole number.,PASS
+E2E-0077,Invalid business assumption,Fractional capacity,0.0,0.00025797600028454326,Hotel capacity must be a positive whole number.,PASS
+E2E-0078,Invalid business assumption,Boolean capacity,0.0,0.00022119999994174577,Hotel capacity must be a positive whole number.,PASS
+E2E-0079,Invalid business assumption,Text capacity,0.0,0.00021529399964492768,Hotel capacity must be a positive whole number.,PASS
+E2E-0080,Invalid business assumption,Positive elasticity,0.0,0.00031038199995236937,Price elasticity must be zero or negative under the approved demand response framework.,PASS
+E2E-0081,Invalid business assumption,Infinite elasticity,0.0,0.00029775100028928136,Price elasticity must be finite.,PASS
+E2E-0082,Invalid business assumption,NaN elasticity,0.0,0.0002372230001128628,Price elasticity must be finite.,PASS
+E2E-0083,Invalid business assumption,Boolean elasticity,0.0,0.0002335720000701258,Price elasticity must be numeric.,PASS
+E2E-0084,Invalid business assumption,Zero minimum multiplier,0.0,0.00023543699990113964,Minimum price multiplier must be greater than zero.,PASS
+E2E-0085,Invalid business assumption,Negative minimum multiplier,0.0,0.00030084100035310257,Minimum price multiplier must be greater than zero.,PASS
+E2E-0086,Invalid business assumption,Minimum multiplier above reference,0.0,0.0002463509999870439,The candidate price range must include the reference price.,PASS
+E2E-0087,Invalid business assumption,Maximum multiplier below reference,0.0,0.0002450909996696282,The candidate price range must include the reference price.,PASS
+E2E-0088,Invalid business assumption,Infinite maximum multiplier,0.0,0.0002471409998179297,Maximum price multiplier must be finite.,PASS
+E2E-0089,Invalid business assumption,Reversed price guardrails,0.0,0.00022991199966782006,Minimum candidate price cannot exceed maximum candidate price.,PASS
+E2E-0090,Invalid business assumption,Zero price increment,0.0,0.0002444039992042235,Price increment must be greater than zero.,PASS
+E2E-0091,Invalid business assumption,Negative price increment,0.0,0.0002443630000925623,Price increment must be greater than zero.,PASS
+E2E-0092,Invalid business assumption,NaN price increment,0.0,0.00029428000016196165,Price increment must be finite.,PASS
+E2E-0093,Invalid business assumption,Excessive candidate count,0.0,0.020773043999724905,Candidate price grid is too large. Increase the price increment or narrow the permitted price range.,PASS
+E2E-0094,Invalid business assumption,Numerically unsupported elasticity,0.0,0.02020574099969963,The selected elasticity and price boundaries produce an unsupported numerical demand response. Use less extreme business assumptions.,PASS
+E2E-0095,Invalid business assumption,Overflowing price boundaries,0.0,0.01808610999978555,Calculated price boundaries must be finite. Reduce the reference price or price multipliers.,PASS
+E2E-0096,Invalid business assumption,Dictionary instead of PricingAssumptions,0.0,0.00035698499959835317,Provide a valid PricingAssumptions configuration.,PASS
+E2E-0097,Combined adverse,"High bookings, full retention and unsupported ADR",1.0,0.3935695830004988,No actionable recommendation,PASS
+E2E-0098,Combined adverse,High demand with very limited inventory,1.0,0.39161226699980034,Conditional recommendation with warnings,PASS
+E2E-0099,Combined adverse,Low demand inputs and zero retention,1.0,0.3789801829998396,Conditional recommendation with warnings,PASS
+E2E-0100,Combined adverse,Unsupported ADR and fixed price,1.0,0.36517840799933765,Conditional recommendation with warnings,PASS
+E2E-0101,Combined adverse,Capacity conflict and narrow guardrails,1.0,0.403400211999724,No actionable recommendation,PASS
+E2E-0102,Combined adverse,Gross booking exposure with substantial cancellations,1.0,0.37143360300069617,Conditional recommendation with warnings,PASS
+E2E-0103,Combined adverse,Narrow guardrails with large price increment,1.0,0.3543822120000186,Conditional recommendation,PASS
+E2E-0104,Combined adverse,High ADR with low capacity and inelastic demand,1.0,0.41190620199995465,Conditional recommendation with warnings,PASS
+E2E-0105,Combined invalid,Multiple invalid predictors and assumptions,0.0,0.000503637000292656,Hotel capacity must be a positive whole number.,PASS
+E2E-0106,Mocked forecast output,Zero baseline forecast blocks recommendation,1.0,0.2710235679996913,No actionable recommendation,PASS
+E2E-0107,Mocked forecast output,Negative raw forecast is clipped to zero,1.0,0.26583744900017336,No actionable recommendation,PASS
+E2E-0108,Mocked forecast output,High forecast respects available inventory,1.0,0.2930667529999482,Conditional recommendation,PASS
+E2E-0109,Mocked forecast output,Fractional expected demand remains valid,1.0,0.29993406199992023,Conditional recommendation,PASS
+E2E-0110,Mocked invalid forecast,Reject nonfinite forecast: nan,1.0,,Predictions must be finite.,PASS
+E2E-0111,Mocked invalid forecast,Reject nonfinite forecast: inf,1.0,,Predictions must be finite.,PASS
+E2E-0112,Mocked invalid forecast,Reject nonfinite forecast: -inf,1.0,,Predictions must be finite.,PASS
+E2E-0113,Repeatability,Repeated result: validated_input,,,Outputs match within numerical tolerance.,PASS
+E2E-0114,Repeatability,Repeated result: candidate_simulation,,,Outputs match within numerical tolerance.,PASS
+E2E-0115,Repeatability,Repeated result: scenario_evaluations,,,Outputs match within numerical tolerance.,PASS
+E2E-0116,Repeatability,Repeated result: benchmark_comparison,,,Outputs match within numerical tolerance.,PASS
+E2E-0117,Repeatability,Repeated result: validation,,,Outputs match within numerical tolerance.,PASS
+E2E-0118,Repeatability,Repeated application KPIs,,,All KPIs match within numerical tolerance.,PASS
+E2E-0119,Repeatability,Repeated warning messages,,,,PASS
+E2E-0120,Repeatability,Repeated business interpretation,,,,PASS
+E2E-0121,Immutability,Modified returned results do not affect future decisions,,,Previous frame unchanged: True; Previous KPIs unchanged: True; Fresh frame matches: True; Fresh KPIs match: True; Frame comparison: Outputs match within numerical tolerance.,PASS
+E2E-0122,Historical reconciliation,Development: 2017-02-28,1.0,0.38886632499998086,Conditional recommendation,PASS
+E2E-0123,Historical reconciliation,Development: 2017-03-01,1.0,0.38304003399935027,Conditional recommendation,PASS
+E2E-0124,Historical reconciliation,Development: 2017-03-02,1.0,0.3666524850004862,Conditional recommendation,PASS
+E2E-0125,Historical reconciliation,Development: 2017-03-03,1.0,0.3412600959991323,Conditional recommendation,PASS
+E2E-0126,Historical reconciliation,Development: 2017-03-04,1.0,0.39538158899995324,Conditional recommendation,PASS
+E2E-0127,Historical reconciliation,Development: 2017-03-05,1.0,0.565876444999958,Conditional recommendation,PASS
+E2E-0128,Historical reconciliation,Development: 2017-03-06,1.0,0.7524017020004976,Conditional recommendation,PASS
+E2E-0129,Historical reconciliation,Development: 2017-03-07,1.0,0.6611343300000954,Conditional recommendation with warnings,PASS
+E2E-0130,Historical reconciliation,Development: 2017-03-08,1.0,0.7274435250001261,Conditional recommendation,PASS
+E2E-0131,Historical reconciliation,Development: 2017-03-09,1.0,0.7485547670003143,Conditional recommendation,PASS
+E2E-0132,Historical reconciliation,Development: 2017-03-10,1.0,0.5672158419993139,Conditional recommendation,PASS
+E2E-0133,Historical reconciliation,Development: 2017-03-11,1.0,0.6677467830004389,Conditional recommendation,PASS
+E2E-0134,Historical reconciliation,Development: 2017-03-12,1.0,0.7080038340000101,Conditional recommendation,PASS
+E2E-0135,Historical reconciliation,Development: 2017-03-13,1.0,0.4489138939998156,Conditional recommendation,PASS
+E2E-0136,Historical reconciliation,Development: 2017-03-14,1.0,0.4714899669997976,Conditional recommendation,PASS
+E2E-0137,Historical reconciliation,Development: 2017-03-15,1.0,0.37282885600052396,Conditional recommendation,PASS
+E2E-0138,Historical reconciliation,Development: 2017-03-16,1.0,0.3449465789999522,Conditional recommendation,PASS
+E2E-0139,Historical reconciliation,Development: 2017-03-17,1.0,0.3660089869999865,Conditional recommendation,PASS
+E2E-0140,Historical reconciliation,Development: 2017-03-18,1.0,0.36644738799986953,Conditional recommendation,PASS
+E2E-0141,Historical reconciliation,Development: 2017-03-19,1.0,0.3855392370005575,Conditional recommendation,PASS
+E2E-0142,Historical reconciliation,Development: 2017-03-20,1.0,0.37153388499973516,Conditional recommendation,PASS
+E2E-0143,Historical reconciliation,Development: 2017-03-21,1.0,0.367503485999805,Conditional recommendation,PASS
+E2E-0144,Historical reconciliation,Development: 2017-03-22,1.0,0.3575404630000776,Conditional recommendation,PASS
+E2E-0145,Historical reconciliation,Development: 2017-03-23,1.0,0.3932406769999943,Conditional recommendation,PASS
+E2E-0146,Historical reconciliation,Development: 2017-03-24,1.0,0.3651040490003652,Conditional recommendation,PASS
+E2E-0147,Historical reconciliation,Development: 2017-03-25,1.0,0.3912407859997984,Conditional recommendation,PASS
+E2E-0148,Historical reconciliation,Development: 2017-03-26,1.0,0.38547279900012654,Conditional recommendation,PASS
+E2E-0149,Historical reconciliation,Development: 2017-03-27,1.0,0.3802100899993093,Conditional recommendation,PASS
+E2E-0150,Historical reconciliation,Development: 2017-03-28,1.0,0.4180484200005594,Conditional recommendation,PASS
+E2E-0151,Historical reconciliation,Development: 2017-03-29,1.0,0.37247315400054504,Conditional recommendation,PASS
+E2E-0152,Historical reconciliation,Development: 2017-03-30,1.0,0.3758815159999358,Conditional recommendation,PASS
+E2E-0153,Historical reconciliation,Development: 2017-03-31,1.0,0.2906742289997055,Conditional recommendation,PASS
+E2E-0154,Historical reconciliation,Development: 2017-04-01,1.0,0.28146186899994063,Conditional recommendation,PASS
+E2E-0155,Historical reconciliation,Development: 2017-04-02,1.0,0.2857152059996224,Conditional recommendation,PASS
+E2E-0156,Historical reconciliation,Development: 2017-04-03,1.0,0.28921112599982735,Conditional recommendation,PASS
+E2E-0157,Historical reconciliation,Development: 2017-04-04,1.0,0.3148669450001762,Conditional recommendation,PASS
+E2E-0158,Historical reconciliation,Development: 2017-04-05,1.0,0.3014274250008384,Conditional recommendation,PASS
+E2E-0159,Historical reconciliation,Development: 2017-04-06,1.0,0.3109277280000242,Conditional recommendation,PASS
+E2E-0160,Historical reconciliation,Development: 2017-04-07,1.0,0.3023820810003599,Conditional recommendation,PASS
+E2E-0161,Historical reconciliation,Development: 2017-04-08,1.0,0.2914067290003004,Conditional recommendation,PASS
+E2E-0162,Historical reconciliation,Development: 2017-04-09,1.0,0.29866452099940943,Conditional recommendation,PASS
+E2E-0163,Historical reconciliation,Development: 2017-04-10,1.0,0.38731656500021927,Conditional recommendation,PASS
+E2E-0164,Historical reconciliation,Development: 2017-04-11,1.0,0.3531407799991939,Conditional recommendation,PASS
+E2E-0165,Historical reconciliation,Development: 2017-04-12,1.0,0.3309549980003794,Conditional recommendation,PASS
+E2E-0166,Historical reconciliation,Development: 2017-04-13,1.0,0.3468934460006494,Conditional recommendation,PASS
+E2E-0167,Historical reconciliation,Development: 2017-04-14,1.0,0.3314810560004844,Conditional recommendation,PASS
+E2E-0168,Historical reconciliation,Development: 2017-04-15,1.0,0.3222018550004577,Conditional recommendation,PASS
+E2E-0169,Historical reconciliation,Development: 2017-04-16,1.0,0.3285569689996919,Conditional recommendation,PASS
+E2E-0170,Historical reconciliation,Development: 2017-04-17,1.0,0.39776418400015245,Conditional recommendation,PASS
+E2E-0171,Historical reconciliation,Development: 2017-04-18,1.0,0.3238141709998672,Conditional recommendation,PASS
+E2E-0172,Historical reconciliation,Development: 2017-04-19,1.0,0.3727830489997359,Conditional recommendation,PASS
+E2E-0173,Historical reconciliation,Development: 2017-04-20,1.0,0.3766993419994833,Conditional recommendation,PASS
+E2E-0174,Historical reconciliation,Development: 2017-04-21,1.0,0.321675256999697,Conditional recommendation,PASS
+E2E-0175,Historical reconciliation,Development: 2017-04-22,1.0,0.32415284699982294,Conditional recommendation,PASS
+E2E-0176,Historical reconciliation,Development: 2017-04-23,1.0,0.3502234520001366,Conditional recommendation,PASS
+E2E-0177,Historical reconciliation,Development: 2017-04-24,1.0,0.28555988900006923,Conditional recommendation,PASS
+E2E-0178,Historical reconciliation,Development: 2017-04-25,1.0,0.2898671730008573,Conditional recommendation,PASS
+E2E-0179,Historical reconciliation,Development: 2017-04-26,1.0,0.29585980499996367,Conditional recommendation,PASS
+E2E-0180,Historical reconciliation,Development: 2017-04-27,1.0,0.3001817739996113,Conditional recommendation,PASS
+E2E-0181,Historical reconciliation,Development: 2017-04-28,1.0,0.30594454999936715,Conditional recommendation,PASS
+E2E-0182,Historical reconciliation,Development: 2017-04-29,1.0,0.2909716819995083,Conditional recommendation,PASS
+E2E-0183,Historical reconciliation,Development: 2017-04-30,1.0,0.2875162119999004,Conditional recommendation,PASS
+E2E-0184,Historical reconciliation,Development: 2017-05-01,1.0,0.29943650899986096,Conditional recommendation,PASS
+E2E-0185,Historical reconciliation,Development: 2017-05-02,1.0,0.3105477350000001,Conditional recommendation,PASS
+E2E-0186,Historical reconciliation,Development: 2017-05-03,1.0,0.2846481530004894,Conditional recommendation,PASS
+E2E-0187,Historical reconciliation,Development: 2017-05-04,1.0,0.29225666000002093,Conditional recommendation,PASS
+E2E-0188,Historical reconciliation,Development: 2017-05-05,1.0,0.29327630499938095,Conditional recommendation,PASS
+E2E-0189,Historical reconciliation,Development: 2017-05-06,1.0,0.2929722720000427,Conditional recommendation,PASS
+E2E-0190,Historical reconciliation,Development: 2017-05-07,1.0,0.29238081200037414,Conditional recommendation,PASS
+E2E-0191,Historical reconciliation,Development: 2017-05-08,1.0,0.30248605999986466,Conditional recommendation,PASS
+E2E-0192,Historical reconciliation,Development: 2017-05-09,1.0,0.29232449200026167,Conditional recommendation,PASS
+E2E-0193,Historical reconciliation,Development: 2017-05-10,1.0,0.2883379530003367,Conditional recommendation with warnings,PASS
+E2E-0194,Historical reconciliation,Development: 2017-05-11,1.0,0.3005987850001475,Conditional recommendation,PASS
+E2E-0195,Historical reconciliation,Development: 2017-05-12,1.0,0.29387181399943074,Conditional recommendation,PASS
+E2E-0196,Historical reconciliation,Development: 2017-05-13,1.0,0.2743352759998743,Conditional recommendation,PASS
+E2E-0197,Historical reconciliation,Development: 2017-05-14,1.0,0.31122549200063077,Conditional recommendation,PASS
+E2E-0198,Historical reconciliation,Development: 2017-05-15,1.0,0.2871758100000079,Conditional recommendation,PASS
+E2E-0199,Historical reconciliation,Development: 2017-05-16,1.0,0.28664989699973376,Conditional recommendation,PASS
+E2E-0200,Historical reconciliation,Development: 2017-05-17,1.0,0.28816434599957574,Conditional recommendation,PASS
+E2E-0201,Historical reconciliation,Development: 2017-05-18,1.0,0.3112120870000581,Conditional recommendation with warnings,PASS
+E2E-0202,Historical reconciliation,Development: 2017-05-19,1.0,0.29404472399983206,Conditional recommendation,PASS
+E2E-0203,Historical reconciliation,Development: 2017-05-20,1.0,0.2866933950008388,Conditional recommendation,PASS
+E2E-0204,Historical reconciliation,Development: 2017-05-21,1.0,0.30689239500043186,Conditional recommendation,PASS
+E2E-0205,Historical reconciliation,Development: 2017-05-22,1.0,0.2955424709998624,Conditional recommendation,PASS
+E2E-0206,Historical reconciliation,Development: 2017-05-23,1.0,0.28479871099989396,Conditional recommendation,PASS
+E2E-0207,Historical reconciliation,Development: 2017-05-24,1.0,0.2909817479994672,Conditional recommendation with warnings,PASS
+E2E-0208,Historical reconciliation,Development: 2017-05-25,1.0,0.3111616509995656,Conditional recommendation,PASS
+E2E-0209,Historical reconciliation,Development: 2017-05-26,1.0,0.2902777379995314,Conditional recommendation,PASS
+E2E-0210,Historical reconciliation,Development: 2017-05-27,1.0,0.2923371679999036,Conditional recommendation,PASS
+E2E-0211,Historical reconciliation,Development: 2017-05-28,1.0,0.40705443600018043,Conditional recommendation,PASS
+E2E-0212,Historical reconciliation,Development: 2017-05-29,1.0,0.33488071500050864,Conditional recommendation,PASS
+E2E-0213,Historical reconciliation,Development: 2017-05-30,1.0,0.32321529000000737,Conditional recommendation,PASS
+E2E-0214,Historical reconciliation,Evaluation: 2017-05-31,1.0,0.34943931300040276,Conditional recommendation with warnings,PASS
+E2E-0215,Historical reconciliation,Evaluation: 2017-06-01,1.0,0.32076349799990567,Conditional recommendation with warnings,PASS
+E2E-0216,Historical reconciliation,Evaluation: 2017-06-02,1.0,0.3152024170003642,Conditional recommendation,PASS
+E2E-0217,Historical reconciliation,Evaluation: 2017-06-03,1.0,0.3376481490004153,Conditional recommendation,PASS
+E2E-0218,Historical reconciliation,Evaluation: 2017-06-04,1.0,0.3800022209998133,Conditional recommendation with warnings,PASS
+E2E-0219,Historical reconciliation,Evaluation: 2017-06-05,1.0,0.32107402400015417,Conditional recommendation with warnings,PASS
+E2E-0220,Historical reconciliation,Evaluation: 2017-06-06,1.0,0.3667183319994365,Conditional recommendation with warnings,PASS
+E2E-0221,Historical reconciliation,Evaluation: 2017-06-07,1.0,0.37373601399940526,Conditional recommendation with warnings,PASS
+E2E-0222,Historical reconciliation,Evaluation: 2017-06-08,1.0,0.3219597059996886,Conditional recommendation with warnings,PASS
+E2E-0223,Historical reconciliation,Evaluation: 2017-06-09,1.0,0.34053304200006096,Conditional recommendation with warnings,PASS
+E2E-0224,Historical reconciliation,Evaluation: 2017-06-10,1.0,0.34667118299967115,Conditional recommendation with warnings,PASS
+E2E-0225,Historical reconciliation,Evaluation: 2017-06-11,1.0,0.2921200359996874,Conditional recommendation with warnings,PASS
+E2E-0226,Historical reconciliation,Evaluation: 2017-06-12,1.0,0.29590435399950366,Conditional recommendation with warnings,PASS
+E2E-0227,Historical reconciliation,Evaluation: 2017-06-13,1.0,0.3038612570007899,Conditional recommendation with warnings,PASS
+E2E-0228,Historical reconciliation,Evaluation: 2017-06-14,1.0,0.3270000760003313,Conditional recommendation with warnings,PASS
+E2E-0229,Historical reconciliation,Evaluation: 2017-06-15,1.0,0.3112336869999126,Conditional recommendation with warnings,PASS
+E2E-0230,Historical reconciliation,Evaluation: 2017-06-16,1.0,0.30967094600055134,Conditional recommendation with warnings,PASS
+E2E-0231,Historical reconciliation,Evaluation: 2017-06-17,1.0,0.29722572099944955,Conditional recommendation with warnings,PASS
+E2E-0232,Historical reconciliation,Evaluation: 2017-06-18,1.0,0.2735789729995304,Conditional recommendation with warnings,PASS
+E2E-0233,Historical reconciliation,Evaluation: 2017-06-19,1.0,0.28819171899976936,Conditional recommendation with warnings,PASS
+E2E-0234,Historical reconciliation,Evaluation: 2017-06-20,1.0,0.316982772999836,Conditional recommendation with warnings,PASS
+E2E-0235,Historical reconciliation,Evaluation: 2017-06-21,1.0,0.2933827460001339,Conditional recommendation with warnings,PASS
+E2E-0236,Historical reconciliation,Evaluation: 2017-06-22,1.0,0.29988395999953354,Conditional recommendation with warnings,PASS
+E2E-0237,Historical reconciliation,Evaluation: 2017-06-23,1.0,0.29909384599977784,Conditional recommendation with warnings,PASS
+E2E-0238,Historical reconciliation,Evaluation: 2017-06-24,1.0,0.3121860560004279,Conditional recommendation with warnings,PASS
+E2E-0239,Historical reconciliation,Evaluation: 2017-06-25,1.0,0.3388343070000701,Conditional recommendation with warnings,PASS
+E2E-0240,Historical reconciliation,Evaluation: 2017-06-26,1.0,0.2955937709994032,Conditional recommendation with warnings,PASS
+E2E-0241,Historical reconciliation,Evaluation: 2017-06-27,1.0,0.2811640919999263,Conditional recommendation with warnings,PASS
+E2E-0242,Historical reconciliation,Evaluation: 2017-06-28,1.0,0.29886668200015265,Conditional recommendation with warnings,PASS
+E2E-0243,Historical reconciliation,Evaluation: 2017-06-29,1.0,0.3082120549997853,Conditional recommendation with warnings,PASS
+E2E-0244,Historical reconciliation,Evaluation: 2017-06-30,1.0,0.2951616489999651,Conditional recommendation with warnings,PASS
+E2E-0245,Historical reconciliation,Evaluation: 2017-07-01,1.0,0.2769545889996152,Conditional recommendation with warnings,PASS
+E2E-0246,Historical reconciliation,Evaluation: 2017-07-02,1.0,0.278500262000307,Conditional recommendation with warnings,PASS
+E2E-0247,Historical reconciliation,Evaluation: 2017-07-03,1.0,0.2907731650002461,Conditional recommendation with warnings,PASS
+E2E-0248,Historical reconciliation,Evaluation: 2017-07-04,1.0,0.2998772179998923,Conditional recommendation with warnings,PASS
+E2E-0249,Historical reconciliation,Evaluation: 2017-07-05,1.0,0.31637638000029256,Conditional recommendation with warnings,PASS
+E2E-0250,Historical reconciliation,Evaluation: 2017-07-06,1.0,0.3142492079996373,Conditional recommendation with warnings,PASS
+E2E-0251,Historical reconciliation,Evaluation: 2017-07-07,1.0,0.32615046800037817,Conditional recommendation with warnings,PASS
+E2E-0252,Historical reconciliation,Evaluation: 2017-07-08,1.0,0.3069097850002436,Conditional recommendation with warnings,PASS
+E2E-0253,Historical reconciliation,Evaluation: 2017-07-09,1.0,0.31880926299982093,Conditional recommendation with warnings,PASS
+E2E-0254,Historical reconciliation,Evaluation: 2017-07-10,1.0,0.3049222479994569,Conditional recommendation with warnings,PASS
+E2E-0255,Historical reconciliation,Evaluation: 2017-07-11,1.0,0.3304818509996039,Conditional recommendation with warnings,PASS
+E2E-0256,Historical reconciliation,Evaluation: 2017-07-12,1.0,0.30418465699949593,Conditional recommendation with warnings,PASS
+E2E-0257,Historical reconciliation,Evaluation: 2017-07-13,1.0,0.30421218700030295,Conditional recommendation with warnings,PASS
+E2E-0258,Historical reconciliation,Evaluation: 2017-07-14,1.0,0.38742869199995766,Conditional recommendation with warnings,PASS
+E2E-0259,Historical reconciliation,Evaluation: 2017-07-15,1.0,0.3379591579996486,Conditional recommendation with warnings,PASS
+E2E-0260,Historical reconciliation,Evaluation: 2017-07-16,1.0,0.33316590299909876,Conditional recommendation with warnings,PASS
+E2E-0261,Historical reconciliation,Evaluation: 2017-07-17,1.0,0.33493166800053586,Conditional recommendation with warnings,PASS
+E2E-0262,Historical reconciliation,Evaluation: 2017-07-18,1.0,0.3403510379994259,Conditional recommendation with warnings,PASS
+E2E-0263,Historical reconciliation,Evaluation: 2017-07-19,1.0,0.321270378999543,Conditional recommendation with warnings,PASS
+E2E-0264,Historical reconciliation,Evaluation: 2017-07-20,1.0,0.356762522000281,Conditional recommendation with warnings,PASS
+E2E-0265,Historical reconciliation,Evaluation: 2017-07-21,1.0,0.3760226020003756,Conditional recommendation with warnings,PASS
+E2E-0266,Historical reconciliation,Evaluation: 2017-07-22,1.0,0.35162338400004955,Conditional recommendation with warnings,PASS
+E2E-0267,Historical reconciliation,Evaluation: 2017-07-23,1.0,0.41158821800036094,Conditional recommendation with warnings,PASS
+E2E-0268,Historical reconciliation,Evaluation: 2017-07-24,1.0,0.34874903000036284,Conditional recommendation with warnings,PASS
+E2E-0269,Historical reconciliation,Evaluation: 2017-07-25,1.0,0.327625936000004,Conditional recommendation with warnings,PASS
+E2E-0270,Historical reconciliation,Evaluation: 2017-07-26,1.0,0.3505037610002546,Conditional recommendation with warnings,PASS
+E2E-0271,Historical reconciliation,Evaluation: 2017-07-27,1.0,0.32864473099925817,Conditional recommendation with warnings,PASS
+E2E-0272,Historical reconciliation,Evaluation: 2017-07-28,1.0,0.2990461880008297,Conditional recommendation with warnings,PASS
+E2E-0273,Historical reconciliation,Evaluation: 2017-07-29,1.0,0.30344062499989377,Conditional recommendation with warnings,PASS
+E2E-0274,Historical reconciliation,Evaluation: 2017-07-30,1.0,0.27824546600004396,Conditional recommendation with warnings,PASS
+E2E-0275,Historical reconciliation,Evaluation: 2017-07-31,1.0,0.2871990459998415,Conditional recommendation with warnings,PASS
+E2E-0276,Historical reconciliation,Evaluation: 2017-08-01,1.0,0.2875317440002618,Conditional recommendation with warnings,PASS
+E2E-0277,Historical reconciliation,Evaluation: 2017-08-02,1.0,0.3081103519998578,Conditional recommendation with warnings,PASS
+E2E-0278,Historical reconciliation,Evaluation: 2017-08-03,1.0,0.30023134100065363,Conditional recommendation with warnings,PASS
+E2E-0279,Historical reconciliation,Evaluation: 2017-08-04,1.0,0.2923127290005141,Conditional recommendation with warnings,PASS
+E2E-0280,Historical reconciliation,Evaluation: 2017-08-05,1.0,0.30115085799934604,Conditional recommendation with warnings,PASS
+E2E-0281,Historical reconciliation,Evaluation: 2017-08-06,1.0,0.28180478800004494,Conditional recommendation with warnings,PASS
+E2E-0282,Historical reconciliation,Evaluation: 2017-08-07,1.0,0.29201370400005544,Conditional recommendation with warnings,PASS
+E2E-0283,Historical reconciliation,Evaluation: 2017-08-08,1.0,0.3023295259999941,Conditional recommendation with warnings,PASS
+E2E-0284,Historical reconciliation,Evaluation: 2017-08-09,1.0,0.3268676819998291,Conditional recommendation with warnings,PASS
+E2E-0285,Historical reconciliation,Evaluation: 2017-08-10,1.0,0.2886650649998046,Conditional recommendation with warnings,PASS
+E2E-0286,Historical reconciliation,Evaluation: 2017-08-11,1.0,0.3112490359999356,Conditional recommendation with warnings,PASS
+E2E-0287,Historical reconciliation,Evaluation: 2017-08-12,1.0,0.2906913919996441,Conditional recommendation with warnings,PASS
+E2E-0288,Historical reconciliation,Evaluation: 2017-08-13,1.0,0.2793010920004235,Conditional recommendation with warnings,PASS
+E2E-0289,Historical reconciliation,Evaluation: 2017-08-14,1.0,0.29837129099996673,Conditional recommendation with warnings,PASS
+E2E-0290,Historical reconciliation,Evaluation: 2017-08-15,1.0,0.2970767139995587,Conditional recommendation with warnings,PASS
+E2E-0291,Historical reconciliation,Evaluation: 2017-08-16,1.0,0.30305560200031323,Conditional recommendation with warnings,PASS
+E2E-0292,Historical reconciliation,Evaluation: 2017-08-17,1.0,0.28136185699986527,Conditional recommendation with warnings,PASS
+E2E-0293,Historical reconciliation,Evaluation: 2017-08-18,1.0,0.2887761970005158,Conditional recommendation with warnings,PASS
+E2E-0294,Historical reconciliation,Evaluation: 2017-08-19,1.0,0.2842110679994221,Conditional recommendation with warnings,PASS
+E2E-0295,Historical reconciliation,Evaluation: 2017-08-20,1.0,0.2705911160001051,Conditional recommendation with warnings,PASS
+E2E-0296,Historical reconciliation,Evaluation: 2017-08-21,1.0,0.2811042739995173,Conditional recommendation with warnings,PASS
+E2E-0297,Historical reconciliation,Evaluation: 2017-08-22,1.0,0.2893956640000397,Conditional recommendation with warnings,PASS
+E2E-0298,Historical reconciliation,Evaluation: 2017-08-23,1.0,0.2897787160000007,Conditional recommendation with warnings,PASS
+E2E-0299,Historical reconciliation,Evaluation: 2017-08-24,1.0,0.3077386579998347,Conditional recommendation with warnings,PASS
+E2E-0300,Historical reconciliation,Evaluation: 2017-08-25,1.0,0.31571062599959987,Conditional recommendation with warnings,PASS
+E2E-0301,Historical reconciliation,Evaluation: 2017-08-26,1.0,0.28892275499947573,Conditional recommendation with warnings,PASS
+E2E-0302,Historical reconciliation,Evaluation: 2017-08-27,1.0,0.2864779080000517,Conditional recommendation,PASS
+E2E-0303,Historical reconciliation,Evaluation: 2017-08-28,1.0,0.2854113969997343,Conditional recommendation with warnings,PASS
+E2E-0304,Historical reconciliation,Evaluation: 2017-08-29,1.0,0.29081829899951117,Conditional recommendation with warnings,PASS
+E2E-0305,Historical reconciliation,Evaluation: 2017-08-30,1.0,0.2705936920001477,Conditional recommendation with warnings,PASS
+E2E-0306,Historical reconciliation,Evaluation: 2017-08-31,1.0,0.37099435700019967,Conditional recommendation with warnings,PASS
+E2E-0307,Benchmark guardrails,Default: All strategy-scenario records preserved,,,,PASS
+E2E-0308,Benchmark guardrails,Default: Expected number of available evaluations,,,,PASS
+E2E-0309,Benchmark guardrails,Default: Unavailable strategies have no simulated revenue,,,,PASS
+E2E-0310,Benchmark guardrails,Default: Unavailable strategies have no evaluated price,,,,PASS
+E2E-0311,Benchmark guardrails,Default: Available prices respect guardrails,,,,PASS
+E2E-0312,Benchmark guardrails,Default: Available benchmark revenue reconciles,,,,PASS
+E2E-0313,Benchmark guardrails,Default: Reference and optimization remain available,,,,PASS
+E2E-0314,Benchmark guardrails,Narrow: All strategy-scenario records preserved,,,,PASS
+E2E-0315,Benchmark guardrails,Narrow: Expected number of available evaluations,,,,PASS
+E2E-0316,Benchmark guardrails,Narrow: Unavailable strategies have no simulated revenue,,,,PASS
+E2E-0317,Benchmark guardrails,Narrow: Unavailable strategies have no evaluated price,,,,PASS
+E2E-0318,Benchmark guardrails,Narrow: Available prices respect guardrails,,,,PASS
+E2E-0319,Benchmark guardrails,Narrow: Available benchmark revenue reconciles,,,,PASS
+E2E-0320,Benchmark guardrails,Narrow: Reference and optimization remain available,,,,PASS
+E2E-0321,Benchmark guardrails,Fixed: All strategy-scenario records preserved,,,,PASS
+E2E-0322,Benchmark guardrails,Fixed: Expected number of available evaluations,,,,PASS
+E2E-0323,Benchmark guardrails,Fixed: Unavailable strategies have no simulated revenue,,,,PASS
+E2E-0324,Benchmark guardrails,Fixed: Unavailable strategies have no evaluated price,,,,PASS
+E2E-0325,Benchmark guardrails,Fixed: Available prices respect guardrails,,,,PASS
+E2E-0326,Benchmark guardrails,Fixed: Available benchmark revenue reconciles,,,,PASS
+E2E-0327,Benchmark guardrails,Fixed: Reference and optimization remain available,,,,PASS
+E2E-0328,Benchmark guardrails,Discount only: All strategy-scenario records preserved,,,,PASS
+E2E-0329,Benchmark guardrails,Discount only: Expected number of available evaluations,,,,PASS
+E2E-0330,Benchmark guardrails,Discount only: Unavailable strategies have no simulated revenue,,,,PASS
+E2E-0331,Benchmark guardrails,Discount only: Unavailable strategies have no evaluated price,,,,PASS
+E2E-0332,Benchmark guardrails,Discount only: Available prices respect guardrails,,,,PASS
+E2E-0333,Benchmark guardrails,Discount only: Available benchmark revenue reconciles,,,,PASS
+E2E-0334,Benchmark guardrails,Discount only: Reference and optimization remain available,,,,PASS
+E2E-0335,Benchmark guardrails,Premium only: All strategy-scenario records preserved,,,,PASS
+E2E-0336,Benchmark guardrails,Premium only: Expected number of available evaluations,,,,PASS
+E2E-0337,Benchmark guardrails,Premium only: Unavailable strategies have no simulated revenue,,,,PASS
+E2E-0338,Benchmark guardrails,Premium only: Unavailable strategies have no evaluated price,,,,PASS
+E2E-0339,Benchmark guardrails,Premium only: Available prices respect guardrails,,,,PASS
+E2E-0340,Benchmark guardrails,Premium only: Available benchmark revenue reconciles,,,,PASS
+E2E-0341,Benchmark guardrails,Premium only: Reference and optimization remain available,,,,PASS

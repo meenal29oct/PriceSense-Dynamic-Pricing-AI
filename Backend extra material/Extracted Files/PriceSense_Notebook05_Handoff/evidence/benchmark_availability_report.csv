@@ -1,0 +1,6 @@
+Configuration,Minimum Multiplier,Maximum Multiplier,Available Evaluations,Unavailable Evaluations,Result
+Default,0.8,1.2,15,0,PASS
+Narrow,0.95,1.05,6,9,PASS
+Fixed,1.0,1.0,6,9,PASS
+Discount only,0.8,1.0,12,3,PASS
+Premium only,1.0,1.2,9,6,PASS

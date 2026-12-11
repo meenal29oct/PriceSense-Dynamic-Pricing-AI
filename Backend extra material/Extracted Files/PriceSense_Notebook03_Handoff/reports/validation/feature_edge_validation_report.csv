@@ -1,0 +1,14 @@
+Test ID,Description,Result
+FE-CON-EDGE-001,Accept genuine zero rooms on books,PASS
+FE-CON-EDGE-002,Ignore accidental retrospective target columns,PASS
+FE-CON-EDGE-003,Reject invalid input: Negative rooms on books,PASS
+FE-CON-EDGE-004,Reject invalid input: Fractional rooms on books,PASS
+FE-CON-EDGE-005,Reject invalid input: Missing rooms on books,PASS
+FE-CON-EDGE-006,Reject invalid input: Infinite rooms on books,PASS
+FE-CON-EDGE-007,Reject invalid input: Incorrect forecast horizon,PASS
+FE-CON-EDGE-008,Reject invalid input: Missing stay date,PASS
+FE-CON-EDGE-009,Reject invalid input: Duplicate candidate dates,PASS
+FE-CON-EDGE-010,Reject invalid input: Empty candidate population,PASS
+FE-CON-EDGE-011,Reject invalid input: Missing required candidate column,PASS
+FE-CON-EDGE-012,Unavailable historical demand remains missing,PASS
+FE-CON-EDGE-013,Unavailable historical features receive explicit reasons,PASS

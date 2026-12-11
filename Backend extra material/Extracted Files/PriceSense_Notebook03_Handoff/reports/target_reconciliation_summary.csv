@@ -1,0 +1,6 @@
+Quantity,Dates Compared,Mismatched Dates,Maximum Absolute Difference
+rooms_on_books,616,0,0.0
+actual_retained_rooms,616,0,0.0
+actual_new_occupied_rooms,616,0,0.0
+actual_nonretained_rooms,616,0,0.0
+actual_total_realized_rooms,616,0,0.0

@@ -1,0 +1,21 @@
+{
+  "total_tests": 290,
+  "passed_tests": 290,
+  "failed_tests": 0,
+  "historical_dates_verified": 185,
+  "historical_fixture_count": 185,
+  "forecast_fixtures_verified": 18,
+  "invalid_requests_tested": 42,
+  "invalid_requests_passed": 42,
+  "invalid_requests_reaching_inference": 0,
+  "positive_boundary_scenarios": 15,
+  "positive_boundary_scenarios_passed": 15,
+  "maximum_historical_numeric_difference": 2.1827872842550278e-11,
+  "average_runtime_seconds": 0.34919708780542696,
+  "p95_runtime_seconds": 0.5976330822000816,
+  "total_verification_seconds": 75.01438837600017,
+  "standalone_verification_passed": true,
+  "clean_environment_installation_verified": false,
+  "application_user_interface_tested": false,
+  "production_deployment_ready": false
+}

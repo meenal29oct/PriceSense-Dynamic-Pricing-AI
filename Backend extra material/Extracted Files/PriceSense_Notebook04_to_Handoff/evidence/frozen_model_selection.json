@@ -1,0 +1,91 @@
+{
+  "selected_model_name": "Random Forest D",
+  "selected_model_family": "Random Forest",
+  "selected_model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 5,
+    "max_features": 0.7,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "selected_model_features": [
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "day_of_year",
+    "rooms_on_books",
+    "historical_demand_7d",
+    "historical_demand_30d",
+    "historical_adr_30d",
+    "historical_retention_rate"
+  ],
+  "best_rf_configuration": "Random Forest D",
+  "primary_metric": "MAE",
+  "practical_mae_threshold": 1.0,
+  "validation_observations": 56,
+  "validation_mae": 10.866797646891582,
+  "validation_rmse": 14.344376849271413,
+  "best_benchmark": "Booking-Aware Benchmark",
+  "best_benchmark_mae": 15.489546186452182,
+  "validation_mae_improvement_pct": 29.844312311769684,
+  "rolling_origin_completed_folds": 3,
+  "rolling_origin_pooled_mae": 17.061677072929587,
+  "robustness_warnings": [
+    "Selected validation model is more than one room behind the best rolling-origin candidate. Historical stability requires careful interpretation.",
+    "Selected model's rolling-origin MAE exceeds the best benchmark's fixed validation MAE. These populations differ, so this is contextual information rather than a direct comparison.",
+    "Selected model does not outperform the best benchmark on pooled rolling-origin MAE."
+  ],
+  "selection_rule": "Among eligible candidates with complete validation coverage and MAE within one room of the minimum validation MAE, select the simplest candidate.",
+  "rf_search_amendment": {
+    "original_rf_configurations": 18,
+    "implemented_rf_configurations": 4,
+    "implemented_search": {
+      "Random Forest A": {
+        "max_depth": 3,
+        "min_samples_leaf": 10,
+        "max_features": 1.0
+      },
+      "Random Forest B": {
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "max_features": 1.0
+      },
+      "Random Forest C": {
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      "Random Forest D": {
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "max_features": 0.7
+      }
+    },
+    "reason": "Reduced candidate search to limit tuning complexity and maintain a manageable development process.",
+    "amendment_documented_after_initial_validation": true,
+    "original_policy_preserved": true,
+    "additional_rf_tuning_performed": false,
+    "test_outcomes_used": false
+  },
+  "selection_cutoff": "2017-05-01T00:00:00",
+  "final_refit_cutoff": "2017-05-01T00:00:00",
+  "forecast_horizon_days": 30,
+  "test_outcomes_used": false,
+  "final_refit_complete": false,
+  "model_selection_frozen": true,
+  "causal_price_elasticity_estimated": false,
+  "revenue_improvement_established": false
+}

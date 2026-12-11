@@ -1,0 +1,24 @@
+Test ID,Scenario,Description,Result,Details
+UTIL-evaluate_historical_demand_window,Exported utilities,Exported function is callable,PASS,evaluate_historical_demand_window
+UTIL-evaluate_adr_availability,Exported utilities,Exported function is callable,PASS,evaluate_adr_availability
+UTIL-evaluate_retention_availability,Exported utilities,Exported function is callable,PASS,evaluate_retention_availability
+UTIL-construct_calendar_features,Exported utilities,Exported function is callable,PASS,construct_calendar_features
+UTIL-construct_historical_features,Exported utilities,Exported function is callable,PASS,construct_historical_features
+UTIL-construct_feature_dataset,Exported utilities,Exported function is callable,PASS,construct_feature_dataset
+UTIL-estimate_retained_rooms,Exported utilities,Exported function is callable,PASS,estimate_retained_rooms
+UTIL-apply_temporal_eligibility,Exported utilities,Exported function is callable,PASS,apply_temporal_eligibility
+UTIL-create_model_stage_dataset,Exported utilities,Exported function is callable,PASS,create_model_stage_dataset
+UTIL-construct_deduplicated_sources,Exported utilities,Exported function is callable,PASS,construct_deduplicated_sources
+UTIL-Primary-FEATURES,Primary,Standalone module reproduces stored feature rows,PASS,
+UTIL-Deduplicated-FEATURES,Deduplicated,Standalone module reproduces stored feature rows,PASS,
+UTIL-Primary-TEMPORAL,Primary,Standalone temporal eligibility matches original,PASS,
+UTIL-Primary-Initial training,Primary,Standalone modeling stage matches original,PASS,Initial training
+UTIL-Primary-Validation selection,Primary,Standalone modeling stage matches original,PASS,Validation selection
+UTIL-Primary-Final refit,Primary,Standalone modeling stage matches original,PASS,Final refit
+UTIL-Primary-Held-out test,Primary,Standalone modeling stage matches original,PASS,Held-out test
+UTIL-Deduplicated-TEMPORAL,Deduplicated,Standalone temporal eligibility matches original,PASS,
+UTIL-Deduplicated-Initial training,Deduplicated,Standalone modeling stage matches original,PASS,Initial training
+UTIL-Deduplicated-Validation selection,Deduplicated,Standalone modeling stage matches original,PASS,Validation selection
+UTIL-Deduplicated-Final refit,Deduplicated,Standalone modeling stage matches original,PASS,Final refit
+UTIL-Deduplicated-Held-out test,Deduplicated,Standalone modeling stage matches original,PASS,Held-out test
+UTIL-RETENTION,Exported utilities,Standalone retention estimator preserves expected behavior,PASS,

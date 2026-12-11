@@ -1,0 +1,10 @@
+Feature,Candidate_Dates,Available_Dates,Missing_Dates,Availability_Pct
+day_of_week,616,616,0,100.0
+month,616,616,0,100.0
+is_weekend,616,616,0,100.0
+day_of_year,616,616,0,100.0
+rooms_on_books,616,616,0,100.0
+historical_demand_7d,616,597,19,96.9155844155844
+historical_demand_30d,616,597,19,96.9155844155844
+historical_adr_30d,616,616,0,100.0
+historical_retention_rate,616,616,0,100.0

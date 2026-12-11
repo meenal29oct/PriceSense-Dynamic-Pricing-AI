@@ -1,0 +1,11 @@
+Business Task,Eligible Records,Not Eligible,Total Records,Eligibility Rate (%)
+Eligible overnight reservations,78999,331,79330,99.5828
+Eligible realized demand,45920,33410,79330,57.8848
+Eligible booking snapshots,78999,331,79330,99.5828
+Eligible retention analysis,78999,331,79330,99.5828
+Eligible historical reference ADR,45148,34182,79330,56.9116
+Reference ADR including high rates,45149,34181,79330,56.9129
+Realized demand - deduplicated,37108,42222,79330,46.7768
+Booking snapshots - deduplicated,53140,26190,79330,66.986
+Retention analysis - deduplicated,53140,26190,79330,66.986
+Reference ADR - deduplicated,36411,42919,79330,45.8981

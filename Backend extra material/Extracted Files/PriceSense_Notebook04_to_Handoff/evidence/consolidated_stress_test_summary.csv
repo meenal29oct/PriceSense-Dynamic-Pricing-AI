@@ -1,0 +1,7 @@
+Testing Dimension,Total Checks,Passed,Failed,Unclassified,Pass Rate (%),Status
+Business scenario tests,18,18,0,0,100.0,PASS
+Business scenario validation,17,17,0,0,100.0,PASS
+Invalid input tests,34,34,0,0,100.0,PASS
+Batch prediction consistency,18,18,0,0,100.0,PASS
+Nonnegative prediction policy,7,7,0,0,100.0,PASS
+Prediction reliability validation,26,26,0,0,100.0,PASS

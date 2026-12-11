@@ -1,0 +1,22 @@
+{
+  "forecast_horizon_days": 30,
+  "demand_reporting_lag_days": 45,
+  "cutoff_convention": "End of calendar day; same-day available outcomes included",
+  "initial_model_fit_cutoff": "2017-01-29",
+  "model_selection_cutoff": "2017-05-01",
+  "final_model_refit_cutoff": "2017-05-01",
+  "initial_training_rule": "Training partition; complete predictors; valid target; outcome available by initial fitting cutoff",
+  "validation_selection_rule": "Validation partition; complete predictors; valid target; outcome available by model selection cutoff",
+  "final_refit_rule": "Training and validation partitions; complete predictors; valid target; outcome available by final refitting cutoff",
+  "test_evaluation_rule": "Test partition; complete predictors; valid retrospective target",
+  "partition_boundaries_preserved": true,
+  "random_split_used": false,
+  "observation_specific_temporal_purging": true,
+  "fixed_gap_used_as_sole_purging_rule": false,
+  "test_outcomes_used_for_model_selection": false,
+  "preprocessing_fitted": false,
+  "model_training_completed": false,
+  "evaluation_design": "Fixed initial model for validation; selected model refitted before test period and frozen throughout test prediction period",
+  "temporal_eligibility_completed": true,
+  "final_model_ready": false
+}

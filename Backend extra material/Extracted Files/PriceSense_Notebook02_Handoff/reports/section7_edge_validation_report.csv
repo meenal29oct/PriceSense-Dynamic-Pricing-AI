@@ -1,0 +1,13 @@
+Test ID,Description,Expected,Actual,Result
+CEIL-EDGE-001,Zero primary demand has undefined reduction rate,True,True,PASS
+CEIL-EDGE-002,Identical demand scenarios produce zero reduction,0,0.0,PASS
+CEIL-EDGE-003,Twenty percent duplicate reduction is calculated correctly,True,True,PASS
+CEIL-EDGE-004,Observed maximum is calculated from input,200,200,PASS
+CEIL-EDGE-005,Near-peak threshold uses upward rounding,191,191,PASS
+CEIL-EDGE-006,Missing calendar date breaks consecutive run,"[1, 2, 2]","[1, 2, 2]",PASS
+CEIL-EDGE-007,No near-peak observations returns empty run summary,0,0,PASS
+CEIL-EDGE-008,Single near-peak observation forms a one-day run,1,1,PASS
+CEIL-EDGE-009,Duplicate stay dates are rejected,ValueError,ValueError: Stay dates must be unique and nonmissing.,PASS
+CEIL-EDGE-010,Missing near-peak flag column is rejected,ValueError,ValueError: Missing required columns: ['near_peak'],PASS
+CEIL-EDGE-011,Empty demand dataset is rejected,ValueError,ValueError: Demand ceiling requires nonempty data.,PASS
+CEIL-EDGE-012,All-zero demand cannot establish a positive ceiling,ValueError,ValueError: Positive observed demand is required.,PASS

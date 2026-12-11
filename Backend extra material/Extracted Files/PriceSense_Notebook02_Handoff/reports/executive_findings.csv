@@ -1,0 +1,20 @@
+Business Area,Finding,Business Implication
+Data scope,"79,330 City Hotel reservation records",Initial implementation focuses on one hotel
+Forecasting horizon,30 calendar days,Supports advance pricing decisions
+Candidate analytical population,616 stay dates,Subject to final feature and outcome eligibility
+Primary realized demand,"115,010 room nights",Observed realized demand proxy
+Deduplicated realized demand,"97,971 room nights",Alternative reservation identity scenario
+Duplicate sensitivity,14.82% reduction,Demand estimates depend on duplicate assumptions
+Retained reservations,"83,170 room nights",Estimate existing commitments separately
+Incremental demand,"31,840 room nights",Primary machine learning prediction target
+Incremental demand share,27.68%,Only incremental demand is adjusted by new prices
+Historical weighted retention,84.73%,"Retrospective reference, not a fixed future rate"
+Observed peak daily demand,226,Observed maximum does not establish physical capacity
+Historical mean benchmark MAE,18.8924,Preliminary training-period reference
+Same-weekday benchmark MAE,19.4432,Alternative preliminary forecasting reference
+Retention baseline MAE,10.5205,Preliminary retained-room estimation error
+Temporal leakage testing,9/9,Unavailable outcomes did not affect tested estimates
+Analytical validation,246/246,"Reported checks, including overlapping validations"
+Actual physical capacity,Unavailable,Manager-provided input required
+Causal price elasticity,Not estimated,Explicit scenario assumptions required
+Feature engineering readiness,True,Proceed to Notebook 03

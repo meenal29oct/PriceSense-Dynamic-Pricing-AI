@@ -1,0 +1,18 @@
+Test ID,Description,Result
+FE-QUAL-EDGE-001,Constant predictor correctly detected,PASS
+FE-QUAL-EDGE-002,Near-constant predictor detected at threshold,PASS
+FE-QUAL-EDGE-003,Missing and infinite values counted separately,PASS
+FE-QUAL-EDGE-004,Perfect linear dependence produces infinite VIF,PASS
+FE-QUAL-EDGE-005,Orthogonal predictors produce VIF of one,PASS
+FE-QUAL-EDGE-006,Calendar lag does not incorrectly bridge missing dates,PASS
+FE-QUAL-EDGE-007,Empty comparison group produces undefined difference,PASS
+FE-QUAL-EDGE-008,All-missing predictor remains distinct from constant predictor,PASS
+FE-QUAL-EDGE-009,Reject empty feature matrix,PASS
+FE-QUAL-EDGE-010,Reject nonnumeric predictor,PASS
+FE-QUAL-EDGE-011,Reject invalid near-constant threshold,PASS
+FE-QUAL-EDGE-012,Reject invalid IQR multiplier,PASS
+FE-QUAL-EDGE-013,Reject nonfinite VIF inputs,PASS
+FE-QUAL-EDGE-014,Reject duplicate calendar dates,PASS
+FE-QUAL-EDGE-015,Reject mismatched calendar input lengths,PASS
+FE-QUAL-EDGE-016,Reject invalid calendar lag,PASS
+FE-QUAL-EDGE-017,Reject non-Boolean comparison group,PASS

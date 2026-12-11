@@ -1,0 +1,74 @@
+{
+  "reference_population": "Primary maturity-eligible final refit population",
+  "reference_observations": 468,
+  "reference_ranges": {
+    "day_of_week": {
+      "Training Minimum": 0.0,
+      "Training P05": 0.0,
+      "Training Median": 3.0,
+      "Training P95": 6.0,
+      "Training Maximum": 6.0
+    },
+    "month": {
+      "Training Minimum": 1.0,
+      "Training P05": 1.0,
+      "Training Median": 4.0,
+      "Training P95": 12.0,
+      "Training Maximum": 12.0
+    },
+    "is_weekend": {
+      "Training Minimum": 0.0,
+      "Training P05": 0.0,
+      "Training Median": 0.0,
+      "Training P95": 1.0,
+      "Training Maximum": 1.0
+    },
+    "day_of_year": {
+      "Training Minimum": 1.0,
+      "Training P05": 12.350000000000001,
+      "Training Median": 120.5,
+      "Training P95": 337.65,
+      "Training Maximum": 366.0
+    },
+    "rooms_on_books": {
+      "Training Minimum": 10.0,
+      "Training P05": 38.7,
+      "Training Median": 168.5,
+      "Training P95": 219.64999999999998,
+      "Training Maximum": 230.0
+    },
+    "historical_demand_7d": {
+      "Training Minimum": 33.42857142857143,
+      "Training P05": 59.60714285714286,
+      "Training Median": 184.35714285714286,
+      "Training P95": 219.95,
+      "Training Maximum": 223.71428571428572
+    },
+    "historical_demand_30d": {
+      "Training Minimum": 68.26666666666667,
+      "Training P05": 82.54833333333333,
+      "Training Median": 186.73333333333335,
+      "Training P95": 218.76500000000001,
+      "Training Maximum": 220.8
+    },
+    "historical_adr_30d": {
+      "Training Minimum": 70.0,
+      "Training P05": 70.0,
+      "Training Median": 88.4,
+      "Training P95": 116.1,
+      "Training Maximum": 118.65
+    },
+    "historical_retention_rate": {
+      "Training Minimum": 0.7279029462738301,
+      "Training P05": 0.7421598711387731,
+      "Training Median": 0.8048188645426473,
+      "Training P95": 0.8879512687997868,
+      "Training Maximum": 0.893970893970894
+    }
+  },
+  "outside_range_action": "Manager review warning",
+  "automatic_prediction_rejection": false,
+  "invalid_input_action": "Reject invalid input",
+  "test_data_used_to_define_ranges": false,
+  "within_range_guarantees_reliability": false
+}

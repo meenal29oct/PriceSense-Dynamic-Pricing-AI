@@ -1,0 +1,5 @@
+Stage,Primary Eligible,Deduplicated Eligible,Common Eligible,Primary Only,Deduplicated Only
+Initial training,358,358,358,0,0
+Validation selection,56,56,56,0,0
+Final refit,468,468,468,0,0
+Held-out test,93,93,93,0,0

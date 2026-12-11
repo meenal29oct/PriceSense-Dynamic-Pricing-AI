@@ -1,0 +1,5 @@
+Analysis,Observations,Pearson_Correlation,Spearman_Correlation,Status
+Full EDA - Daily mean ADR,736,0.7093232837805126,0.7310726078371238,Calculated
+Full EDA - Daily median ADR,736,0.6627321991151649,0.695197166045898,Calculated
+Complete calendar months,24,0.8304621275748044,0.8878260869565217,Calculated
+Provisional training only,431,0.7323841000612233,0.7617547307482271,Calculated

@@ -1,0 +1,15 @@
+Test ID,Description,Result
+FE-MAT-EDGE-001,Observed mature zero demand remains zero,PASS
+FE-MAT-EDGE-002,Unobserved cohort is not converted to zero,PASS
+FE-MAT-EDGE-003,Outcome available on cutoff date is included,PASS
+FE-MAT-EDGE-004,Future outcome is excluded,PASS
+FE-MAT-EDGE-005,Partial window does not produce a complete mean,PASS
+FE-MAT-EDGE-006,Complete mean correctly includes zero demand,PASS
+FE-MAT-EDGE-007,Unavailable future outcomes do not affect mature-only mean,PASS
+FE-MAT-EDGE-008,Dates outside historical coverage remain unavailable,PASS
+FE-MAT-EDGE-009,Reject invalid input: Zero window length,PASS
+FE-MAT-EDGE-010,Reject invalid input: Negative window length,PASS
+FE-MAT-EDGE-011,Reject invalid input: Fractional window length,PASS
+FE-MAT-EDGE-012,Reject invalid input: Negative reporting lag,PASS
+FE-MAT-EDGE-013,Reject invalid input: Boolean window length,PASS
+FE-MAT-EDGE-014,Reject duplicate historical calendar dates,PASS

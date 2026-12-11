@@ -1,0 +1,249 @@
+{
+  "project": "PriceSense - Dynamic Pricing AI",
+  "schema_version": "1.0.0",
+  "checksum_algorithm": "SHA-256",
+  "manifest_self_checksum_included": false,
+  "artifact_count": 48,
+  "artifacts": [
+    {
+      "path": ".python-version",
+      "size_bytes": 8,
+      "sha256": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3755,
+      "sha256": "96ac37b593092c153faeaebc928f39f2525ad0852c7b81addf617876fe5ce6a6"
+    },
+    {
+      "path": "application_handoff.json",
+      "size_bytes": 3460,
+      "sha256": "e9b2b5aed9ca470f233c118c619c4043efc31dd20c8e6c4c13809f274dddbfa6"
+    },
+    {
+      "path": "artifacts/application_input_schema.json",
+      "size_bytes": 4279,
+      "sha256": "3b135b1b4a5d3ffbdf155a9968827f8a17d3de0d9ccedd3ef13a7eda41ecf92f"
+    },
+    {
+      "path": "artifacts/business_assumptions.json",
+      "size_bytes": 2620,
+      "sha256": "f65c6227d0f02380d3b5da5fedb4cbf6547b76fbd8cc0cfbece84a92f4550f3d"
+    },
+    {
+      "path": "artifacts/downstream_forecasting_contract.json",
+      "size_bytes": 2303,
+      "sha256": "4893df2a5d1832a9e8a8ab6b236b9118c6873c1bbaa7c8821d5ace3d63cf4127"
+    },
+    {
+      "path": "artifacts/environment_metadata.json",
+      "size_bytes": 418,
+      "sha256": "dea8e477e573e8d51b59c85587ba6ab523ff1d6284895173d7a3faba26708268"
+    },
+    {
+      "path": "artifacts/feature_schema.json",
+      "size_bytes": 3191,
+      "sha256": "86685da9f503f396ca6ee7b4120f793ab606faa5566cf8335447e64a9c1b41ce"
+    },
+    {
+      "path": "artifacts/forecast_uncertainty_policy.json",
+      "size_bytes": 538,
+      "sha256": "87c2d073fe59b0043710d2fefafcff79a5fa339981e0e70172d1a04c762cc241"
+    },
+    {
+      "path": "artifacts/integrated_pricing_engine_contract.json",
+      "size_bytes": 3778,
+      "sha256": "e5a31ee5bf1d6313d619bc5c215f1a85927be98f23d4930bbfe88e075333459d"
+    },
+    {
+      "path": "artifacts/model_metadata.json",
+      "size_bytes": 2597,
+      "sha256": "9e3e79e22f401918512896e36d8eab2918bc543044fe5e40b2d4e6fe17c93c04"
+    },
+    {
+      "path": "artifacts/predictor_support_policy.json",
+      "size_bytes": 2219,
+      "sha256": "30802f5a0a079748cc64428506e87399724acef7b829c283e216906b67b3ee22"
+    },
+    {
+      "path": "artifacts/pricesense_demand_model.joblib",
+      "size_bytes": 222586,
+      "sha256": "b1f083a9fb5a298303387b09490a5bfbe5611b074abb675fdfdb4443af302a1b"
+    },
+    {
+      "path": "evidence/benchmark_availability_report.csv",
+      "size_bytes": 242,
+      "sha256": "3f6b1b509b5b80dc1f480471541d524ce4ced2079eb18e0b04f4413957277711"
+    },
+    {
+      "path": "evidence/business_incremental_value_summary.csv",
+      "size_bytes": 1104,
+      "sha256": "320448ac6f8bd52912bb3462617d5f2bf3cfa1a15b2773eb6581ed56184ae7e7"
+    },
+    {
+      "path": "evidence/business_strategy_summary.csv",
+      "size_bytes": 5973,
+      "sha256": "2a7f671f69659147c74293f852fcdd5bd338e5c2c1354ce7943efb85740fe6b9"
+    },
+    {
+      "path": "evidence/engine_runtime_summary.csv",
+      "size_bytes": 261,
+      "sha256": "15a6a0f5a0c1f2bee7fe43b1a9de5c01b8d794f26bdd02a76deec4cbafd42c51"
+    },
+    {
+      "path": "evidence/evaluation_sensitivity_summary.csv",
+      "size_bytes": 4011,
+      "sha256": "584e9dd7110571b3ef89eff2c29a49a98e7f0744ae215d34976165e9cbbb5575"
+    },
+    {
+      "path": "evidence/historical_engine_reconciliation.csv",
+      "size_bytes": 11505,
+      "sha256": "ef7166ae1a3682d6878e4e8ac61cfa33169257a8cff52cbbc8740c489cfd2841"
+    },
+    {
+      "path": "evidence/integrated_engine_stress_summary.csv",
+      "size_bytes": 493,
+      "sha256": "08dbcc7f10c7f77842614e99ff2263bb832f9478e135a347d8ad98a4a9ba6144"
+    },
+    {
+      "path": "evidence/integrated_engine_stress_tests.csv",
+      "size_bytes": 41685,
+      "sha256": "2234c8c6b953cff6efa7cc0bd38786af86ddafcede11e2346931566ec0101066"
+    },
+    {
+      "path": "evidence/integrated_stress_validation.csv",
+      "size_bytes": 1398,
+      "sha256": "9594361c99c8c8733a70902474bd2f1bf9df449f0233fad4f13a8c8e6dff0c25"
+    },
+    {
+      "path": "evidence/invalid_engine_message_report.csv",
+      "size_bytes": 8151,
+      "sha256": "ef69ed1938435343d689a40cb500dd89585fbe19779ae1c18a436b915fd4b72a"
+    },
+    {
+      "path": "evidence/section13_final_validation.csv",
+      "size_bytes": 1760,
+      "sha256": "7f58381b27915fe9e2974f35ac5ee92300c694af8cd7eba23649d36d35ef0d32"
+    },
+    {
+      "path": "evidence/standalone_artifact_copy_report.csv",
+      "size_bytes": 1345,
+      "sha256": "093d1179bdc29dbf1cf4180441302f2d4c1c171c7fe8683d07e52ac4f2b20ecc"
+    },
+    {
+      "path": "evidence/standalone_forecast_reconciliation.csv",
+      "size_bytes": 505,
+      "sha256": "c8d7a0b1b26939685e7a1367c40caa298cc4f5b19551fcf3d936ef9ed06b0137"
+    },
+    {
+      "path": "evidence/standalone_historical_population_summary.csv",
+      "size_bytes": 201,
+      "sha256": "2457b2e9aa498d8a8358ae488e46345573f12a229aeda26baa959749eacb1d6f"
+    },
+    {
+      "path": "evidence/standalone_historical_reconciliation.csv",
+      "size_bytes": 13210,
+      "sha256": "10c03cf04d002269081b0cc3cd023277e5f1dd0552d3db5792b91f1709314a6a"
+    },
+    {
+      "path": "evidence/standalone_invalid_request_tests.csv",
+      "size_bytes": 4695,
+      "sha256": "ef1b7ea9b8215d3482588725920829012e8bf8e04b9eb7d8ef86ae9b509338ab"
+    },
+    {
+      "path": "evidence/standalone_positive_boundary_tests.csv",
+      "size_bytes": 2188,
+      "sha256": "84dd3ea4c0e47b23c146f698bc05104a0662cb01c0d34b2c57deaab54cf0cdff"
+    },
+    {
+      "path": "evidence/standalone_runtime_export_validation.csv",
+      "size_bytes": 1929,
+      "sha256": "7c142d0ba0ed8348d8a2f1c520a9c9a85001cc7ac109d8671bba3702b46fdabd"
+    },
+    {
+      "path": "evidence/standalone_runtime_integrity_report.csv",
+      "size_bytes": 1895,
+      "sha256": "8fbf4743b5a8249a9c013edc089037e66b2d205de42672c2f92fa3cbcf86ff79"
+    },
+    {
+      "path": "evidence/standalone_runtime_performance.csv",
+      "size_bytes": 5644,
+      "sha256": "f47e7fe6f66f966a67ca1f26a9cf95517ad0fd6741e278e9786fdc67034fcbfd"
+    },
+    {
+      "path": "evidence/standalone_runtime_performance.png",
+      "size_bytes": 60178,
+      "sha256": "f011378bea6f74e795e0ab79be2484afd526bdb021e5071135915337c5589654"
+    },
+    {
+      "path": "evidence/standalone_verification_summary.csv",
+      "size_bytes": 261,
+      "sha256": "488fa9f334426f8f094bba9d72dc77bba2f68e0e28812ec0158b0b94554b5ee7"
+    },
+    {
+      "path": "evidence/standalone_verification_summary.json",
+      "size_bytes": 759,
+      "sha256": "2d68fca2d6b62275436c15ce7d9fb2e141acc302f5c620f914e5117353c02cd1"
+    },
+    {
+      "path": "evidence/standalone_verification_summary.png",
+      "size_bytes": 76714,
+      "sha256": "f920112e716f0d1d804e94d8af6065a4e91cadad0ae8b8b97fea31557fb2136c"
+    },
+    {
+      "path": "evidence/standalone_verification_tests.csv",
+      "size_bytes": 21788,
+      "sha256": "dbb18b836b845461e4980aabaf13ae2b9eb573e4fa84b19c375022bb2f7a16fd"
+    },
+    {
+      "path": "evidence/uncertainty_validation.csv",
+      "size_bytes": 3273,
+      "sha256": "c59c3f70d9eaa3f6b32175972a10c1c26758d918dc3b2a544cbc59b4395bcda6"
+    },
+    {
+      "path": "fixtures/historical_pricing_reference.csv",
+      "size_bytes": 61666,
+      "sha256": "15df4cdd2dc3eae1474243435295d31a0dcd379099b0fa88479fb6e24ca08b16"
+    },
+    {
+      "path": "fixtures/prediction_reference_fixture.csv",
+      "size_bytes": 2698,
+      "sha256": "8e684a049cbc20dd1777e9fc9372ea7e039314d6e1a2656e2e73372515dbe286"
+    },
+    {
+      "path": "fixtures/representative_request.json",
+      "size_bytes": 670,
+      "sha256": "bbdd2fcd5f322550692ada2de6f6e7c58659fd3157bbb9d6126b617fb8a9bcd0"
+    },
+    {
+      "path": "forecasting_policies.py",
+      "size_bytes": 8518,
+      "sha256": "a3a472b3bd70832a3113d5da361d429883675b17232a5ee3bedcc7fa4975f807"
+    },
+    {
+      "path": "pricing_engine.py",
+      "size_bytes": 139467,
+      "sha256": "598fde3fedafbd6b347283c6c50675ac2bb2f0ca7b89a58db064971fb00b2d5f"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 91,
+      "sha256": "2ef37efa33b5cdbd96093f34b072f2c5b68b75325c6561dab539142f8548d885"
+    },
+    {
+      "path": "runtime_manifest.json",
+      "size_bytes": 3152,
+      "sha256": "8a6381b24ec9c1c2ccd856befc98bf83161e8be307b875343c0fa30a2de42ab6"
+    },
+    {
+      "path": "standalone_export_contract.json",
+      "size_bytes": 1829,
+      "sha256": "9576bc6ab420b43fa2adad0186dd5c829826874401103eaf88e9657527beab52"
+    },
+    {
+      "path": "verify_application.py",
+      "size_bytes": 36815,
+      "sha256": "89d3a3cb25a22c9e842c7aa060b1b485e32dee8512e2e60cbd2bd564138fbc28"
+    }
+  ]
+}

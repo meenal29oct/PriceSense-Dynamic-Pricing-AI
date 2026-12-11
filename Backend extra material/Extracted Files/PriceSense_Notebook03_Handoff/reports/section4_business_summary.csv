@@ -1,0 +1,15 @@
+Business Metric,Result,Interpretation
+Candidate feature observations,616,All candidate stay dates preserved
+Approved candidate predictors,9,Revised feature contract
+Complete feature observations,597,Before temporal purging
+Incomplete feature observations,19,Unavailable or invalid predictor information
+Complete provisional training observations,412,Reconciles with Section 3
+Historical demand reporting lag,45,Selected historical availability policy
+Forecast horizon,30,Manager pricing decision horizon
+Candidate rooms on books,98155,Reconstructed active scheduled room nights
+Historical feature reconciliation,4/4,Reconciliation with Section 3
+Feature construction validation,27/27,Analytical consistency checks
+Controlled edge-case validation,13/13,Positive and negative feature tests
+Forecasting target attached,False,Target construction follows in Section 5
+Temporal purging completed,False,Scheduled for Section 6
+Model readiness,False,Additional validation remains mandatory

@@ -1,0 +1,16 @@
+Feature,Calendar Lag Days,Matched Date Pairs,Correlation
+rooms_on_books,1,354,0.8893238351478475
+rooms_on_books,7,337,0.7082989816786056
+rooms_on_books,30,321,0.46910317786849387
+historical_demand_7d,1,354,0.9925544333770946
+historical_demand_7d,7,337,0.8388973226506906
+historical_demand_7d,30,321,0.6901770050401911
+historical_demand_30d,1,354,0.999313009288165
+historical_demand_30d,7,337,0.9783223833759125
+historical_demand_30d,30,321,0.8022591636736228
+historical_adr_30d,1,354,0.9991814220258955
+historical_adr_30d,7,337,0.9892106324387897
+historical_adr_30d,30,321,0.9011434056869513
+historical_retention_rate,1,354,0.9949702772536378
+historical_retention_rate,7,337,0.9388604117406272
+historical_retention_rate,30,321,0.8084403562096865

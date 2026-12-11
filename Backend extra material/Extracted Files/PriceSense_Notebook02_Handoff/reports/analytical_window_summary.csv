@@ -1,0 +1,5 @@
+Window,Start,End,Calendar Days,Primary Room Nights,Deduplicated Room Nights,Dates Without Primary Observations
+Full reconstructed series,2015-07-01,2017-09-06,799,135153,111829,0
+Provisional retrospective EDA,2015-08-27,2017-08-31,736,130858,108987,0
+Forecasting candidate dates,2015-12-25,2017-08-31,616,115010,97971,0
+Provisional training dates,2015-12-25,2017-02-27,431,75585,64487,0

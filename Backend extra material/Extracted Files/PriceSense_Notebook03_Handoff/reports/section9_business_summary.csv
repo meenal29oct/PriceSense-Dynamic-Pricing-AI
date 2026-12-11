@@ -1,0 +1,20 @@
+Business Metric,Result
+Primary candidate dates,616
+Deduplicated candidate dates,616
+Approved forecasting predictors,9
+Initial training observations,358
+Validation selection observations,56
+Final refit observations,468
+Held-out test observations,93
+Final dataset integrity,96/96
+Future-information stress tests,24/24
+Positive-control and boundary tests,14/14
+Business input stress tests,31/31
+Section 9 reported checks,165
+Cumulative reported checks,443
+Documented risks and limitations,17
+High-severity risks,11
+Feature engineering technically ready,True
+Notebook 03 handoff complete,False
+Model training complete,False
+Application ready,False

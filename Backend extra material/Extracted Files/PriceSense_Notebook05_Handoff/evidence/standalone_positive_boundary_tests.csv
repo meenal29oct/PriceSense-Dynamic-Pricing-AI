@@ -1,0 +1,16 @@
+Scenario,Expected Behavior,Recommended Action,Reference Price,Recommended Price,Available Inventory,Expected Additional Sales,Simulated Revenue Change,Historical Support Warning,Capacity Compliant,Price Compliant,Detail,Result
+Default pricing decision,actionable,Decrease price,117.0,93.60000000000001,81.24290793554732,60.586415062368886,598.6916231755013,False,True,True,,PASS
+Price-insensitive demand,increase,Increase price,117.0,140.4,81.24290793554732,43.35210962959168,1014.439365332445,False,True,True,,PASS
+Unit elasticity,maintain,Maintain reference price,117.0,117.0,81.24290793554732,43.35210962959168,0.0,False,True,True,,PASS
+More elastic demand,valid,Decrease price,117.0,93.60000000000001,131.24290793554732,67.73767129623702,1268.0492066655588,False,True,True,,PASS
+Fixed reference price,maintain,Maintain reference price,117.0,117.0,81.24290793554732,43.35210962959168,0.0,False,True,True,,PASS
+Zero existing bookings,valid,Decrease price,117.0,93.60000000000001,250.0,96.69907910881146,955.5430631047366,True,True,True,,PASS
+Zero retention,valid,Decrease price,117.0,93.60000000000001,250.0,60.0468512084308,593.3598609448363,True,True,True,,PASS
+Full retention,valid,Decrease price,117.0,107.60000000000001,50.0,50.0,211.4513377122994,True,True,True,,PASS
+Exactly full hotel,blocked,No recommendation,117.0,,0.0,0.0,0.0,True,True,True,,PASS
+Expected capacity conflict,blocked,No recommendation,117.0,,0.0,0.0,0.0,True,True,True,,PASS
+Booking exposure without expected conflict,booking_warning,Decrease price,117.0,93.60000000000001,100.0,37.41046525685368,369.675811736347,True,True,True,,PASS
+Historical ADR outside training support,support_warning,Decrease price,150.0,120.0,81.24290793554732,60.586415062368886,767.5533630455138,True,True,True,,PASS
+Combined high bookings and limited capacity,support_warning,Increase price,150.0,180.0,2.0,2.0,60.0,True,True,True,,PASS
+Leap-year calendar input,valid,Decrease price,117.0,93.60000000000001,81.24290793554732,74.88667771520977,740.001312000165,False,True,True,,PASS
+Year-boundary calendar input,valid,Decrease price,117.0,93.60000000000001,81.24290793554732,72.68322847749005,718.227675131945,False,True,True,,PASS

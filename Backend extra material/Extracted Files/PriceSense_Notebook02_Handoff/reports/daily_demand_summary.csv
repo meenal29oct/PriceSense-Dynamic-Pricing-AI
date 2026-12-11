@@ -1,0 +1,9 @@
+Window,Scenario,Days,Total Room Nights,Mean Daily Demand,Median Daily Demand,Standard Deviation,Minimum,25th Percentile,75th Percentile,95th Percentile,Observed Maximum,Zero Recorded Demand Days
+Full reconstructed series,Primary,799,135153,169.15269086357947,196.0,60.47623626288769,2,129.5,217.0,224.0,226,0
+Full reconstructed series,Deduplicated,799,111829,139.96120150187735,155.0,53.90039776063892,2,107.0,182.0,205.0,218,0
+Retrospective EDA window,Primary,736,130858,177.7961956521739,200.0,52.87710600296444,21,153.75,217.25,224.0,226,0
+Retrospective EDA window,Deduplicated,736,108987,148.08016304347825,160.0,46.64169794199343,19,119.0,184.0,205.25,218,0
+Forecasting candidate window,Primary,616,115010,186.70454545454547,206.0,44.953747273607725,36,171.5,219.0,224.0,226,0
+Forecasting candidate window,Deduplicated,616,97971,159.04383116883116,167.5,39.062381141198095,36,139.75,189.0,207.0,218,0
+Provisional training window,Primary,431,75585,175.37122969837586,193.0,48.984729543851984,36,141.5,215.0,224.0,226,0
+Provisional training window,Deduplicated,431,64487,149.62180974477957,157.0,41.529293527620396,36,122.0,180.5,204.0,218,0

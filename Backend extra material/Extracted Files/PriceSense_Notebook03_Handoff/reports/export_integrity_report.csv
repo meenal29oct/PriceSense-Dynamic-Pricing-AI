@@ -1,0 +1,161 @@
+Test ID,Scenario,Description,Result,Details
+PARQUET-datasets/primary_feature_dataset.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,616 rows x 41 columns
+PARQUET-datasets/primary_temporal_dataset.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,616 rows x 67 columns
+PARQUET-datasets/primary_candidate_feature_base.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,616 rows x 4 columns
+PARQUET-datasets/primary_historical_outcomes.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,736 rows x 10 columns
+PARQUET-datasets/primary_historical_adr_source.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,45148 rows x 6 columns
+PARQUET-datasets/deduplicated_feature_dataset.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,616 rows x 41 columns
+PARQUET-datasets/deduplicated_temporal_dataset.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,616 rows x 63 columns
+PARQUET-datasets/deduplicated_candidate_feature_base.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,616 rows x 4 columns
+PARQUET-datasets/deduplicated_historical_outcomes.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,736 rows x 10 columns
+PARQUET-datasets/deduplicated_historical_adr_source.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,36411 rows x 6 columns
+PARQUET-datasets/common_development_duplicate_comparison.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 31 columns
+PARQUET-datasets/primary/initial_train/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,358 rows x 9 columns
+PARQUET-datasets/primary/initial_train/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,358 rows x 1 columns
+PARQUET-datasets/primary/initial_train/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,358 rows x 5 columns
+PARQUET-datasets/primary/validation_selection/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,56 rows x 9 columns
+PARQUET-datasets/primary/validation_selection/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,56 rows x 1 columns
+PARQUET-datasets/primary/validation_selection/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,56 rows x 5 columns
+PARQUET-datasets/primary/final_refit/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 9 columns
+PARQUET-datasets/primary/final_refit/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 1 columns
+PARQUET-datasets/primary/final_refit/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 5 columns
+PARQUET-datasets/primary/held_out_test/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 9 columns
+PARQUET-datasets/primary/held_out_test/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 1 columns
+PARQUET-datasets/primary/held_out_test/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 5 columns
+PARQUET-datasets/deduplicated/initial_train/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,358 rows x 9 columns
+PARQUET-datasets/deduplicated/initial_train/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,358 rows x 1 columns
+PARQUET-datasets/deduplicated/initial_train/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,358 rows x 5 columns
+PARQUET-datasets/deduplicated/validation_selection/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,56 rows x 9 columns
+PARQUET-datasets/deduplicated/validation_selection/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,56 rows x 1 columns
+PARQUET-datasets/deduplicated/validation_selection/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,56 rows x 5 columns
+PARQUET-datasets/deduplicated/final_refit/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 9 columns
+PARQUET-datasets/deduplicated/final_refit/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 1 columns
+PARQUET-datasets/deduplicated/final_refit/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,468 rows x 5 columns
+PARQUET-datasets/deduplicated/held_out_test/X.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 9 columns
+PARQUET-datasets/deduplicated/held_out_test/y.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 1 columns
+PARQUET-datasets/deduplicated/held_out_test/metadata.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 5 columns
+PARQUET-datasets/primary/validation_prediction_population.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,92 rows x 11 columns
+PARQUET-datasets/primary/test_prediction_population.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 11 columns
+PARQUET-datasets/deduplicated/validation_prediction_population.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,92 rows x 11 columns
+PARQUET-datasets/deduplicated/test_prediction_population.parquet,Export integrity,"Exact Parquet round-trip values, types and ordering",PASS,93 rows x 11 columns
+CSV-reports/forecast_feature_contract.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 6 columns
+CSV-reports/historical_feature_revisions.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,2 rows x 5 columns
+CSV-reports/target_retention_contract.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,7 rows x 5 columns
+CSV-reports/validation/setup_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,21 rows x 3 columns
+CSV-reports/validation/maturity_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,19 rows x 3 columns
+CSV-reports/validation/maturity_edge_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,14 rows x 3 columns
+CSV-reports/validation/feature_construction_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,27 rows x 3 columns
+CSV-reports/validation/feature_edge_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,13 rows x 3 columns
+CSV-reports/validation/target_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,24 rows x 3 columns
+CSV-reports/validation/target_edge_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,16 rows x 3 columns
+CSV-reports/validation/temporal_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,30 rows x 3 columns
+CSV-reports/validation/temporal_edge_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,23 rows x 3 columns
+CSV-reports/validation/feature_quality_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,28 rows x 3 columns
+CSV-reports/validation/feature_quality_edge_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,17 rows x 3 columns
+CSV-reports/validation/duplicate_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,33 rows x 3 columns
+CSV-reports/validation/duplicate_edge_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,13 rows x 3 columns
+CSV-reports/validation/final_integrity_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,96 rows x 5 columns
+CSV-reports/validation/leakage_stress_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,24 rows x 10 columns
+CSV-reports/validation/boundary_control_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,14 rows x 5 columns
+CSV-reports/validation/business_input_stress_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,31 rows x 5 columns
+CSV-reports/final_business_conclusions.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,26 rows x 3 columns
+CSV-reports/consolidated_validation_inventory.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,17 rows x 3 columns
+CSV-reports/section3_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,13 rows x 3 columns
+CSV-reports/section4_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,14 rows x 3 columns
+CSV-reports/section5_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,16 rows x 3 columns
+CSV-reports/section6_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,17 rows x 3 columns
+CSV-reports/section7_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,24 rows x 3 columns
+CSV-reports/section8_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,21 rows x 3 columns
+CSV-reports/section9_business_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,19 rows x 2 columns
+CSV-reports/historical_maturity_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,11 rows x 2 columns
+CSV-reports/historical_lag_availability_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,14 rows x 9 columns
+CSV-reports/joint_lag_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,7 rows x 8 columns
+CSV-reports/historical_information_availability.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,2 rows x 6 columns
+CSV-reports/feature_availability_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 5 columns
+CSV-reports/partition_feature_availability.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,3 rows x 5 columns
+CSV-reports/feature_exclusion_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,1 rows x 3 columns
+CSV-reports/target_reconciliation_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,5 rows x 4 columns
+CSV-reports/target_maturity_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,10 rows x 2 columns
+CSV-reports/retention_training_metrics.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,1 rows x 7 columns
+CSV-reports/temporal_cutoff_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,3 rows x 3 columns
+CSV-reports/temporal_stage_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 8 columns
+CSV-reports/temporal_exclusion_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,6 rows x 3 columns
+CSV-reports/prediction_coverage_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,2 rows x 3 columns
+CSV-reports/model_matrix_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 7 columns
+CSV-reports/training_feature_quality.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 21 columns
+CSV-reports/feature_domain_validation.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 4 columns
+CSV-reports/training_vif.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 4 columns
+CSV-reports/training_correlation_pairs.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,36 rows x 6 columns
+CSV-reports/linear_design_diagnostics.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,1 rows x 8 columns
+CSV-reports/training_temporal_exclusion_comparison.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 9 columns
+CSV-reports/validation_exclusion_comparison.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,9 rows x 10 columns
+CSV-reports/validation_monthly_coverage.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 6 columns
+CSV-reports/training_target_lag_diagnostics.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 3 columns
+CSV-reports/training_predictor_lag_diagnostics.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,15 rows x 4 columns
+CSV-reports/training_sample_adequacy.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,8 rows x 2 columns
+CSV-reports/training_target_quality.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,1 rows x 8 columns
+CSV-reports/model_readiness_register.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,10 rows x 4 columns
+CSV-reports/model_preprocessing_recommendations.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,10 rows x 3 columns
+CSV-reports/duplicate_source_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 5 columns
+CSV-reports/duplicate_stage_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 6 columns
+CSV-reports/duplicate_feature_availability_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 3 columns
+CSV-reports/duplicate_reconciliation_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,5 rows x 3 columns
+CSV-reports/duplicate_sensitivity_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,14 rows x 10 columns
+CSV-reports/duplicate_retention_rate_comparison.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,1 rows x 4 columns
+CSV-reports/section9_validation_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,4 rows x 5 columns
+CSV-reports/final_feature_readiness_register.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,12 rows x 2 columns
+CSV-reports/final_feature_risk_register.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,17 rows x 7 columns
+CSV-reports/risk_severity_summary.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,6 rows x 3 columns
+CSV-reports/utility_export_validation_report.csv,Export integrity,"CSV serialization, dimensions and headers verified",PASS,23 rows x 5 columns
+JSON-notebook03_configuration.json,Export configuration,JSON configuration is readable,PASS,
+JSON-historical_availability_policy.json,Export configuration,JSON configuration is readable,PASS,
+JSON-temporal_policy.json,Export configuration,JSON configuration is readable,PASS,
+JSON-duplicate_sensitivity_policy.json,Export configuration,JSON configuration is readable,PASS,
+JSON-environment_versions.json,Export configuration,JSON configuration is readable,PASS,
+CONFIG-01,Export configuration,Approved predictor order preserved,PASS,
+CONFIG-02,Export configuration,Forecasting target preserved,PASS,
+CONFIG-03,Export configuration,Forecasting horizon preserved,PASS,
+CONFIG-04,Export configuration,Historical reporting lag preserved,PASS,
+CONFIG-05,Export configuration,Initial model fitting cutoff preserved,PASS,
+CONFIG-06,Export configuration,Final model refitting cutoff preserved,PASS,
+CONFIG-07,Export configuration,Model selection cutoff preserved,PASS,
+CONFIG-08,Export configuration,Upstream archive provenance preserved,PASS,
+CONFIG-09,Export configuration,Original reported validation count preserved,PASS,
+CONFIG-10,Export configuration,Model training remains incomplete,PASS,
+CONFIG-11,Export configuration,Price elasticity remains assumption-based,PASS,
+CONFIG-12,Export configuration,Production readiness is not claimed,PASS,
+STAGE-primary-initial_train,primary,Exported modeling stage satisfies approved contract,PASS,358 observations
+STAGE-primary-validation_selection,primary,Exported modeling stage satisfies approved contract,PASS,56 observations
+STAGE-primary-final_refit,primary,Exported modeling stage satisfies approved contract,PASS,468 observations
+STAGE-primary-held_out_test,primary,Exported modeling stage satisfies approved contract,PASS,93 observations
+STAGE-deduplicated-initial_train,deduplicated,Exported modeling stage satisfies approved contract,PASS,358 observations
+STAGE-deduplicated-validation_selection,deduplicated,Exported modeling stage satisfies approved contract,PASS,56 observations
+STAGE-deduplicated-final_refit,deduplicated,Exported modeling stage satisfies approved contract,PASS,468 observations
+STAGE-deduplicated-held_out_test,deduplicated,Exported modeling stage satisfies approved contract,PASS,93 observations
+MATCHED-initial_train,Duplicate sensitivity,Primary and alternative eligible stay dates match,PASS,
+MATCHED-validation_selection,Duplicate sensitivity,Primary and alternative eligible stay dates match,PASS,
+MATCHED-final_refit,Duplicate sensitivity,Primary and alternative eligible stay dates match,PASS,
+MATCHED-held_out_test,Duplicate sensitivity,Primary and alternative eligible stay dates match,PASS,
+PREDICTION-primary-validation,primary,Prediction-only population excludes retrospective labels,PASS,
+PREDICTION-primary-test,primary,Prediction-only population excludes retrospective labels,PASS,
+PREDICTION-deduplicated-validation,deduplicated,Prediction-only population excludes retrospective labels,PASS,
+PREDICTION-deduplicated-test,deduplicated,Prediction-only population excludes retrospective labels,PASS,
+FIGURE-01_historical_outcome_maturity.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-02_demand_window_availability.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-03_joint_historical_feature_availability.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-04_feature_availability.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-05_partition_feature_availability.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-06_training_retention_estimates.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-07_temporal_eligibility.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-08_outcome_availability_timeline.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-09_training_feature_correlation.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-10_validation_exclusion_coverage.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-11_training_target_temporal_dependence.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-12_duplicate_room_count_sensitivity.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-13_duplicate_eligibility_sensitivity.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+FIGURE-14_final_feature_engineering_validation.png,Visualization,Exported PNG is readable and structurally valid,PASS,
+PYTHON-pricesense_utils.py,Reusable utilities,Exported Python module has valid syntax,PASS,
+PYTHON-pricesense_feature_utils.py,Reusable utilities,Exported Python module has valid syntax,PASS,
+DOC-README.md,Documentation,Required documentation exists and is nonempty,PASS,
+DOC-requirements.txt,Documentation,Required documentation exists and is nonempty,PASS,
+EXPORT-REGISTRY,Export integrity,Every exported artifact is registered exactly once,PASS,

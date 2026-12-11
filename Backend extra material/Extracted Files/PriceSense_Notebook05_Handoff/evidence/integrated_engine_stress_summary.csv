@@ -1,0 +1,15 @@
+Category,Tests,Passed,Failed,Pass Rate (%)
+Benchmark guardrails,35,35,0,100.0
+Boundary and operational,17,17,0,100.0
+Combined adverse,8,8,0,100.0
+Combined invalid,1,1,0,100.0
+Historical reconciliation,185,185,0,100.0
+Immutability,1,1,0,100.0
+Invalid business assumption,22,22,0,100.0
+Invalid user input,33,33,0,100.0
+Malformed request,6,6,0,100.0
+Missing input,6,6,0,100.0
+Mocked forecast output,4,4,0,100.0
+Mocked invalid forecast,3,3,0,100.0
+Positive,12,12,0,100.0
+Repeatability,8,8,0,100.0

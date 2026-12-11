@@ -1,0 +1,10 @@
+EDA Finding,Modeling Decision,Candidate Features,Business Justification,Limitation
+Strong seasonal demand variation,Include calendar features,"month, day_of_year",Capture recurring seasonal demand patterns,Limited historical years and possible demand shifts
+Demand varies across weekdays,Include weekday indicators,"day_of_week, is_weekend",Capture recurring weekly booking behavior,Weekday effects may interact with seasonality
+Existing reservations differ across demand conditions,Include reconstructed rooms on books,rooms_on_books,Represent known reservation commitments at cutoff,Historical booking snapshots are approximate
+Historical demand changes over time,Construct historical demand features,"historical_demand_7d, historical_demand_30d",Represent recent mature demand conditions,Incomplete outcomes must not be treated as zero
+Historical ADR is associated with realized demand,Evaluate historical ADR as a predictor,historical_adr_30d,Represent historical pricing and market conditions,Observed association does not establish elasticity
+Retention varies across historical cohorts,Construct historical retention features,historical_retention_rate,Represent historical booking reliability,Only mature historical cohorts may be used
+Duplicate handling materially affects demand,Preserve primary and alternative scenarios,Not a direct predictor,Evaluate robustness to reservation identity uncertainty,True duplicate identities cannot be established
+Observed demand concentrates near its upper boundary,Use manager-provided capacity during simulation,Not a direct predictor,Prevent projected occupancy exceeding assumed inventory,Actual historical capacity is unavailable
+Incremental demand differs from total realized demand,Forecast incremental demand separately,Target: actual_new_occupied_rooms,New pricing decisions affect future bookings,Forecast represents observed realized demand

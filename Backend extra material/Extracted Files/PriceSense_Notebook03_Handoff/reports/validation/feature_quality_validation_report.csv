@@ -1,0 +1,29 @@
+Test ID,Description,Result
+FE-QUAL-001,Training population contains 358 observations,PASS
+FE-QUAL-002,Training feature contract contains nine predictors,PASS
+FE-QUAL-003,Feature profile contains all approved predictors,PASS
+FE-QUAL-004,Feature profile uses initial training observations,PASS
+FE-QUAL-005,Training predictors contain no missing values,PASS
+FE-QUAL-006,Training predictors contain no infinite values,PASS
+FE-QUAL-007,All business-domain rules pass,PASS
+FE-QUAL-008,Pearson correlation matrix has correct dimensions,PASS
+FE-QUAL-009,Spearman correlation matrix has correct dimensions,PASS
+FE-QUAL-010,Pearson correlation matrix is symmetric,PASS
+FE-QUAL-011,All 36 unique predictor pairs are represented,PASS
+FE-QUAL-012,VIF report covers all approved predictors,PASS
+FE-QUAL-013,Defined VIF values are at least one,PASS
+FE-QUAL-014,Observed design rank does not exceed design columns,PASS
+FE-QUAL-015,Incomplete training observations reconcile,PASS
+FE-QUAL-016,Otherwise complete training population reconciles,PASS
+FE-QUAL-017,Validation exclusion population preserves 92 dates,PASS
+FE-QUAL-018,Validation selection population contains 56 dates,PASS
+FE-QUAL-019,Validation exclusion population contains 36 dates,PASS
+FE-QUAL-020,Monthly development coverage reconciles,PASS
+FE-QUAL-021,Development exclusion analysis excludes test dates,PASS
+FE-QUAL-022,Exclusion comparison uses approved predictors only,PASS
+FE-QUAL-023,Calendar lag matched pairs do not exceed training size,PASS
+FE-QUAL-024,Defined target lag correlations remain within valid bounds,PASS
+FE-QUAL-025,Training feature values remain unchanged,PASS
+FE-QUAL-026,Training target values remain unchanged,PASS
+FE-QUAL-027,Original modeling population sizes remain unchanged,PASS
+FE-QUAL-028,All feature quality visualizations exist,PASS

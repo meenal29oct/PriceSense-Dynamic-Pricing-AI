@@ -1,0 +1,43 @@
+Scenario,Input Rejected,Validation Message,Expected Message Keyword,Message Match,Inference Calls,Unexpected Exception,Result
+Malformed stay date,True,Enter the stay date in YYYY-MM-DD format.,date,True,0,False,PASS
+Impossible calendar date,True,Select a valid calendar stay date.,date,True,0,False,PASS
+Missing stay date value,True,Select a valid stay date.,date,True,0,False,PASS
+Negative bookings,True,Existing reservations must be a non-negative whole number.,existing reservations,True,0,False,PASS
+Fractional bookings,True,Existing reservations must be a non-negative whole number.,existing reservations,True,0,False,PASS
+Boolean bookings,True,Existing reservations must be a numeric value.,existing reservations,True,0,False,PASS
+Text bookings,True,Existing reservations must be a numeric value.,existing reservations,True,0,False,PASS
+Negative seven-day demand,True,Historical 7-day demand cannot be negative.,demand,True,0,False,PASS
+Negative thirty-day demand,True,Historical 30-day demand cannot be negative.,demand,True,0,False,PASS
+Missing demand value,True,Historical 7-day demand must be a numeric value.,demand,True,0,False,PASS
+NaN historical demand,True,Historical 7-day demand must be a finite numeric value.,demand,True,0,False,PASS
+Infinite historical demand,True,Historical 30-day demand must be a finite numeric value.,demand,True,0,False,PASS
+Zero historical ADR,True,Historical 30-day ADR must be greater than zero.,adr,True,0,False,PASS
+Negative historical ADR,True,Historical 30-day ADR must be greater than zero.,adr,True,0,False,PASS
+Retention below zero,True,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,retention,True,0,False,PASS
+Retention above one,True,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,retention,True,0,False,PASS
+Retention supplied as percentage,True,Historical retention rate must be between 0 and 1 (equivalent to 0%–100%).,retention,True,0,False,PASS
+Combined invalid inputs,True,Existing reservations must be a non-negative whole number.,,True,0,False,PASS
+Missing required input: stay_date,True,Missing required pricing inputs: stay_date,,True,0,False,PASS
+Missing required input: rooms_on_books,True,Missing required pricing inputs: rooms_on_books,,True,0,False,PASS
+Missing required input: historical_demand_7d,True,Missing required pricing inputs: historical_demand_7d,,True,0,False,PASS
+Missing required input: historical_demand_30d,True,Missing required pricing inputs: historical_demand_30d,,True,0,False,PASS
+Missing required input: historical_adr_30d,True,Missing required pricing inputs: historical_adr_30d,,True,0,False,PASS
+Missing required input: historical_retention_rate,True,Missing required pricing inputs: historical_retention_rate,,True,0,False,PASS
+Null request,True,Pricing inputs must be provided as a dictionary.,,True,0,False,PASS
+List request,True,Pricing inputs must be provided as a dictionary.,,True,0,False,PASS
+String request,True,Pricing inputs must be provided as a dictionary.,,True,0,False,PASS
+Empty request,True,"Missing required pricing inputs: stay_date, rooms_on_books, historical_demand_7d, historical_demand_30d, historical_adr_30d, historical_retention_rate",,True,0,False,PASS
+Unexpected input field,True,Unsupported pricing inputs: unexpected_field,,True,0,False,PASS
+Zero hotel capacity,True,Hotel capacity must be a positive whole number.,,True,0,False,PASS
+Negative hotel capacity,True,Hotel capacity must be a positive whole number.,,True,0,False,PASS
+Fractional hotel capacity,True,Hotel capacity must be a positive whole number.,,True,0,False,PASS
+Boolean hotel capacity,True,Hotel capacity must be a positive whole number.,,True,0,False,PASS
+Positive price elasticity,True,Price elasticity must be zero or negative under the approved demand response framework.,,True,0,False,PASS
+Nonfinite price elasticity,True,Price elasticity must be finite.,,True,0,False,PASS
+Zero minimum multiplier,True,Minimum price multiplier must be greater than zero.,,True,0,False,PASS
+Reversed price bounds,True,Minimum candidate price cannot exceed maximum candidate price.,,True,0,False,PASS
+Reference price excluded,True,The candidate price range must include the reference price.,,True,0,False,PASS
+Zero price increment,True,Price increment must be greater than zero.,,True,0,False,PASS
+Negative price increment,True,Price increment must be greater than zero.,,True,0,False,PASS
+Excessive candidate grid,True,Candidate price grid is too large. Increase the price increment or narrow the permitted price range.,,True,0,False,PASS
+Dictionary instead of PricingAssumptions,True,Provide a valid PricingAssumptions configuration.,,True,0,False,PASS

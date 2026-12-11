@@ -1,0 +1,14 @@
+Test ID,Description,Result
+FE-DUP-EDGE-001,Only duplicate-beyond-first records are removed,PASS
+FE-DUP-EDGE-002,Duplicate filtering does not mutate the input,PASS
+FE-DUP-EDGE-003,Source without duplicate flags remains unchanged,PASS
+FE-DUP-EDGE-004,Identical paired values produce zero sensitivity,PASS
+FE-DUP-EDGE-005,Signed and absolute paired differences are correct,PASS
+FE-DUP-EDGE-006,Zero primary mean produces undefined relative change,PASS
+FE-DUP-EDGE-007,Only jointly finite paired observations are compared,PASS
+FE-DUP-EDGE-008,Reject missing duplicate flag,PASS
+FE-DUP-EDGE-009,Reject non-Boolean duplicate flags,PASS
+FE-DUP-EDGE-010,Reject missing duplicate flag values,PASS
+FE-DUP-EDGE-011,Reject empty deduplicated source,PASS
+FE-DUP-EDGE-012,Reject empty common-date comparison,PASS
+FE-DUP-EDGE-013,Reject duplicate comparison dates,PASS

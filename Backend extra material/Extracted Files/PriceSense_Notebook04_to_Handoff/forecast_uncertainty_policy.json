@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "lower_demand_adjustment": -13.077024395250675,
+  "upper_demand_adjustment": 18.803688757829438,
+  "empirical_held_out_coverage_pct": 78.49462365591397,
+  "calibration_frozen": true,
+  "held_out_recalibration_permitted": false,
+  "guaranteed_future_coverage": false,
+  "interpretation": "Empirically calibrated forecast uncertainty adjustments with documented historical coverage.",
+  "business_application": "Use alternative demand scenarios during pricing simulation and revenue sensitivity analysis."
+}

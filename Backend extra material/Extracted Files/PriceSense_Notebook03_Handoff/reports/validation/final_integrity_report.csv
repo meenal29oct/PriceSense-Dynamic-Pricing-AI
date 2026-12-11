@@ -1,0 +1,97 @@
+Test ID,Scenario,Description,Result,Details
+FE-FINAL-PRI-C01,Primary,Candidate calendar contains 616 unique dates,PASS,
+FE-FINAL-PRI-C02,Primary,Feature and supervised calendars align,PASS,
+FE-FINAL-PRI-C03,Primary,Feature construction excludes retrospective target,PASS,
+FE-FINAL-PRI-C04,Primary,All decision horizons equal 30 days,PASS,
+FE-FINAL-PRI-C05,Primary,Historical reporting lag remains unchanged,PASS,
+FE-FINAL-PRI-C06,Primary,Retained and incremental outcomes reconcile,PASS,
+FE-FINAL-PRI-C07,Primary,Retained and nonretained outcomes reconcile,PASS,
+FE-FINAL-PRI-C08,Primary,Outcome maturity does not precede stay date,PASS,
+FE-FINAL-PRI-S1-01,Primary,Approved predictor allowlist enforced,PASS,Initial training
+FE-FINAL-PRI-S1-02,Primary,"Predictor, target and metadata dimensions align",PASS,Initial training
+FE-FINAL-PRI-S1-03,Primary,Predictor and target indices align,PASS,Initial training
+FE-FINAL-PRI-S1-04,Primary,All predictor values are finite,PASS,Initial training
+FE-FINAL-PRI-S1-05,Primary,All target values are finite nonnegative integers,PASS,Initial training
+FE-FINAL-PRI-S1-06,Primary,Stage dates are unique and chronological,PASS,Initial training
+FE-FINAL-PRI-S1-07,Primary,Stage dates match eligibility policy,PASS,Initial training
+FE-FINAL-PRI-S1-08,Primary,Stage contains only permitted partitions,PASS,Initial training
+FE-FINAL-PRI-S1-09,Primary,Stage predictor and target values match source,PASS,Initial training
+FE-FINAL-PRI-S1-10,Primary,All stage outcomes mature by fitting cutoff,PASS,Initial training
+FE-FINAL-PRI-S2-01,Primary,Approved predictor allowlist enforced,PASS,Validation selection
+FE-FINAL-PRI-S2-02,Primary,"Predictor, target and metadata dimensions align",PASS,Validation selection
+FE-FINAL-PRI-S2-03,Primary,Predictor and target indices align,PASS,Validation selection
+FE-FINAL-PRI-S2-04,Primary,All predictor values are finite,PASS,Validation selection
+FE-FINAL-PRI-S2-05,Primary,All target values are finite nonnegative integers,PASS,Validation selection
+FE-FINAL-PRI-S2-06,Primary,Stage dates are unique and chronological,PASS,Validation selection
+FE-FINAL-PRI-S2-07,Primary,Stage dates match eligibility policy,PASS,Validation selection
+FE-FINAL-PRI-S2-08,Primary,Stage contains only permitted partitions,PASS,Validation selection
+FE-FINAL-PRI-S2-09,Primary,Stage predictor and target values match source,PASS,Validation selection
+FE-FINAL-PRI-S2-10,Primary,All stage outcomes mature by fitting cutoff,PASS,Validation selection
+FE-FINAL-PRI-S3-01,Primary,Approved predictor allowlist enforced,PASS,Final refit
+FE-FINAL-PRI-S3-02,Primary,"Predictor, target and metadata dimensions align",PASS,Final refit
+FE-FINAL-PRI-S3-03,Primary,Predictor and target indices align,PASS,Final refit
+FE-FINAL-PRI-S3-04,Primary,All predictor values are finite,PASS,Final refit
+FE-FINAL-PRI-S3-05,Primary,All target values are finite nonnegative integers,PASS,Final refit
+FE-FINAL-PRI-S3-06,Primary,Stage dates are unique and chronological,PASS,Final refit
+FE-FINAL-PRI-S3-07,Primary,Stage dates match eligibility policy,PASS,Final refit
+FE-FINAL-PRI-S3-08,Primary,Stage contains only permitted partitions,PASS,Final refit
+FE-FINAL-PRI-S3-09,Primary,Stage predictor and target values match source,PASS,Final refit
+FE-FINAL-PRI-S3-10,Primary,All stage outcomes mature by fitting cutoff,PASS,Final refit
+FE-FINAL-PRI-S4-01,Primary,Approved predictor allowlist enforced,PASS,Held-out test
+FE-FINAL-PRI-S4-02,Primary,"Predictor, target and metadata dimensions align",PASS,Held-out test
+FE-FINAL-PRI-S4-03,Primary,Predictor and target indices align,PASS,Held-out test
+FE-FINAL-PRI-S4-04,Primary,All predictor values are finite,PASS,Held-out test
+FE-FINAL-PRI-S4-05,Primary,All target values are finite nonnegative integers,PASS,Held-out test
+FE-FINAL-PRI-S4-06,Primary,Stage dates are unique and chronological,PASS,Held-out test
+FE-FINAL-PRI-S4-07,Primary,Stage dates match eligibility policy,PASS,Held-out test
+FE-FINAL-PRI-S4-08,Primary,Stage contains only permitted partitions,PASS,Held-out test
+FE-FINAL-PRI-S4-09,Primary,Stage predictor and target values match source,PASS,Held-out test
+FE-FINAL-PRI-ISOLATION,Primary,Final refit and held-out test dates are disjoint,PASS,
+FE-FINAL-DED-C01,Deduplicated,Candidate calendar contains 616 unique dates,PASS,
+FE-FINAL-DED-C02,Deduplicated,Feature and supervised calendars align,PASS,
+FE-FINAL-DED-C03,Deduplicated,Feature construction excludes retrospective target,PASS,
+FE-FINAL-DED-C04,Deduplicated,All decision horizons equal 30 days,PASS,
+FE-FINAL-DED-C05,Deduplicated,Historical reporting lag remains unchanged,PASS,
+FE-FINAL-DED-C06,Deduplicated,Retained and incremental outcomes reconcile,PASS,
+FE-FINAL-DED-C07,Deduplicated,Retained and nonretained outcomes reconcile,PASS,
+FE-FINAL-DED-C08,Deduplicated,Outcome maturity does not precede stay date,PASS,
+FE-FINAL-DED-S1-01,Deduplicated,Approved predictor allowlist enforced,PASS,Initial training
+FE-FINAL-DED-S1-02,Deduplicated,"Predictor, target and metadata dimensions align",PASS,Initial training
+FE-FINAL-DED-S1-03,Deduplicated,Predictor and target indices align,PASS,Initial training
+FE-FINAL-DED-S1-04,Deduplicated,All predictor values are finite,PASS,Initial training
+FE-FINAL-DED-S1-05,Deduplicated,All target values are finite nonnegative integers,PASS,Initial training
+FE-FINAL-DED-S1-06,Deduplicated,Stage dates are unique and chronological,PASS,Initial training
+FE-FINAL-DED-S1-07,Deduplicated,Stage dates match eligibility policy,PASS,Initial training
+FE-FINAL-DED-S1-08,Deduplicated,Stage contains only permitted partitions,PASS,Initial training
+FE-FINAL-DED-S1-09,Deduplicated,Stage predictor and target values match source,PASS,Initial training
+FE-FINAL-DED-S1-10,Deduplicated,All stage outcomes mature by fitting cutoff,PASS,Initial training
+FE-FINAL-DED-S2-01,Deduplicated,Approved predictor allowlist enforced,PASS,Validation selection
+FE-FINAL-DED-S2-02,Deduplicated,"Predictor, target and metadata dimensions align",PASS,Validation selection
+FE-FINAL-DED-S2-03,Deduplicated,Predictor and target indices align,PASS,Validation selection
+FE-FINAL-DED-S2-04,Deduplicated,All predictor values are finite,PASS,Validation selection
+FE-FINAL-DED-S2-05,Deduplicated,All target values are finite nonnegative integers,PASS,Validation selection
+FE-FINAL-DED-S2-06,Deduplicated,Stage dates are unique and chronological,PASS,Validation selection
+FE-FINAL-DED-S2-07,Deduplicated,Stage dates match eligibility policy,PASS,Validation selection
+FE-FINAL-DED-S2-08,Deduplicated,Stage contains only permitted partitions,PASS,Validation selection
+FE-FINAL-DED-S2-09,Deduplicated,Stage predictor and target values match source,PASS,Validation selection
+FE-FINAL-DED-S2-10,Deduplicated,All stage outcomes mature by fitting cutoff,PASS,Validation selection
+FE-FINAL-DED-S3-01,Deduplicated,Approved predictor allowlist enforced,PASS,Final refit
+FE-FINAL-DED-S3-02,Deduplicated,"Predictor, target and metadata dimensions align",PASS,Final refit
+FE-FINAL-DED-S3-03,Deduplicated,Predictor and target indices align,PASS,Final refit
+FE-FINAL-DED-S3-04,Deduplicated,All predictor values are finite,PASS,Final refit
+FE-FINAL-DED-S3-05,Deduplicated,All target values are finite nonnegative integers,PASS,Final refit
+FE-FINAL-DED-S3-06,Deduplicated,Stage dates are unique and chronological,PASS,Final refit
+FE-FINAL-DED-S3-07,Deduplicated,Stage dates match eligibility policy,PASS,Final refit
+FE-FINAL-DED-S3-08,Deduplicated,Stage contains only permitted partitions,PASS,Final refit
+FE-FINAL-DED-S3-09,Deduplicated,Stage predictor and target values match source,PASS,Final refit
+FE-FINAL-DED-S3-10,Deduplicated,All stage outcomes mature by fitting cutoff,PASS,Final refit
+FE-FINAL-DED-S4-01,Deduplicated,Approved predictor allowlist enforced,PASS,Held-out test
+FE-FINAL-DED-S4-02,Deduplicated,"Predictor, target and metadata dimensions align",PASS,Held-out test
+FE-FINAL-DED-S4-03,Deduplicated,Predictor and target indices align,PASS,Held-out test
+FE-FINAL-DED-S4-04,Deduplicated,All predictor values are finite,PASS,Held-out test
+FE-FINAL-DED-S4-05,Deduplicated,All target values are finite nonnegative integers,PASS,Held-out test
+FE-FINAL-DED-S4-06,Deduplicated,Stage dates are unique and chronological,PASS,Held-out test
+FE-FINAL-DED-S4-07,Deduplicated,Stage dates match eligibility policy,PASS,Held-out test
+FE-FINAL-DED-S4-08,Deduplicated,Stage contains only permitted partitions,PASS,Held-out test
+FE-FINAL-DED-S4-09,Deduplicated,Stage predictor and target values match source,PASS,Held-out test
+FE-FINAL-DED-ISOLATION,Deduplicated,Final refit and held-out test dates are disjoint,PASS,

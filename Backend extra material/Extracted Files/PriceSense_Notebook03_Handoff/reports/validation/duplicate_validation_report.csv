@@ -1,0 +1,34 @@
+Test ID,Description,Result
+FE-DUP-001,Primary temporal dataset remains unchanged,PASS
+FE-DUP-002,Primary historical outcomes remain unchanged,PASS
+FE-DUP-003,Primary ADR source remains unchanged,PASS
+FE-DUP-004,No duplicate-beyond-first snapshot records remain,PASS
+FE-DUP-005,No duplicate-beyond-first ADR records remain,PASS
+FE-DUP-006,Snapshot exclusion count reconciles,PASS
+FE-DUP-007,ADR exclusion count reconciles,PASS
+FE-DUP-008,Historical calendar remains unchanged,PASS
+FE-DUP-009,Deduplication does not delay observed cohort maturity,PASS
+FE-DUP-010,All 616 candidate dates are preserved,PASS
+FE-DUP-011,Candidate stay dates remain unique,PASS
+FE-DUP-012,Chronological partitions remain unchanged,PASS
+FE-DUP-013,Decision horizon remains 30 calendar days,PASS
+FE-DUP-014,Calendar predictors remain identical,PASS
+FE-DUP-015,Approved predictor contract remains unchanged,PASS
+FE-DUP-016,Forecasting target excluded from predictor matrix,PASS
+FE-DUP-017,All daily counts reconcile with Notebook 02,PASS
+FE-DUP-018,Retained and incremental demand reconcile,PASS
+FE-DUP-019,Retained and nonretained rooms reconcile,PASS
+FE-DUP-020,Estimated retained rooms remain within valid bounds,PASS
+FE-DUP-021,Initial training outcomes satisfy fitting cutoff,PASS
+FE-DUP-022,Validation outcomes satisfy model selection cutoff,PASS
+FE-DUP-023,Final refit outcomes satisfy fitting cutoff,PASS
+FE-DUP-024,Test observations excluded from development fitting,PASS
+FE-DUP-025,Common comparison dates exclude held-out test,PASS
+FE-DUP-026,Primary eligibility counts reconcile,PASS
+FE-DUP-027,Deduplicated eligibility counts reconcile,PASS
+FE-DUP-028,Common development population reconciles,PASS
+FE-DUP-029,Feature availability transitions reconcile,PASS
+FE-DUP-030,Primary modeling population sizes remain unchanged,PASS
+FE-DUP-031,Alternative modeling stages are nonempty,PASS
+FE-DUP-032,Alternative modeling matrices contain nine predictors,PASS
+FE-DUP-033,Sensitivity visualizations exist,PASS

@@ -1,0 +1,14 @@
+Business Metric,Result,Interpretation
+Historical coverage dates,736,Approved historical observation calendar
+Observed historical cohorts,736,Historical cohort availability
+Provisional training dates,431,Policy development population
+Median outcome maturity delay,19.0,Conservative historical availability delay
+95th percentile maturity delay,43.19999999999999,Descriptive maturity delay diagnostic
+Original policy joint feature availability,0,Availability without reporting lag
+Highest observed joint availability,431,"Diagnostic result, not final policy selection"
+Lag associated with highest availability,60,Completeness comparison only
+Historical window evaluations,6034,Training-period availability diagnostics
+Analytical validation,19/19,Historical coverage and maturity checks
+Edge-case validation,14/14,Controlled positive and negative cases
+Final historical demand policy,Pending review,Balance information completeness and recency
+Model readiness,False,Feature construction and temporal purging pending

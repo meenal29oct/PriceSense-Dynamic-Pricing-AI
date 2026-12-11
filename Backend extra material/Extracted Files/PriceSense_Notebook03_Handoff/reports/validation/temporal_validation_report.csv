@@ -1,0 +1,31 @@
+Test ID,Description,Result
+FE-TEMP-001,All candidate observations preserved,PASS
+FE-TEMP-002,Candidate stay dates remain unique,PASS
+FE-TEMP-003,Original partition assignments remain unchanged,PASS
+FE-TEMP-004,Initial fitting cutoff equals first validation decision,PASS
+FE-TEMP-005,Final fitting cutoff equals first test decision,PASS
+FE-TEMP-006,Initial training contains training observations only,PASS
+FE-TEMP-007,Validation contains validation observations only,PASS
+FE-TEMP-008,Test contains test observations only,PASS
+FE-TEMP-009,Final refit contains training and validation only,PASS
+FE-TEMP-010,Initial training labels mature by fitting cutoff,PASS
+FE-TEMP-011,Validation labels mature by model selection cutoff,PASS
+FE-TEMP-012,Final refit labels mature by refitting cutoff,PASS
+FE-TEMP-013,Initial training and validation dates are disjoint,PASS
+FE-TEMP-014,Initial training and test dates are disjoint,PASS
+FE-TEMP-015,Validation and test dates are disjoint,PASS
+FE-TEMP-016,Final refit and test dates are disjoint,PASS
+FE-TEMP-017,Initial training observations remain eligible for refit,PASS
+FE-TEMP-018,Eligible validation observations enter final refit,PASS
+FE-TEMP-019,Recovered training observations reconcile with refit,PASS
+FE-TEMP-020,All model stages contain exactly nine approved predictors,PASS
+FE-TEMP-021,All model-stage predictors are finite,PASS
+FE-TEMP-022,All model-stage targets are valid,PASS
+FE-TEMP-023,All model-stage feature rows are complete,PASS
+FE-TEMP-024,All model-stage predictor and target indices align,PASS
+FE-TEMP-025,Stage exclusions reconcile with candidate populations,PASS
+FE-TEMP-026,Temporal eligibility preserves all original predictor values,PASS
+FE-TEMP-027,Temporal eligibility preserves forecasting target values,PASS
+FE-TEMP-028,All eligible test dates are prediction eligible,PASS
+FE-TEMP-029,Validation prediction dataset excludes future outcomes,PASS
+FE-TEMP-030,Test prediction dataset excludes future outcomes,PASS

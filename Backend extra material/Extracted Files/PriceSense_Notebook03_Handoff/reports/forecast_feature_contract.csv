@@ -1,0 +1,10 @@
+Feature,Definition,Availability Rule,Unit,Required,Definition Revised
+day_of_week,"Day of week of selected stay date; Monday=0, Sunday=6",Known from selected stay date,Calendar category,True,False
+month,Calendar month of selected stay date; January=1,Known from selected stay date,Calendar category,True,False
+is_weekend,"Indicator equal to 1 for Saturday or Sunday, otherwise 0",Known from selected stay date,Binary indicator,True,False
+day_of_year,Calendar day number of selected stay date; 1 to 366,Known from selected stay date,Calendar day number,True,False
+rooms_on_books,Reconstructed active scheduled room nights at decision cutoff,Booking date on or before cutoff and no recorded non-completion event on or before cutoff,Scheduled room nights,True,False
+historical_demand_7d,Mean realized daily room nights across a complete 7-calendar-day window ending 45 days before decision date,All seven historical cohorts observed and mature by cutoff,Room nights per day,True,True
+historical_demand_30d,Mean realized daily room nights across a complete 30-calendar-day window ending 45 days before decision date,All 30 historical cohorts observed and mature by cutoff,Room nights per day,True,True
+historical_adr_30d,Median eligible reservation-level ADR from mature completed reservations checking out within the 30-calendar-day window ending at decision date,"Supported historical coverage, eligible ADR and reservation outcome available by cutoff",Source ADR monetary units,True,False
+historical_retention_rate,Total retained room nights divided by total rooms on books across eligible mature historical cohorts within the 90-calendar-day window ending at decision date,Mature historical cohorts only; at least 14 eligible cohort dates and 100 rooms on books,Proportion (0 to 1),True,False
