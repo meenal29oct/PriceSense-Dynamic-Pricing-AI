@@ -1284,6 +1284,7 @@ if result is not None:
         help=(
             f"Net rooms available after accounting for expected cancellations. "
             f"Permitted Price Range: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}."
+        )
     )
 
     # Manager-friendly warnings; preserve backend warning conditions.
