@@ -179,6 +179,18 @@ CUSTOM_CSS = (
     ".ps-hero-price-blocked { font-size: 2.15rem; font-weight: 800; line-height: 1.15; color: #92400E; letter-spacing: -0.02em; }\n"
     ".ps-hero-delta { font-size: 0.98rem; font-weight: 600; color: #0F233C; margin-top: 0.45rem; }\n"
     ".ps-hero-delta-muted { font-size: 0.95rem; font-weight: 500; color: #475569; margin-top: 0.45rem; }\n"
+    ".ps-limit-badge {
+        display: inline-block;
+        width: fit-content;
+        margin-top: 0.55rem;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+    .ps-limit-bound { background-color: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .ps-limit-free { background-color: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }"
     "/* Recommendation-Colored Action Card */\n"
     ".ps-action-card {\n"
     "    border-radius: 12px;\n"
@@ -856,8 +868,9 @@ with st.sidebar:
             step=0.1,
             format="%.2f",
             key=f"elasticity_{preset_name}",
-            help='How demand responds to price changes. −1.5 means a 1% price increase reduces demand by about 1.5%.',
+            help="How strongly guests react to price changes. Guide: −0.8 = Business/low sensitivity, −1.5 = Typical leisure, −2.0 = Highly price-sensitive.",
         )
+        st.caption("Guide: −0.8 (low sensitivity) · −1.5 (typical) · −2.0 (high sensitivity)")
         error_slots["price_elasticity"] = st.empty()
 
 
@@ -1088,7 +1101,7 @@ if submitted:
             st.session_state.display_result_elasticity = business_assumptions[
                 "price_elasticity"
             ]
-
+            st.session_state.display_result_booked = user_inputs["rooms_on_books"]
             res_kpis = st.session_state.simple_result.get("kpis", {})
             rec_price = (
                 currency(res_kpis.get("recommended_price"))
@@ -1189,11 +1202,25 @@ if result is not None:
 
     with hero_left:
         if actionable:
+            rec_p = display_value(k.get("recommended_price"), 0.01)
+            min_p = display_value(rec.get("minimum_permitted_price"), 0.01)
+            max_p = display_value(rec.get("maximum_permitted_price"), 0.01)
+
+            if rec.get("pricing_boundary_status") == "Fixed permitted price":
+                limit_label, limit_cls = "Fixed Permitted Rate", "ps-limit-bound"
+            elif rec_p is not None and min_p is not None and math.isclose(rec_p, min_p, abs_tol=0.02):
+                limit_label, limit_cls = "At Price Floor (Lowest Allowed)", "ps-limit-bound"
+            elif rec_p is not None and max_p is not None and math.isclose(rec_p, max_p, abs_tol=0.02):
+                limit_label, limit_cls = "At Price Ceiling (Highest Allowed)", "ps-limit-bound"
+            else:
+                limit_label, limit_cls = "Within Allowed Range", "ps-limit-free"
+
             left_html = (
                 "<div class='ps-hero-price-plain'>"
                 "<div class='ps-hero-label'>Recommended Room Price</div>"
                 f"<div class='ps-hero-price'>{currency(k['recommended_price'])}</div>"
                 f"<div class='ps-hero-delta'>{percent(k['price_change_pct'])} vs. reference ({currency(k['reference_price'])})</div>"
+                f"<div class='ps-limit-badge {limit_cls}'>{limit_label}</div>"
                 "</div>"
             )
         else:
@@ -1251,12 +1278,21 @@ if result is not None:
         delta_color="off",
         help="Predicted remaining incremental room demand at the reference price, rounded down to whole rooms.",
     )
+
+    analyzed_capacity = st.session_state.get("display_result_capacity", capacity)
+    analyzed_booked = st.session_state.get("display_result_booked", reservations)
+    physically_unsold = max(0, int(analyzed_capacity) - int(analyzed_booked))
+    avail_rooms = math.floor(float(k["available_inventory"])) if k.get("available_inventory") is not None else 0
+    expected_cancellations = max(0, avail_rooms - physically_unsold)
+    
     c3.metric(
         "Available Inventory",
         f"{whole_rooms_floor(k['available_inventory'])} rooms",
-        f"Permitted Rate Range: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}",
+        f"{physically_unsold:,d} currently unsold + {expected_cancellations:,d} expected cancellations",
         delta_color="off",
-        help="Net unsold rooms available after adjusting existing reservations by the expected retention rate, rounded down to whole rooms.",
+        help=(
+            f"Net rooms available after accounting for expected cancellations. "
+            f"Permitted Price Range: {currency(rec.get('minimum_permitted_price'))}–{currency(rec.get('maximum_permitted_price'))}."
     )
 
     # Manager-friendly warnings; preserve backend warning conditions.
