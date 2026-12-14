@@ -179,18 +179,9 @@ CUSTOM_CSS = (
     ".ps-hero-price-blocked { font-size: 2.15rem; font-weight: 800; line-height: 1.15; color: #92400E; letter-spacing: -0.02em; }\n"
     ".ps-hero-delta { font-size: 0.98rem; font-weight: 600; color: #0F233C; margin-top: 0.45rem; }\n"
     ".ps-hero-delta-muted { font-size: 0.95rem; font-weight: 500; color: #475569; margin-top: 0.45rem; }\n"
-    ".ps-limit-badge {
-        display: inline-block;
-        width: fit-content;
-        margin-top: 0.55rem;
-        padding: 0.22rem 0.65rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-    }
-    .ps-limit-bound { background-color: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-    .ps-limit-free { background-color: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }"
+    ".ps-limit-badge { display: inline-block; width: fit-content; margin-top: 0.55rem; padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; }\n"
+    ".ps-limit-bound { background-color: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }\n"
+    ".ps-limit-free { background-color: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }\n"
     "/* Recommendation-Colored Action Card */\n"
     ".ps-action-card {\n"
     "    border-radius: 12px;\n"
