@@ -861,7 +861,6 @@ with st.sidebar:
             key=f"elasticity_{preset_name}",
             help="How strongly guests react to price changes. Guide: −0.8 = Business/low sensitivity, −1.5 = Typical leisure, −2.0 = Highly price-sensitive.",
         )
-        st.caption("Guide: −0.8 (low sensitivity) · −1.5 (typical) · −2.0 (high sensitivity)")
         error_slots["price_elasticity"] = st.empty()
 
 
